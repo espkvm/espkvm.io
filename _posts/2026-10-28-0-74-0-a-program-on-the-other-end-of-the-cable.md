@@ -10,7 +10,7 @@ Text could already go into the target: paste it in the console and the device ty
 
 ## A serial port on the same cable
 
-The target already has a USB cable to the device for the keyboard and mouse. Now it can carry a serial port as well, switched on in Settings under "Serial port over USB". Linux sees /dev/ttyACM0, Windows a COM port, macOS /dev/cu.usbmodem-something. All three have the driver built in. It is off by default and takes a restart. It can't be on together with the gamepad, the two need more USB endpoints than the P4 has.
+The target already has a USB cable to the device for the keyboard and mouse. Now it can carry a serial port as well, switched on in Settings under "Serial port over USB". Linux sees /dev/ttyACM0, Windows a COM port, macOS /dev/cu.usbmodem-something. All three have the driver built in. It is off by default and takes a restart. ~~It can't be on together with the gamepad, the two need more USB endpoints than the P4 has.~~ Since [0.93.0](/blog/0-93-0-full-screen-when-the-phone-turns/) the two work together.
 
 Set it to "console" and the serial console uses this port instead of two wires to the UART. On Linux one command gives you a login there: `systemctl enable --now serial-getty@ttyACM0`.
 

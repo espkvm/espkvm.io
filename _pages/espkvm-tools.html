@@ -78,8 +78,9 @@ redirect_from: /agent/
       303A:4033 with Sound over USB on), so the port name does not matter.
     </p>
     <p>
-      The port can't be on together with the gamepad: the two need more USB
-      endpoints than the ESP32-P4 has.
+      The port works together with the gamepad. With a gamepad on, the device
+      takes the pad's USB IDs (045E:028E or 0F0D:0092), and the program finds
+      the port under those too, from version 0.2.1.
     </p>
   </section>
 
