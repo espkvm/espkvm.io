@@ -8,6 +8,13 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
+      /* A local preview of the site is not a visitor, and neither is a bot
+         that comes with a spam referrer (aocr.org: 157 sessions in 2026-11,
+         one of them engaged). */
+      if (!/(^|\.)espkvm\.io$/.test(location.hostname) ||
+          /^https?:\/\/([^/]*\.)?aocr\.org\//.test(document.referrer)) {
+        window['ga-disable-G-GMCW6ZNY7D'] = true;
+      }
       gtag('config', 'G-GMCW6ZNY7D');
       /* Counts what the page's tools are used for: never file contents, names
          or pasted text. Blocked analytics simply means nothing is counted. */

@@ -327,6 +327,17 @@ output: flash/index.html
         border-color: var(--accent-hover);
       }
 
+      /* Said before anything else when the browser cannot flash at all. */
+      .no-serial {
+        border: 1px solid var(--warn);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin: 0 0 18px;
+      }
+      .no-serial p {
+        margin: 0 0 10px;
+      }
+
       /* Shown by esp-web-tools when the browser cannot do this at all. */
       .unsupported {
         color: var(--warn);
@@ -374,6 +385,15 @@ output: flash/index.html
       </header>
 
       <div class="install">
+        <div class="no-serial" id="no-serial" hidden>
+          <p>
+            <strong>This browser cannot flash a board.</strong> It takes Chrome or Edge
+            on a computer, with the board on a USB cable. Firefox, Safari and every
+            phone or tablet browser cannot reach USB serial devices.
+          </p>
+          <button type="button" class="btn btn-sm" id="copy-link">Copy the link to open it there</button>
+          <span class="detect-note" id="copy-out"></span>
+        </div>
         <div class="detect">
           <button type="button" class="btn btn-sm" id="detect-btn">Check my board</button>
           <span class="detect-note">
@@ -773,7 +793,40 @@ output: flash/index.html
       // How installs end, counted per board: the flasher is the one place a
       // real device shows up. esp-web-tools keeps the progress on its dialog,
       // so watch that property as the dialog renders.
-      if (!("serial" in navigator)) track("flash_unsupported");
+      // Between choosing a board and the install starting: did the browser's
+      // port list open, and was a port picked from it? "from" says which
+      // button asked, since the board check and the backup ask too.
+      let portFor = "install";
+      if ("serial" in navigator) {
+        const ask = navigator.serial.requestPort.bind(navigator.serial);
+        navigator.serial.requestPort = async (opts) => {
+          const p = { from: portFor, board: board ? board.id : "none" };
+          track("flash_port", { ...p, stage: "ask" });
+          try {
+            const port = await ask(opts);
+            track("flash_port", { ...p, stage: "picked" });
+            return port;
+          } catch (e) {
+            track("flash_port", { ...p, stage: "none" });
+            throw e;
+          }
+        };
+      } else {
+        track("flash_unsupported");
+        // Say it first, not after a board is chosen, and give a way to carry
+        // the page to a computer.
+        document.getElementById("no-serial").hidden = false;
+        document.getElementById("copy-link").addEventListener("click", async () => {
+          const out = document.getElementById("copy-out");
+          try {
+            await navigator.clipboard.writeText(location.href);
+            out.textContent = "Copied. Paste it into Chrome or Edge on the computer.";
+          } catch (e) {
+            out.textContent = location.href;
+          }
+          track("flash_copy_link");
+        });
+      }
       customElements.whenDefined("ewt-install-dialog").then(() => {
         const proto = customElements.get("ewt-install-dialog").prototype;
         const updated = proto.updated;
@@ -1033,6 +1086,7 @@ output: flash/index.html
         detectOut.textContent = "Pick the board's port in the browser's list...";
         try {
           const mod = await import("/assets/js/board-check.js");
+          portFor = "check";
           const d = await mod.checkBoard((s) => (detectOut.textContent = "Reading: " + String(s).trim()));
           detected = d;
           track("flash_detect", mod.trackParams(d));
@@ -1060,6 +1114,7 @@ output: flash/index.html
             ? "No port chosen. If the list was empty: try the board's other USB socket, or another cable (some only charge)."
             : "Could not read the board: " + msg + ". Hold BOOT while pressing RESET, then try again - or just choose by hand.";
         } finally {
+          portFor = "install";
           detectBtn.disabled = false;
         }
       });
@@ -1080,6 +1135,7 @@ output: flash/index.html
         backupOut.classList.remove("warn");
         backupOut.textContent = "Pick the device's port in the browser's list...";
         try {
+          portFor = "backup";
           const port = await navigator.serial.requestPort();
           backupOut.textContent = "Connecting...";
           const { backupFlash } = await import("/assets/js/flashbackup.js");
@@ -1109,6 +1165,7 @@ output: flash/index.html
             ? "No port chosen."
             : "Could not read the flash: " + msg + ". Hold BOOT while pressing RESET, then try again.";
         } finally {
+          portFor = "install";
           backupBtn.disabled = false;
           backupBar.hidden = true;
         }

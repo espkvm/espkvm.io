@@ -86,5 +86,11 @@ export function errorReason(e) {
   if (/No port selected|cancel/i.test(msg)) return "no_port";
   if (/cannot talk to serial/i.test(msg)) return "no_web_serial";
   if (/timed? ?out|timeout/i.test(msg)) return "timeout";
+  // The common ways esptool fails, so a pile of read_failed says why.
+  if (/failed to open|already open|access denied|in use/i.test(msg)) return "port_busy";
+  if (/lost|disconnect|device has been|NetworkError/i.test(msg)) return "port_lost";
+  if (/sync|failed to connect|wrong boot mode|download mode/i.test(msg)) return "no_sync";
+  if (/head of packet|invalid packet|corrupt|stream stopped|noise/i.test(msg)) return "bad_data";
+  if (/not supported|unknown chip|chip id/i.test(msg)) return "unknown_chip";
   return "read_failed";
 }
