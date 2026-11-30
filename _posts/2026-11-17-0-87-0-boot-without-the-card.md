@@ -38,7 +38,7 @@ At 1.6 MB/s from the tab a gigabyte takes about 11 minutes, so I suggest the tab
 
 ## A KVM switch
 
-ESP-KVM can now sit in front of a KVM switch and pick the machine. It drives two kinds:
+ESP-KVM can now sit in front of a KVM switch and pick the machine. It drives ~~two kinds~~ four kinds since [0.94.0](/blog/0-94-0-a-kvm-switch-over-rs-232-or-by-hotkey/), which added RS-232 and the hotkey. The first two:
 
 - **A switch with a select button.** Cheap HDMI and USB switches often change the machine with one button. A free GPIO goes to that button, and the device presses it as many times as it takes. The pin can go straight to the button when the switch runs at 3.3 V, or through an optocoupler. The device counts the presses. If the switch has a light for each machine, a wire from the first one keeps the count right after a press by hand.
 - **A TESmart switch over the network.** TESmart switches with a LAN port take commands on TCP port 5000. The device sends the same commands as PiKVM, and every 10 s it asks the switch which machine is on, so a change from the front panel shows up too. It needs no wires, so it suits the JetKVM Mini, which has no free pins. The switch has no password, so keep it on a network you trust.
