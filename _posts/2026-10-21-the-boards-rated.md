@@ -28,7 +28,7 @@ Tested on hardware counts most: an untested image is built from the schematic al
 
 Many boards are sold with either chip revision, and the product code does not say which one arrives. Those are rated for the rev 3.x unit, and the board's page says in a coloured box what a rev 1.x unit scores. A board gets the chip point only when someone has seen it with rev 3.x; an image ready for it is not enough.
 
-A plain USB cable means a USB-C port or a lead with nothing to do to it. A USB-A port that always carries 5 V needs an A-to-A cable with the 5 V wire cut, and a 4-pin header needs a lead you make yourself, so those boards lose that point. The capture point goes to the 15-pin Raspberry Pi connector the C790 plugs into; the 22-pin one needs a different cable. Wi-Fi weighs less than Ethernet: a KVM usually sits next to a switch. A small board fits behind a server or inside a case.
+A plain USB cable means a USB-C port or a lead with nothing to do to it. A USB-A port that always carries 5 V needs an A-to-A cable with the 5 V wire cut, and a 4-pin header needs a lead you make yourself, so those boards lose that point. The capture point goes to a camera connector the capture board's ribbon plugs into as is. ~~The 22-pin one needs a different cable.~~ The C790 comes with both a 15-pin and a 22-pin ribbon, so both count. Wi-Fi weighs less than Ethernet: a KVM usually sits next to a switch. A small board fits behind a server or inside a case.
 
 Before putting the numbers up I checked every board's page against the vendor's documents and schematics.
 
@@ -36,6 +36,6 @@ Not everyone needs PoE or a small board. Open "What counts in the rating" above 
 
 The screens are on the [board list](/boards/), on the front page and in the first row of [Compare boards](/boards/compare/). A board's own page lists every point it got and every one it did not.
 
-The ESP32-P4-ETH, the board this project started on, gets four: it is small and takes PoE with an add-on module, but it has no Wi-Fi, a USB lead on an MX1.25 connector and a 22-pin camera socket. The Function EV gets four and a half: it has all of that, but no PoE, and at 88 by 74 mm it gets nothing for size.
+The ESP32-P4-ETH, the board this project started on, gets four: it is small and takes PoE with an add-on module, but it has no Wi-Fi, a USB lead on an MX1.25 connector ~~and a 22-pin camera socket~~. The Function EV gets four and a half: it has all of that, but no PoE, and at 88 by 74 mm it gets nothing for size.
 
 If a rating looks wrong, the cause is usually a spec on the board's page. Leave a comment below and I will fix it.

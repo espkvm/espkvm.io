@@ -784,7 +784,9 @@ def fit(item):
            "PoE" in net,
            sd.startswith("yes") and "not confirmed" not in sd,
            bool(usb) and not re.search(r"wire cut|jumper|header|MX1\.25", usb),
-           "22-pin" not in specs.get("Capture connector", ""),
+           # the C790 has both a 15-pin and a 22-pin ribbon in the box; only a
+           # socket on some other carrier board leaves it to chance
+           "carrier" not in specs.get("Capture connector", ""),
            0 if area is None else 1 if area <= 20 else 0.5 if area <= 40 else 0]
     labels = [label for _, label in FIT]
     labels[-1] = ("board size not known" if area is None else "%s board (%d cm\u00b2)" % (
