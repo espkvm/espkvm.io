@@ -1003,7 +1003,7 @@ def every_data():
 
 def try_url(name):
     body = "Board: %s\nFirmware version: \nCapture board: \nWhat works:\n\nWhat does not:\n" % name
-    return ("https://github.com/espkvm/espkvm/discussions/new?category=general&title=%s&body=%s"
+    return ("https://github.com/orgs/espkvm/discussions/new?category=hardware&title=%s&body=%s"
             % (quote("Tried it: " + name), quote(body)))
 
 
@@ -1013,7 +1013,7 @@ def request_url(name=""):
             "Chip marking (NRW32 or NRW32X), or what Read the board on espkvm.io/tools/ says: \n"
             "Capture board you have or plan to get: \n"
             "I can flash a test build and report back: yes\n" % name)
-    return ("https://github.com/espkvm/espkvm/discussions/new?category=general&title=%s&body=%s"
+    return ("https://github.com/orgs/espkvm/discussions/new?category=hardware&title=%s&body=%s"
             % (quote("Board request: " + (name or "")), quote(body)))
 
 
@@ -1348,7 +1348,7 @@ def try_note(item):
     name = html.unescape(m["title"])
     body = "Part: %s\nFirmware version: \n%s\nWhat works:\n\nWhat does not:\n" % (
         name, "Capture board: \n" if m.get("kind") == "device" else "")
-    url = ("https://github.com/espkvm/espkvm/discussions/new?category=general&title=%s&body=%s"
+    url = ("https://github.com/orgs/espkvm/discussions/new?category=hardware&title=%s&body=%s"
            % (quote("Tried it: " + name), quote(body)))
     return ('<div class="board-try"><strong>Have one?</strong> Nobody has run ESP-KVM on this '
             "yet. If you try it, tell me how it went, whether it worked or not: "
