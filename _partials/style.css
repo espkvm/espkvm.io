@@ -1316,6 +1316,11 @@
         white-space: nowrap;
         font-weight: 600;
       }
+      .board-aff {
+        color: var(--faint);
+        font-size: 13px;
+        margin: 10px 0 0;
+      }
       .board-credit {
         color: var(--faint);
         font-size: 13px;

@@ -24,7 +24,7 @@ import json
 import os
 import re
 import sys
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -165,6 +165,20 @@ def read_posts(include_drafts):
 # title, kind (display, clock, serial, control or terminal), status, order, role, summary, photo, chip (the label on
 # its tile), boards (ids it plugs straight into), specs and links, and
 # tile_maker / tile_model when the title does not split at its first space.
+
+# Shops whose links on the board pages get an affiliate tag: host -> query
+# parameter. Other hosts of the same maker (docs., files.) stay as they are.
+AFFILIATE = {"www.waveshare.com": "aff_id=184311"}
+
+
+def affiliate_url(url):
+    """The url with the shop's affiliate tag, or None when it takes none."""
+    parts = urlsplit(url)
+    tag = AFFILIATE.get(parts.netloc)
+    if not tag:
+        return None
+    return url + ("&" if parts.query else "?") + tag
+
 
 BOARDS_DIR = os.path.join(ROOT, "_boards")
 CASES_DIR = os.path.join(ROOT, "_cases")
@@ -1366,9 +1380,16 @@ def item_page(shell, item, catalog):
     if m.get("flasher"):
         actions.append('<a class="btn btn-primary" href="/flash/?board=%s" data-install>Install from the browser</a>'
                        % quote(m["flasher"]))
+    affiliate = False
     for label, url in item["links"]:
-        actions.append('<a class="btn" href="%s" rel="noopener">%s</a>'
-                       % (html.escape(url), html.escape(label)))
+        aff = affiliate_url(url)
+        if aff:
+            affiliate = True
+            actions.append('<a class="btn" href="%s" rel="sponsored noopener">%s</a>'
+                           % (html.escape(aff), html.escape(label)))
+        else:
+            actions.append('<a class="btn" href="%s" rel="noopener">%s</a>'
+                           % (html.escape(url), html.escape(label)))
     planned = m.get("status") == "candidate"
     if kind == "device" and not planned:
         # This board next to the first two tested others.
@@ -1483,6 +1504,7 @@ def item_page(shell, item, catalog):
           {specs}
           {revnote}
           <p class="board-actions">{actions}</p>
+          {affnote}
           {trynote}
           {credit}
         </div>
@@ -1499,6 +1521,10 @@ def item_page(shell, item, catalog):
            summary=html.escape(m["summary"]), specs=spec_table(item),
            revnote=rev_note(item), trynote=try_note(item),
            actions=" ".join(actions), credit=credit,
+           affnote=('<p class="board-aff">Links to waveshare.com are affiliate links: I get a small '
+                    'commission when you buy through it, and you pay the same. It does not change '
+                    'how boards are rated. <a href="/disclaimer/#affiliate">More</a></p>'
+                    if affiliate else ""),
            checks=candidate_checks(item), request=candidate_request(item),
            body=link_boards(render_markdown(item["body"], item["path"]),
                             set(catalog["by_id"]), skip={item["id"]}),
