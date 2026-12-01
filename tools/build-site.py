@@ -166,18 +166,23 @@ def read_posts(include_drafts):
 # its tile), boards (ids it plugs straight into), specs and links, and
 # tile_maker / tile_model when the title does not split at its first space.
 
-# Shops whose links on the board pages get an affiliate tag: host -> query
-# parameter. Other hosts of the same maker (docs., files.) stay as they are.
-AFFILIATE = {"www.waveshare.com": "aff_id=184311"}
+# Shops whose links on the board pages get an affiliate tag: host -> (shop
+# name, query parameters). Other hosts of the same maker (docs., files.) stay
+# as they are.
+AFFILIATE = {
+    "www.waveshare.com": ("Waveshare", "aff_id=184311"),
+    "www.sparkfun.com": ("SparkFun", "affiliate_code=zcszjUEo18&referring_service=link"),
+    "www.dfrobot.com": ("DFRobot", "tracking=MmZm7Z"),
+}
 
 
 def affiliate_url(url):
-    """The url with the shop's affiliate tag, or None when it takes none."""
+    """(tagged url, shop name), or None when the url takes no tag."""
     parts = urlsplit(url)
-    tag = AFFILIATE.get(parts.netloc)
-    if not tag:
+    shop = AFFILIATE.get(parts.netloc)
+    if not shop:
         return None
-    return url + ("&" if parts.query else "?") + tag
+    return url + ("&" if parts.query else "?") + shop[1], shop[0]
 
 
 BOARDS_DIR = os.path.join(ROOT, "_boards")
@@ -1380,13 +1385,14 @@ def item_page(shell, item, catalog):
     if m.get("flasher"):
         actions.append('<a class="btn btn-primary" href="/flash/?board=%s" data-install>Install from the browser</a>'
                        % quote(m["flasher"]))
-    affiliate = False
+    shops = []
     for label, url in item["links"]:
         aff = affiliate_url(url)
         if aff:
-            affiliate = True
+            if aff[1] not in shops:
+                shops.append(aff[1])
             actions.append('<a class="btn" href="%s" rel="sponsored noopener">%s</a>'
-                           % (html.escape(aff), html.escape(label)))
+                           % (html.escape(aff[0]), html.escape(label)))
         else:
             actions.append('<a class="btn" href="%s" rel="noopener">%s</a>'
                            % (html.escape(url), html.escape(label)))
@@ -1521,10 +1527,11 @@ def item_page(shell, item, catalog):
            summary=html.escape(m["summary"]), specs=spec_table(item),
            revnote=rev_note(item), trynote=try_note(item),
            actions=" ".join(actions), credit=credit,
-           affnote=('<p class="board-aff">Links to waveshare.com are affiliate links: I get a small '
-                    'commission when you buy through it, and you pay the same. It does not change '
-                    'how boards are rated. <a href="/disclaimer/#affiliate">More</a></p>'
-                    if affiliate else ""),
+           affnote=('<p class="board-aff">The %s shop links are affiliate links: I get a small '
+                    'commission when you buy through them, and you pay the same. It goes toward new '
+                    'boards to support and test, and does not change how boards are rated. '
+                    '<a href="/disclaimer/#affiliate">More</a></p>'
+                    % html.escape(" and ".join(shops)) if shops else ""),
            checks=candidate_checks(item), request=candidate_request(item),
            body=link_boards(render_markdown(item["body"], item["path"]),
                             set(catalog["by_id"]), skip={item["id"]}),
