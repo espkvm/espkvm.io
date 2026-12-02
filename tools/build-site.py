@@ -204,7 +204,24 @@ def buy_link(item, text, url, shop, cls=""):
     return '<a%s href="%s" rel="%s" data-shop="%s" data-board="%s">%s</a>' % (
         ' class="%s"' % cls if cls else "", html.escape(url),
         "sponsored noopener" if shop else "noopener",
-        html.escape(shop or urlsplit(url).netloc), html.escape(item["id"]), html.escape(text))
+        html.escape(shop or urlsplit(url).netloc), html.escape(item["id"]),
+        html.escape(html.unescape(text)))
+
+
+def buy_text(text, shop):
+    """What a shop link says: "Buy at Waveshare" for the shop's own page of the
+    board, the label as it is for anything else (a kit, say)."""
+    name = shop or text
+    return "Buy at %s" % name if text == name else text
+
+
+def buy_line(item, cls):
+    """The shop links as one line of text, or "" when there are none."""
+    links = buy_links(item)
+    if not links:
+        return ""
+    return '<p class="%s">%s</p>' % (cls, " &middot; ".join(
+        buy_link(item, buy_text(text, shop) + " &#8599;", url, shop) for text, url, shop in links))
 
 
 def buy_cell(item):
@@ -1296,9 +1313,16 @@ def fill_buy(body, catalog):
         for _, _, shop in links:
             if shop and shop not in shops:
                 shops.append(shop)
-        btns = " ".join(buy_link(item, text, url, shop, "btn") for text, url, shop in links)
-        return ('<div class="buy-pick">\n%s\n<p class="buy-btns">%s</p>\n</div>'
-                % (tile(item), btns))
+        foot = buy_line(item, "buy-foot")
+        cases = ""
+        if item["meta"].get("kind") == "device":
+            fits = [c for c in catalog["cases"] if item["id"] in id_list(c["meta"].get("boards"))]
+            if fits:
+                cases = '\n<p class="buy-cases">Printed cases and mounts: %s</p>' % " &middot; ".join(
+                    '<a href="%s">%s</a>' % (c["url"], html.escape(html.unescape(c["meta"]["title"])))
+                    for c in fits)
+        return ('<div class="buy-pick">\n<div class="buy-card">\n%s\n%s\n</div>%s\n</div>'
+                % (tile(item), foot, cases))
     body = re.sub(r"<!-- buy:([\w-]+) -->", swap, body)
     return body.replace("<!-- buy:note -->", affiliate_note(shops))
 
@@ -1461,7 +1485,9 @@ def item_page(shell, item, catalog):
         if aff and aff[1] not in shops:
             shops.append(aff[1])
         if (aff[0] if aff else url) in buy:
-            actions.append(buy_link(item, label, aff[0] if aff else url, aff[1] if aff else None, "btn"))
+            text = re.sub(r" (product |shop )?page$", "", label)
+            actions.append(buy_link(item, buy_text(text, aff[1] if aff else None) + " &#8599;",
+                                    aff[0] if aff else url, aff[1] if aff else None, "btn btn-buy"))
         else:
             actions.append('<a class="btn" href="%s" rel="noopener">%s</a>'
                            % (html.escape(url), html.escape(label)))
@@ -1570,7 +1596,7 @@ def item_page(shell, item, catalog):
       {intro}
       <div class="board-top">
         <div class="hw-photo board-photo{is_photo}">
-          <img src="{photo}" width="{w}" height="{h}" alt="{alt}" />
+          <a class="zoom" href="{photo}" aria-label="Open the photo larger"><img src="{photo}" width="{w}" height="{h}" alt="{alt}" /></a>
         </div>
         <div class="board-head">
           <div class="role{untested}">{role}</div>

@@ -93,6 +93,27 @@
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest('a[href^="https://demo.espkvm.io"]');
         if (a) track("demo_open", { from: a.getAttribute("data-demo") || location.pathname });
+        /* A board photo or a picture in an article: open it larger, over the
+           page. Esc, a click or the back button closes it. */
+        var z = e.target.closest && e.target.closest("a.zoom, article figure img, .post-hero img");
+        if (z && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && e.button === 0) {
+          e.preventDefault();
+          var src = z.tagName === "A" ? z.getAttribute("href") : z.currentSrc || z.src;
+          var alt = (z.querySelector ? (z.querySelector("img") || z) : z).getAttribute("alt") || "";
+          var d = document.getElementById("zoom-view");
+          if (!d) {
+            d = document.createElement("dialog");
+            d.id = "zoom-view";
+            d.innerHTML = '<img alt="" />';
+            d.addEventListener("click", function () { d.close(); });
+            document.body.appendChild(d);
+          }
+          var im = d.querySelector("img");
+          im.src = src;
+          im.alt = alt;
+          d.showModal();
+          return;
+        }
         /* A link to a shop: which shop, which board, from which page. */
         var b = e.target.closest && e.target.closest("a[data-shop]");
         if (b) track("shop_click", { shop: b.getAttribute("data-shop"), board: b.getAttribute("data-board"),

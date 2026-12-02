@@ -16,7 +16,7 @@ spec.To the target: USB-C, the OTG-HS one
 spec.Capture connector: 15-pin Raspberry Pi camera connector
 spec.Measured: about 9 fps of 1080p MJPEG over Wi-Fi (0.56.2)
 link.DFRobot product page: https://www.dfrobot.com/product-2915.html
-link.DFRobot kit with an expansion board: https://www.dfrobot.com/product-2950.html
+link.Kit with an expansion board: https://www.dfrobot.com/product-2950.html
 photo: board.webp
 photo_style: product
 ---

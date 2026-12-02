@@ -14,14 +14,35 @@ output: boards/buy/index.html
   .buy-page .cat-grid {
     margin: 14px 0 6px;
   }
-  .buy-pick .cat-card {
-    height: auto;
-  }
-  .buy-btns {
-    margin: 8px 0 0;
+  .buy-card {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-raised);
+    overflow: hidden;
+  }
+  .buy-card .cat-card {
+    flex: 1;
+    border: 0;
+    border-radius: 0;
+  }
+  .buy-card .cat-card:hover {
+    transform: none;
+  }
+  .buy-card:hover {
+    border-color: var(--accent);
+  }
+  .buy-foot {
+    margin: 0;
+    padding: 9px 12px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .buy-cases {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--muted);
   }
   .buy-short li {
     margin: 4px 0;
@@ -39,25 +60,13 @@ output: boards/buy/index.html
 
     <h2>The short answer</h2>
     <ul class="buy-short">
-      <li><strong>Nothing to wire:</strong> a <a href="#box">JetKVM Mini</a>, or the Mini W for Wi-Fi.</li>
       <li><strong>One cable with PoE, the best picture:</strong> the <a href="#poe">Waveshare ESP32-P4-WIFI6-POE-ETH</a> and a Geekworm C790.</li>
+      <li><strong>Small and simple with Ethernet:</strong> the <a href="#eth">Waveshare ESP32-P4-ETH</a> and a C790. The board I built ESP-KVM on.</li>
       <li><strong>The smallest PoE unit:</strong> the <a href="#small">M5Stack Unit PoE-P4</a> with its Add-on Display In. 720p only.</li>
       <li><strong>Wi-Fi only, 5 GHz:</strong> the Mini W, or the <a href="#wifi">Waveshare ESP32-P4-WIFI6-DB</a> and a C790.</li>
+      <li><strong>Nothing to wire:</strong> a <a href="#box">JetKVM Mini</a>, or the Mini W for Wi-Fi.</li>
       <li><strong>The target keeps its own monitor:</strong> a <a href="#capture">C792</a> in place of the C790.</li>
     </ul>
-
-    <h2 id="box">In one box: JetKVM Mini</h2>
-    <div class="cat-grid">
-<!-- buy:jetkvm-mini -->
-<!-- buy:jetkvm-mini-w -->
-    </div>
-    <p>
-      The capture, the case and a small screen are built in, so there is nothing to
-      wire. It comes with JetKVM's own firmware: you back that up and flash ESP-KVM
-      over USB, and the steps are on the <a href="/boards/jetkvm-mini/">Mini's page</a>.
-      I tested the Mini myself, and a user runs the Mini W over Wi-Fi. Neither gets
-      HDMI sound: the capture chip's audio lines are not wired to the ESP32-P4.
-    </p>
 
     <h2 id="poe">One cable with PoE: ESP32-P4-WIFI6-POE-ETH and a C790</h2>
     <div class="cat-grid">
@@ -75,6 +84,22 @@ output: boards/buy/index.html
       against 8-11 on rev 1.x, and Waveshare's documents name both.
       On PoE, the USB cable to the target needs its 5 V wire cut. The
       <a href="/boards/p4-poe/">board's page</a> says why.
+    </p>
+
+    <h2 id="eth">Small with Ethernet: ESP32-P4-ETH and a C790</h2>
+    <div class="cat-grid">
+<!-- buy:p4-eth -->
+<!-- buy:c790 -->
+    </div>
+    <p>
+      The board I built ESP-KVM on: 78 x 21 mm, Ethernet, and a microSD slot. The
+      C790's 22-pin ribbon goes straight into its camera connector. The USB to the
+      target is on an MX1.25 connector, so you need an MX1.25 to USB-A lead. It
+      also comes in kits with a PoE module.
+    </p>
+    <p>
+      Here too, ask for a rev 3.x chip, ESP32-P4NRW32X. With it the board does
+      1080p over H.264 at 25-27 fps. With rev 1.x it is 1080p MJPEG at about 20.
     </p>
 
     <h2 id="small">The smallest with PoE: M5Stack Unit PoE-P4</h2>
@@ -101,6 +126,19 @@ output: boards/buy/index.html
       nothing to wire.
     </p>
 
+    <h2 id="box">In one box: JetKVM Mini</h2>
+    <div class="cat-grid">
+<!-- buy:jetkvm-mini -->
+<!-- buy:jetkvm-mini-w -->
+    </div>
+    <p>
+      The capture, the case and a small screen are built in, so there is nothing to
+      wire. It comes with JetKVM's own firmware: you back that up and flash ESP-KVM
+      over USB, and the steps are on the <a href="/boards/jetkvm-mini/">Mini's page</a>.
+      I tested the Mini myself, and a user runs the Mini W over Wi-Fi. Neither gets
+      HDMI sound: the capture chip's audio lines are not wired to the ESP32-P4.
+    </p>
+
     <h2 id="capture">Capture boards</h2>
     <div class="cat-grid">
 <!-- buy:c790 -->
@@ -118,6 +156,7 @@ output: boards/buy/index.html
       <li>The chip needs 32 MB of PSRAM: <strong>NRW32</strong> in the marking. Nobody has tried ESP-KVM on an NRW16.</li>
       <li>Already have a board? <a href="/boards/all/">Check it in the full list</a>, or plug it in and <a href="/tools/#board-check">read it in the browser</a>.</li>
       <li>Choosing between a few? <a href="/boards/compare/">Put them side by side</a>.</li>
+      <li>Want it in a box? There are printed cases for several of these boards, linked under each one above. <a href="/boards/#cases">All cases</a>.</li>
     </ul>
 <!-- buy:note -->
   </article>

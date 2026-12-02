@@ -1316,6 +1316,17 @@
         white-space: nowrap;
         font-weight: 600;
       }
+      /* A shop link on a board's page: green, so it does not compete with
+         the orange Install button. */
+      .btn-buy {
+        border-color: var(--ok);
+        color: var(--ok);
+      }
+      .btn-buy:hover {
+        background: var(--ok);
+        border-color: var(--ok);
+        color: #ffffff;
+      }
       .board-aff {
         color: var(--faint);
         font-size: 13px;
@@ -2318,3 +2329,8 @@
 .every-checks .mk-n { color: var(--warn); }
 .every-checks .mk-q { color: var(--faint); }
 .every-steps li { margin-bottom: 6px; }
+/* A photo opened larger (the click handler in _templates/page.html). */
+a.zoom, article figure img, .post-hero img { cursor: zoom-in; }
+#zoom-view { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96vh; cursor: zoom-out; }
+#zoom-view::backdrop { background: rgba(0, 0, 0, 0.85); }
+#zoom-view img { display: block; max-width: 96vw; max-height: 96vh; width: auto; height: auto; background: #fff; border-radius: 8px; }
