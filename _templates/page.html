@@ -93,6 +93,10 @@
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest('a[href^="https://demo.espkvm.io"]');
         if (a) track("demo_open", { from: a.getAttribute("data-demo") || location.pathname });
+        /* A link to a shop: which shop, which board, from which page. */
+        var b = e.target.closest && e.target.closest("a[data-shop]");
+        if (b) track("shop_click", { shop: b.getAttribute("data-shop"), board: b.getAttribute("data-board"),
+                                     from: location.pathname, aff: b.rel.indexOf("sponsored") >= 0 ? "yes" : "no" });
       });
     </script>
     <!-- analytics:end -->

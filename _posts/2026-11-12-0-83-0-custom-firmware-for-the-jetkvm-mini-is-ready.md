@@ -17,7 +17,7 @@ Custom firmware for the JetKVM Mini is ready. The Mini has an ESP32-P4X inside, 
 - The microSD slot.
 - The "Back up the flash" button on the [flasher](/flash/). I also read the flash with esptool, and the two files were the same to the byte.
 
-The [Mini's page](/boards/jetkvm-mini/) has the steps to install it and to go back. The Mini W is the same hardware apart from its Wi-Fi, which has not run on one yet: I do not have a Mini W.
+The [Mini's page](/boards/jetkvm-mini/) has the steps to install it and to go back. The Mini W is the same hardware apart from its Wi-Fi, ~~which has not run on one yet: I do not have a Mini W~~ and a user runs ESP-KVM on one now.
 
 Here the Mini takes an update over the network. The screen wakes from its sleep, shows the progress, restarts and comes back with the pages I left on.
 

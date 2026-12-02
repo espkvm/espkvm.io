@@ -185,6 +185,43 @@ def affiliate_url(url):
     return url + ("&" if parts.query else "?") + shop[1], shop[0]
 
 
+def buy_links(item):
+    """The links that sell the board: [(text, url, shop or None)]. A shop
+    link is a product or shop page, or any link a shop tags as affiliate."""
+    out = []
+    for label, url in item["links"]:
+        aff = affiliate_url(url)
+        if not aff and not re.search(r"\b(product|shop) page$", label):
+            continue
+        text = re.sub(r" (product |shop )?page$", "", label)
+        out.append((text, aff[0] if aff else url, aff[1] if aff else None))
+    return out
+
+
+def buy_link(item, text, url, shop, cls=""):
+    """A link to a shop. data-shop and data-board let the page count the
+    click (shop_click in _templates/page.html)."""
+    return '<a%s href="%s" rel="%s" data-shop="%s" data-board="%s">%s</a>' % (
+        ' class="%s"' % cls if cls else "", html.escape(url),
+        "sponsored noopener" if shop else "noopener",
+        html.escape(shop or urlsplit(url).netloc), html.escape(item["id"]), html.escape(text))
+
+
+def buy_cell(item):
+    """The Where to buy cell: one link per line, sponsored where tagged."""
+    return "<br />".join(buy_link(item, text, url, shop) for text, url, shop in buy_links(item))
+
+
+def affiliate_note(shops):
+    """The line under shop links when some of them are affiliate links."""
+    if not shops:
+        return ""
+    return ('<p class="board-aff">The %s shop links are affiliate links: I get a small '
+            'commission when you buy through them, and you pay the same. It goes toward new '
+            'boards to support and test, and does not change how boards are rated. '
+            '<a href="/disclaimer/#affiliate">More</a></p>' % html.escape(" and ".join(shops)))
+
+
 BOARDS_DIR = os.path.join(ROOT, "_boards")
 CASES_DIR = os.path.join(ROOT, "_cases")
 MODULES_DIR = os.path.join(ROOT, "_modules")
@@ -566,10 +603,18 @@ def compare_page(shell, catalog, capture=False):
         for k in cells[d["id"]]:
             if k not in keys and k != "Size":  # drawn under the photo instead
                 keys.append(k)
+    for d in devices:
+        cells[d["id"]]["Where to buy"] = (buy_cell(d), None)
+    keys.append("Where to buy")
+    shops = []
+    for d in devices:
+        for _, _, shop in buy_links(d):
+            if shop and shop not in shops:
+                shops.append(shop)
 
     def cell(d, key):
         text, score = cells[d["id"]].get(key, ("", None))
-        if key in ("Status", "Fit for a KVM"):
+        if key in ("Status", "Fit for a KVM", "Where to buy") and text:
             body = text
         else:
             body = inline(text, d["path"]) if text else '<span class="cmp-none">-</span>'
@@ -638,6 +683,7 @@ def compare_page(shell, catalog, capture=False):
           </tbody>
         </table>
       </div>
+      {affnote}
     </article>
     <script>
       (function () {{
@@ -692,7 +738,7 @@ def compare_page(shell, catalog, capture=False):
       }})();
 {fit_tune_js}
     </script>
-""".format(picks=picks, head=head, rows=rows, tested=tested, store=store,
+""".format(picks=picks, head=head, rows=rows, tested=tested, store=store, affnote=affiliate_note(shops),
            fit_tune="" if capture else fit_tune_html(
                "Untick what does not matter to you; the rating row follows, and this browser "
                "remembers it, here and on the board list."),
@@ -1235,6 +1281,28 @@ def every_terminal_table():
     return "\n".join(out)
 
 
+def fill_buy(body, catalog):
+    """<!-- buy:<id> --> on a page: the board's tile with its shop links under
+    it. <!-- buy:note --> is the affiliate line for the shops those named."""
+    shops = []
+    def swap(match):
+        key = match.group(1)
+        if key == "note":
+            return "<!-- buy:note -->"
+        item = catalog["by_id"].get(key)
+        if not item:
+            sys.exit("buy: no board %s" % key)
+        links = buy_links(item)
+        for _, _, shop in links:
+            if shop and shop not in shops:
+                shops.append(shop)
+        btns = " ".join(buy_link(item, text, url, shop, "btn") for text, url, shop in links)
+        return ('<div class="buy-pick">\n%s\n<p class="buy-btns">%s</p>\n</div>'
+                % (tile(item), btns))
+    body = re.sub(r"<!-- buy:([\w-]+) -->", swap, body)
+    return body.replace("<!-- buy:note -->", affiliate_note(shops))
+
+
 def fill_catalog(body, catalog):
     """Swap the <!-- catalog:<group> --> markers a page leaves for tiles."""
     def swap(match):
@@ -1256,6 +1324,7 @@ def fill_catalog(body, catalog):
             sys.exit("unknown catalog group: %s" % group)
         return tiles(catalog[group])
     body = re.sub(r"<!-- catalog:(\w+) -->", swap, body)
+    body = fill_buy(body, catalog)
     # A module the page imports carries a hash of its content, so a browser that
     # cached the old one takes the new one after a change.
     import hashlib
@@ -1386,13 +1455,13 @@ def item_page(shell, item, catalog):
         actions.append('<a class="btn btn-primary" href="/flash/?board=%s" data-install>Install from the browser</a>'
                        % quote(m["flasher"]))
     shops = []
+    buy = {u for _, u, _ in buy_links(item)}
     for label, url in item["links"]:
         aff = affiliate_url(url)
-        if aff:
-            if aff[1] not in shops:
-                shops.append(aff[1])
-            actions.append('<a class="btn" href="%s" rel="sponsored noopener">%s</a>'
-                           % (html.escape(aff[0]), html.escape(label)))
+        if aff and aff[1] not in shops:
+            shops.append(aff[1])
+        if (aff[0] if aff else url) in buy:
+            actions.append(buy_link(item, label, aff[0] if aff else url, aff[1] if aff else None, "btn"))
         else:
             actions.append('<a class="btn" href="%s" rel="noopener">%s</a>'
                            % (html.escape(url), html.escape(label)))
@@ -1527,11 +1596,7 @@ def item_page(shell, item, catalog):
            summary=html.escape(m["summary"]), specs=spec_table(item),
            revnote=rev_note(item), trynote=try_note(item),
            actions=" ".join(actions), credit=credit,
-           affnote=('<p class="board-aff">The %s shop links are affiliate links: I get a small '
-                    'commission when you buy through them, and you pay the same. It goes toward new '
-                    'boards to support and test, and does not change how boards are rated. '
-                    '<a href="/disclaimer/#affiliate">More</a></p>'
-                    % html.escape(" and ".join(shops)) if shops else ""),
+           affnote=affiliate_note(shops),
            checks=candidate_checks(item), request=candidate_request(item),
            body=link_boards(render_markdown(item["body"], item["path"]),
                             set(catalog["by_id"]), skip={item["id"]}),
@@ -1589,7 +1654,7 @@ def catalog_page(shell, catalog):
       {fit_tune}
       <div class="cmp-cta">
         <p><strong>Choosing between a few?</strong> Put them side by side: the rating, chip, memory, Ethernet, PoE, Wi-Fi, microSD and the measured frame rate, with the best marked.</p>
-        <div class="cmp-cta-btns"><a class="btn btn-primary" href="/boards/compare/">Compare boards</a> <a class="btn" href="/boards/all/">Is my board supported?</a></div>
+        <div class="cmp-cta-btns"><a class="btn btn-primary" href="/boards/compare/">Compare boards</a> <a class="btn" href="/boards/buy/">Which one to buy</a> <a class="btn" href="/boards/all/">Is my board supported?</a></div>
       </div>
       <div class="cat-grid" id="cat-devices">
 {devices}

@@ -1,0 +1,124 @@
+---
+title: Which board to buy for an ESP32-P4 IP-KVM - ESP-KVM
+description: What to buy to build an IP-KVM with ESP-KVM: a finished JetKVM Mini, a PoE board with an HDMI capture board, the smallest PoE unit or a Wi-Fi-only board. Only boards that have run ESP-KVM.
+canonical: https://espkvm.io/boards/buy/
+og_type: article
+output: boards/buy/index.html
+---
+<!--
+  Only boards that have run ESP-KVM (status: tested) go on this page, and no
+  prices: they change by the month and by the shop. Every figure here is on the
+  board's own page, with where it came from.
+-->
+<style>
+  .buy-page .cat-grid {
+    margin: 14px 0 6px;
+  }
+  .buy-pick .cat-card {
+    height: auto;
+  }
+  .buy-btns {
+    margin: 8px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .buy-short li {
+    margin: 4px 0;
+  }
+</style>
+<div class="wrap">
+  <article class="board-page buy-page prose">
+    <p class="post-back"><a href="/boards/">&larr; All boards</a></p>
+    <h1>Which board to buy for ESP-KVM</h1>
+    <p class="lead">
+      An IP-KVM with ESP-KVM is an ESP32-P4 board and an HDMI capture board, or one
+      box that has both. Here is what I would buy for each use. Every board on this
+      page has run ESP-KVM, with me or with a user.
+    </p>
+
+    <h2>The short answer</h2>
+    <ul class="buy-short">
+      <li><strong>Nothing to wire:</strong> a <a href="#box">JetKVM Mini</a>, or the Mini W for Wi-Fi.</li>
+      <li><strong>One cable with PoE, the best picture:</strong> the <a href="#poe">Waveshare ESP32-P4-WIFI6-POE-ETH</a> and a Geekworm C790.</li>
+      <li><strong>The smallest PoE unit:</strong> the <a href="#small">M5Stack Unit PoE-P4</a> with its Add-on Display In. 720p only.</li>
+      <li><strong>Wi-Fi only, 5 GHz:</strong> the Mini W, or the <a href="#wifi">Waveshare ESP32-P4-WIFI6-DB</a> and a C790.</li>
+      <li><strong>The target keeps its own monitor:</strong> a <a href="#capture">C792</a> in place of the C790.</li>
+    </ul>
+
+    <h2 id="box">In one box: JetKVM Mini</h2>
+    <div class="cat-grid">
+<!-- buy:jetkvm-mini -->
+<!-- buy:jetkvm-mini-w -->
+    </div>
+    <p>
+      The capture, the case and a small screen are built in, so there is nothing to
+      wire. It comes with JetKVM's own firmware: you back that up and flash ESP-KVM
+      over USB, and the steps are on the <a href="/boards/jetkvm-mini/">Mini's page</a>.
+      I tested the Mini myself, and a user runs the Mini W over Wi-Fi. Neither gets
+      HDMI sound: the capture chip's audio lines are not wired to the ESP32-P4.
+    </p>
+
+    <h2 id="poe">One cable with PoE: ESP32-P4-WIFI6-POE-ETH and a C790</h2>
+    <div class="cat-grid">
+<!-- buy:p4-poe -->
+<!-- buy:c790 -->
+    </div>
+    <p>
+      One Ethernet cable powers it and carries the network, and it has Wi-Fi as
+      well. With a rev 3.x chip it gives 1080p over H.264 at 23 fps. The C790 plugs
+      into its 15-pin camera connector. It brings CEC, and HDMI sound over three extra wires.
+    </p>
+    <p>
+      <strong>Ask for a rev 3.x chip.</strong> The marking ends in an X:
+      ESP32-P4NRW32X. Rev 3.x is much faster at H.264, about 25 fps at 1080p
+      against 8-11 on rev 1.x, and Waveshare's documents name both.
+      On PoE, the USB cable to the target needs its 5 V wire cut. The
+      <a href="/boards/p4-poe/">board's page</a> says why.
+    </p>
+
+    <h2 id="small">The smallest with PoE: M5Stack Unit PoE-P4</h2>
+    <div class="cat-grid">
+<!-- buy:m5-poe-p4 -->
+<!-- buy:m5-addon-display-in -->
+    </div>
+    <p>
+      A finished unit in its own case, 64 x 24 x 20 mm, powered over PoE. It takes
+      HDMI through M5Stack's Add-on Display In, which also has the microSD slot.
+      The picture is 720p: MJPEG at 21-23 fps, H.264 at 17.
+    </p>
+
+    <h2 id="wifi">Wi-Fi only: ESP32-P4-WIFI6-DB and a C790</h2>
+    <div class="cat-grid">
+<!-- buy:p4-wifi6-db -->
+<!-- buy:c790 -->
+    </div>
+    <p>
+      Dual-band Wi-Fi 6 through an ESP32-C5, and a rev 3.x chip on every board. It
+      has no Ethernet. The C790's 22-pin ribbon fits its camera connector. The USB
+      to the target is on a 4-pin header, so you need a lead from that header to
+      USB-A. If you would rather not make one, the Mini W does the same with
+      nothing to wire.
+    </p>
+
+    <h2 id="capture">Capture boards</h2>
+    <div class="cat-grid">
+<!-- buy:c790 -->
+<!-- buy:c792 -->
+<!-- buy:waveshare-19137 -->
+    </div>
+    <ul>
+      <li><strong>Geekworm C790:</strong> the one I use. Both ribbons are in the box, 15-pin and 22-pin, so it fits every board here but the M5Stack and the Mini. CEC, and HDMI sound over three extra wires.</li>
+      <li><strong>Geekworm C792:</strong> the same chip with an HDMI output, for a monitor that stays on the target. It takes up to 4K60 and scales it down to 1080p. It needs its own 5 V, and the cable is in the box.</li>
+      <li><strong>Waveshare HDMI to CSI adapter:</strong> a full-size HDMI socket and a 15-pin ribbon.</li>
+    </ul>
+
+    <h2>Before you pay</h2>
+    <ul>
+      <li>The chip needs 32 MB of PSRAM: <strong>NRW32</strong> in the marking. Nobody has tried ESP-KVM on an NRW16.</li>
+      <li>Already have a board? <a href="/boards/all/">Check it in the full list</a>, or plug it in and <a href="/tools/#board-check">read it in the browser</a>.</li>
+      <li>Choosing between a few? <a href="/boards/compare/">Put them side by side</a>.</li>
+    </ul>
+<!-- buy:note -->
+  </article>
+</div>

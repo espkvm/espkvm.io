@@ -26,7 +26,7 @@ photo_style: product
 
 The JetKVM Mini is a small ready-made KVM. Inside is the ESP32-P4X, the chip ESP-KVM runs on, with the same 32 MB of PSRAM and a TC358743 for the HDMI input. The box, the screen and the USB port are already there, so nothing else is needed. Thank you, JetKVM, for building it and for publishing its firmware.
 
-ESP-KVM is tested on a real Mini: the picture, Ethernet and updates over the network, keyboard and mouse, the screen and its button, the microSD slot and sound. On the [Mini W](/boards/jetkvm-mini-w/) everything but the Wi-Fi is the same hardware. Its Wi-Fi has not run yet: I do not have one.
+ESP-KVM is tested on a real Mini: the picture, Ethernet and updates over the network, keyboard and mouse, the screen and its button, the microSD slot and sound. The [Mini W](/boards/jetkvm-mini-w/) is the same hardware with Wi-Fi in place of the Ethernet, and a user runs ESP-KVM on one.
 
 ## What the image uses
 
