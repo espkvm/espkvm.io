@@ -173,6 +173,8 @@ AFFILIATE = {
     "www.waveshare.com": ("Waveshare", "aff_id=184311"),
     "www.sparkfun.com": ("SparkFun", "affiliate_code=zcszjUEo18&referring_service=link"),
     "www.dfrobot.com": ("DFRobot", "tracking=MmZm7Z"),
+    # AliExpress links come tagged from its affiliate portal, one per product.
+    "s.click.aliexpress.com": ("AliExpress", ""),
 }
 
 
@@ -182,6 +184,8 @@ def affiliate_url(url):
     shop = AFFILIATE.get(parts.netloc)
     if not shop:
         return None
+    if not shop[1]:
+        return url, shop[0]
     return url + ("&" if parts.query else "?") + shop[1], shop[0]
 
 

@@ -19,7 +19,7 @@ stays under 4 GB, on exFAT too. It costs 12 KB of flash.
 A browser keeps some keys for itself. Alt+Tab, Ctrl+W and the Windows key
 never reached the target, and Ctrl+W closed the console. In full screen, with
 control taken, there is now an "All keys" button. It asks Chromium for those
-keys, and Esc gives them back. Firefox and Safari have nothing like it, so
+keys, and ~~Esc gives them back~~ holding Esc gives them back (since 0.96.0). Firefox and Safari have nothing like it, so
 they do not show the button. And closing the tab while you have control now
 asks first.
 

@@ -19,6 +19,7 @@ spec.HDMI-CEC: no; the line is wired to the chip, but its CEC is undocumented
 spec.HDMI audio: no; the chip's audio pins are not connected
 spec.Measured: 720p MJPEG at 23 fps
 link.M5Stack shop page: https://shop.m5stack.com/products/add-on-display-in-for-poe-p4-lt6911d
+link.AliExpress: https://s.click.aliexpress.com/e/_c4cMsPsD
 photo: board.webp
 photo_style: product
 ---
