@@ -24,7 +24,7 @@ Before you rely on it:
 - The target is on a network with the console. So the USB network needs the console's login on, and the device ignores an address in the tailnet's or the hotspot's range, since the target hands out the addresses here.
 - It also ignores an address in a subnet its Ethernet or Wi-Fi is on already, or the two networks would mix. NetworkManager's shared mode hands out 10.42.0.x, so if your LAN uses that range, give the shared connection another one: `nmcli connection modify <name> ipv4.addresses 10.43.0.1/24`.
 
-It takes the same USB endpoints as the serial port, so with virtual media on, the two do not fit together. The old BIOS keyboard and a pad-only gamepad take the whole port. A profile with one of them, such as the one for a Nintendo Switch, leaves the network out while it is active, and the network comes back with the next profile.
+~~It takes the same USB endpoints as the serial port, so with virtual media on, the two do not fit together.~~ Since [0.97.0](/blog/0-97-0-direct-touch/) they fit: the target gets one mouse instead of two. The old BIOS keyboard and a pad-only gamepad take the whole port. A profile with one of them, such as the one for a Nintendo Switch, leaves the network out while it is active, and the network comes back with the next profile.
 
 ## Esc goes to the target
 

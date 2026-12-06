@@ -1025,10 +1025,10 @@
         stroke-width: 1.2;
       }
       .fit-i .scr.f-on {
-        stroke: #4c9aff;
+        stroke: #a6e35a;
       }
       .fit-i path.f-on {
-        fill: #4c9aff;
+        fill: #a6e35a;
       }
       .fit-i path.f-off {
         fill: #5d6975;
@@ -1037,10 +1037,25 @@
         stroke: #5d6975;
       }
       .fit-i .on {
-        fill: #4c9aff;
+        fill: #a6e35a;
       }
       .fit-i .off {
         fill: #5d6975;
+      }
+      /* What an untested board is missing until someone runs it on a board:
+         the same screens, empty, with a dashed red frame. */
+      .fit-i .scr.f-pend {
+        stroke: #f0605a;
+        stroke-dasharray: 2 1.5;
+      }
+      .fit-i .pend {
+        fill: none;
+        stroke: #f0605a;
+        stroke-width: 0.45;
+      }
+      .fit-i path.f-pend {
+        fill: #f0605a;
+        opacity: 0.6;
       }
       .board-specs .cat-fit {
         display: inline-flex;

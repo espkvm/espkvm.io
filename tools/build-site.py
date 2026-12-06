@@ -549,8 +549,11 @@ def compare_cells(d, catalog):
                        else '<span class="cat-status untested">Untested</span>', int(tested))
     halves, parts = fit(d)
     earned = ",".join("%g" % (p * g) for (p, _), (_, g) in zip(FIT, parts))
-    cells["Fit for a KVM"] = ('<span class="cat-fit" data-fit="%s">%s</span> <span class="fit-t">%s</span>'
-                              % (earned, fit_icons(halves), fit_text(halves)), halves)
+    pend = fit_pending(d)
+    cells["Fit for a KVM"] = ('<span class="cat-fit" data-fit="%s"%s>%s</span> <span class="fit-t">%s</span>'
+                              % (earned, ' data-pend="1"' if pend else "", fit_icons(halves, pend),
+                                 fit_text(halves) + (" (%s once tested)" % fit_text(halves + pend) if pend else "")),
+                              halves)
     chip = specs.get("Chip", "")
     cells["Chip"] = (chip, int("rev 3" in chip))
 
@@ -684,7 +687,8 @@ def compare_page(shell, catalog, capture=False):
                 "choosing between; the address of this page keeps the choice, so it can "
                 "be sent to someone. \"Untested\" means built from the vendor's schematic "
                 "and not yet run by anyone. Green marks the best of the boards shown. "
-                "The first row is the board's rating for a KVM, out of five.")
+                "The first row is the board's rating for a KVM, out of five. Dashed screens on an "
+                "untested board are missing until someone tests it on hardware.")
         other = '<a href="/boards/compare/capture/">Compare the capture boards &rarr;</a> &middot; <a href="/boards/all/">Every ESP32-P4 board, supported or not &rarr;</a>'
 
     content = """
@@ -896,11 +900,15 @@ def logo_pixels():
 LOGO_ESP, LOGO_KVM = logo_pixels()
 
 
-def fit_icon(state):
+def fit_icon(state, pend=None):
     """One small screen showing the logo: blue letters for a point (state 2),
-    grey for none (0); half a point (1) lights ESP and leaves KVM grey."""
-    esp, kvm = ("on", "on") if state == 2 else ("on", "off") if state == 1 else ("off", "off")
-    frame = "f-on" if state else "f-off"
+    grey for none (0); half a point (1) lights ESP and leaves KVM grey. @p pend
+    is the same count once the board is tested: the halves it would add are
+    drawn dashed, "pend"."""
+    pend = state if pend is None else max(state, pend)
+    half = lambda n: "on" if state >= n else "pend" if pend >= n else "off"
+    esp, kvm = half(1), half(2)
+    frame = "f-on" if state else "f-pend" if pend else "f-off"
     return ('<svg class="fit-i" viewBox="0 0 23 20" width="27" height="23" aria-hidden="true">'
             '<rect x="0.6" y="0.6" width="21.8" height="15.8" rx="2" class="scr %s"/>'
             '<g transform="translate(3 3)"><path d="%s" class="%s"/><path d="%s" class="%s"/></g>'
@@ -908,9 +916,18 @@ def fit_icon(state):
             % (frame, LOGO_ESP, esp, LOGO_KVM, kvm, frame))
 
 
-def fit_icons(halves):
-    """Five screens for a score in halves."""
-    return "".join(fit_icon(min(2, max(0, halves - 2 * i))) for i in range(5))
+def fit_icons(halves, pending=0):
+    """Five screens for a score in halves; @p pending more halves, the ones an
+    untested board gets once someone runs it, drawn dashed."""
+    clamp = lambda h, i: min(2, max(0, h - 2 * i))
+    return "".join(fit_icon(clamp(halves, i), clamp(halves + pending, i)) for i in range(5))
+
+
+def fit_pending(item):
+    """Halves an untested board gains once it is tested on hardware."""
+    if item["meta"].get("status") == "tested":
+        return 0
+    return int(item["fit_points"] + FIT[0][0] + 0.5 + 1e-9) - int(item["fit_points"] + 0.5 + 1e-9)
 
 
 def fit_text(halves):
@@ -938,8 +955,11 @@ def fit_breakdown(item):
                 "which one arrives. With rev 1.x it scores %s. "
                 '<a href="/tools/#board-check">Read the chip in the browser</a>.</p>'
                 % fit_text(int(item["fit_points"] - FIT[1][0] + 0.5 + 1e-9)))
-    return ('<span class="cat-fit">%s</span> <strong>%s</strong> <span class="fit-sum">%g of 10 points</span>'
-            '<ul class="fit-list">%s</ul>%s' % (fit_icons(halves), fit_text(halves), item["fit_points"], rows, warn))
+    pend = fit_pending(item)
+    once = (' <span class="fit-sum">%s once tested on hardware</span>' % fit_text(halves + pend)) if pend else ""
+    return ('<span class="cat-fit">%s</span> <strong>%s</strong> <span class="fit-sum">%g of 10 points</span>%s'
+            '<ul class="fit-list">%s</ul>%s' % (fit_icons(halves, pend), fit_text(halves), item["fit_points"], once,
+                                                 rows, warn))
 
 
 def fit_title(item):
@@ -948,6 +968,9 @@ def fit_title(item):
     note = ("\nRated for a rev 3.x unit; with rev 1.x it scores %s"
             % fit_text(int(item["fit_points"] - FIT[1][0] + 0.5 + 1e-9))
             if sold_both(item) else "")
+    pend = fit_pending(item)
+    if pend:
+        note += "\nDashed: missing until someone tests it on hardware, then %s" % fit_text(halves + pend)
     return "Fit for a KVM: %s%s\n%s" % (fit_text(halves), note, "\n".join(
         ("\u2713 " if g == 1 else "\u25d0 " if g else "\u2717 ") + label for label, g in parts))
 
@@ -984,7 +1007,13 @@ def fit_tune_js(after):
             var got = 0;
             el.dataset.fit.split(",").forEach(function (v, i) { if (off.indexOf(i) < 0) got += +v; });
             var h = max ? Math.floor(got / max * 10 + 0.5 + 1e-9) : 0, out = "";
-            for (var i = 0; i < 5; i++) out += ICONS[Math.min(2, Math.max(0, h - 2 * i))];
+            /* untested: what "tested" would add, if it counts, drawn dashed */
+            var gotP = got + (el.dataset.pend && off.indexOf(0) < 0 ? W[0] : 0);
+            var p = max ? Math.floor(gotP / max * 10 + 0.5 + 1e-9) : 0;
+            for (var i = 0; i < 5; i++) {
+              var e = Math.min(2, Math.max(0, h - 2 * i)), q = Math.min(2, Math.max(0, p - 2 * i));
+              out += ICONS[e * 3 + q];
+            }
             el.innerHTML = out;
             el.setAttribute("aria-label", "Fit for a KVM: " + h / 2 + " of 5");
             var t = el.nextElementSibling;
@@ -1002,7 +1031,8 @@ def fit_tune_js(after):
           apply();
         });
         if (off.length) apply();
-      })();""" % (json.dumps([p for p, _ in FIT]), json.dumps([fit_icon(st) for st in range(3)]), after)
+      })();""" % (json.dumps([p for p, _ in FIT]),
+             json.dumps([fit_icon(st, pd) for st in range(3) for pd in range(3)]), after)
 
 
 def by_fit(devices):
@@ -1055,8 +1085,10 @@ def tile(item):
     if m.get("kind") == "device" and item["section"] == "boards" and not planned:
         halves, parts = fit(item)
         earned = ",".join("%g" % (p * g) for (p, _), (_, g) in zip(FIT, parts))
-        rating = ('\n              <span class="cat-fit" data-fit="{e}" title="{tip}" aria-label="Fit for a KVM: {t}">{i}</span>'
-                  .format(e=earned, tip=html.escape(fit_title(item)), t=fit_text(halves), i=fit_icons(halves)))
+        pend = fit_pending(item)
+        rating = ('\n              <span class="cat-fit" data-fit="{e}"{dp} title="{tip}" aria-label="Fit for a KVM: {t}">{i}</span>'
+                  .format(e=earned, dp=' data-pend="1"' if pend else "", tip=html.escape(fit_title(item)),
+                          t=fit_text(halves), i=fit_icons(halves, pend)))
     return """          <a class="cat-card{off}" href="{url}" data-f="{keys}" data-item-id="{iid}" data-item-name="{iname}" data-item-category="{icat}">
             <span class="cat-photo{fit}" aria-hidden="true"><img src="{photo}" width="{w}" height="{h}" loading="lazy" alt="{iname}" /></span>
             <span class="cat-body">
@@ -1680,7 +1712,7 @@ def catalog_page(shell, catalog):
 
       <h2 class="cat-head" id="devices">ESP32-P4 boards <span class="cat-count" id="cat-count">{n}</span></h2>
       <div class="cat-filters" id="cat-filters" hidden>{buttons}</div>
-      <p class="cat-note">Sorted by how well a board suits a KVM, out of five screens. Tested on hardware counts most, then a rev 3.x chip, Ethernet, PoE, a plain USB cable to the target, Wi-Fi, microSD, a capture ribbon that fits as is and a small board (up to 20 cm² for the whole half point, up to 40 for half of it). Each board's page says what it has and what it lacks.</p>
+      <p class="cat-note">Sorted by how well a board suits a KVM, out of five screens. Tested on hardware counts most, then a rev 3.x chip, Ethernet, PoE, a plain USB cable to the target, Wi-Fi, microSD, a capture ribbon that fits as is and a small board (up to 20 cm² for the whole half point, up to 40 for half of it). Each board's page says what it has and what it lacks. On an untested board, the dashed screens are missing until someone tests it on hardware.</p>
       {fit_tune}
       <div class="cmp-cta">
         <p><strong>Choosing between a few?</strong> Put them side by side: the rating, chip, memory, Ethernet, PoE, Wi-Fi, microSD and the measured frame rate, with the best marked.</p>
