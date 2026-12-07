@@ -888,6 +888,21 @@ output: index.html
           </div>
         </details>
 
+        <details class="faq-item">
+          <summary>Windows has no driver for &ldquo;ESP-KVM Network&rdquo;</summary>
+          <div class="prose">
+            <p>
+              That is the network card of the
+              <a href="/blog/0-96-0-network-over-the-usb-cable/">USB network</a>.
+              Its driver comes with Windows 10 1903 and later. To pick it by
+              hand, open Device Manager, right-click
+              <strong>ESP-KVM Network</strong> and choose
+              <strong>Update driver &rarr; Browse my computer &rarr; Let me pick
+              &rarr; Network adapters &rarr; Microsoft &rarr; UsbNcm Host
+              Device</strong>.
+            </p>
+          </div>
+        </details>
         <details class="faq-item" id="faq-serial">
           <summary>How do I connect the target's serial console?</summary>
           <div class="prose">
