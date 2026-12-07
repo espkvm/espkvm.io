@@ -5,6 +5,7 @@ kind: capture
 status: untested
 order: 40
 role: The capture - RK628H, not tested yet
+description: Waveshare's HDMI to CSI adapter with a Rockchip RK628H, for an ESP32-P4 IP-KVM. ESP-KVM has a driver for it, not yet tested on hardware.
 summary: Waveshare's adapter with a Rockchip RK628H. The driver is written but has never run on one.
 bridge: RK628H
 spec.Bridge: Rockchip RK628H

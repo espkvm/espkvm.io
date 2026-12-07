@@ -5,6 +5,7 @@ kind: device
 status: untested
 order: 160
 role: Not tested on hardware - not sold yet
+description: An ESP-KVM image for an M5Stack Unit PoE-P4 with a rev 3.x chip. M5Stack does not list one yet.
 summary: An image for a Unit PoE-P4 with a rev 3.x chip. M5Stack does not list one yet.
 flasher: m5-poe-p4x
 capture: m5-addon-display-in

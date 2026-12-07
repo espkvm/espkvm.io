@@ -1274,8 +1274,10 @@ def every_page(shell, e):
     return render_page(shell, {
         "title": title,
         "og_title": e["name"],
-        "description": "Can the %s run ESP-KVM, the open-source IP-KVM firmware? %s %s" % (
-            e["name"], EVERY_VERDICT_TEXT[v], e["note"].split(". ")[0].rstrip(".") + "."),
+        # A long name leaves no room for the verdict next to what ESP-KVM is.
+        "description": "Can the %s run ESP-KVM%s? %s %s" % (
+            e["name"], "" if len(e["name"]) > 45 else ", the open-source IP-KVM firmware",
+            EVERY_VERDICT_TEXT[v], e["note"].split(". ")[0].rstrip(".") + "."),
         "canonical": url,
     }, content, json_ld(breadcrumbs(("ESP-KVM", SITE + "/"), ("Boards", SITE + "/boards/"),
                                     ("Every ESP32-P4 board", SITE + "/boards/all/"), (e["name"], url))))

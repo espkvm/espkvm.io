@@ -8,6 +8,7 @@ status: tested
 order: 2
 role: Keyboard for the terminal (optional)
 chip: I2C keyboard
+description: The keyboard that clips onto the M5Stack Tab5. The ESP-KVM terminal finds it by itself, and what you type goes to the target computer.
 summary: The keyboard that clips onto the Tab5. The ESP-KVM terminal finds it by itself and types on the target with it.
 spec.Connection: the Tab5's expansion connector, I2C at 0x6D
 spec.Setting: none, found by itself

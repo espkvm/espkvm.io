@@ -1,6 +1,7 @@
 ---
 title: ESP32-P4 IP-KVM enclosure, enhanced
 author: dangamboa
+description: A 3D-printed IP-KVM case for the Waveshare ESP32-P4-WIFI6-POE-ETH, with thicker walls, a microSD slot, an SMA antenna cutout and more vents.
 summary: jrowny's box for the Waveshare ESP32-P4-WIFI6-POE-ETH, with thicker walls, a microSD slot, an SMA antenna cutout. It also has more vents and four holes for the power and reset wires.
 boards: p4-poe
 photo_credit: Photo by the author.
