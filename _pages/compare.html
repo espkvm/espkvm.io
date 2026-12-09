@@ -1,6 +1,6 @@
 ---
-title: PiKVM vs JetKVM vs NanoKVM vs PicoKVM vs ESP-KVM, compared
-description: How ESP-KVM, an open-source IP-KVM with no Linux, compares with PiKVM, JetKVM, JetKVM Mini, NanoKVM, PicoKVM and GL.iNet Comet. What each does better, and when to pick something else.
+title: PiKVM vs JetKVM vs NanoKVM vs ESP-KVM: which IP-KVM to pick
+description: Looking for a PiKVM or JetKVM alternative? PiKVM, JetKVM, NanoKVM, PicoKVM, GL.iNet Comet and ESP-KVM side by side, every fact sourced, and when to pick which.
 canonical: https://espkvm.io/compare/
 og_type: article
 output: compare/index.html
@@ -180,7 +180,7 @@ output: compare/index.html
     {
       "@type": "Question",
       "name": "How is ESP-KVM different from JetKVM Mini?",
-      "acceptedAnswer": { "@type": "Answer", "text": "They use the same ESP32-P4 chip. JetKVM Mini is a finished product, on sale since 26 October 2026, and its firmware is open source. ESP-KVM is open-source firmware for seventeen ESP32-P4 devices: off-the-shelf boards you connect to an HDMI capture board yourself, and now the JetKVM Mini and Mini W themselves (tested on a real Mini)." }
+      "acceptedAnswer": { "@type": "Answer", "text": "They use the same ESP32-P4 chip. JetKVM Mini is a finished product, on sale since 26 October 2026, and its firmware is open source. ESP-KVM is open-source firmware for 22 ESP32-P4 devices: off-the-shelf boards you connect to an HDMI capture board yourself, and now the JetKVM Mini and Mini W themselves (tested on a real Mini)." }
     },
     {
       "@type": "Question",
@@ -273,7 +273,7 @@ output: compare/index.html
         </tr>
         <tr>
           <td>What you get</td>
-          <td class="us win">Firmware for <a href="/boards/">seventeen devices</a> from several makers, the JetKVM Mini among them (twelve run on hardware so far), plus an HDMI capture board you connect</td>
+          <td class="us win">Firmware for <a href="/boards/">22 devices</a> from several makers, the JetKVM Mini among them (14 run on hardware so far), plus an HDMI capture board you connect</td>
           <td>Finished appliance</td>
           <td>Finished appliance</td>
           <td>Finished appliance, on sale since 26 October 2026</td>
@@ -452,7 +452,7 @@ output: compare/index.html
     <li><strong>No vendor cloud, ever.</strong> Tailscale and WireGuard run inside the firmware: the device joins your own tailnet and is reached directly. There is no account with me to create and no service of mine in the path - nothing that can be switched off, changed or bought out from under you. Several others build remote access around their own service: JetKVM's goes through JetKVM Cloud with a Google sign-in, GL.iNet has its own cloud and app. Both are optional, and JetKVM's cloud is open source and can be self-hosted.</li>
     <li><strong>Nothing to administer.</strong> No Linux, no package updates, no operating system on an SD card. It is ready about 15 seconds after power-on and does one job.</li>
     <li><strong>Automation on the device.</strong> Runbooks wait for words on a text screen (<code>wait Press F2</code>) and press keys, on the device itself, with the browser closed. The device can watch a BIOS or console for phrases while nobody is looking. Home Assistant picks everything up by itself over MQTT.</li>
-    <li><strong>Hardware you choose.</strong> <a href="/boards/">Fifteen ESP32-P4 boards</a> are supported (ten of them run on hardware so far), from a small Ethernet board to PoE and Wi-Fi ones, and the M5Stack Unit PoE-P4 with its HDMI add-on. If one maker stops selling a board, another one works.</li>
+    <li><strong>Hardware you choose.</strong> <a href="/boards/">22 ESP32-P4 devices</a> are supported (14 of them run on hardware so far), from a small Ethernet board to PoE and Wi-Fi ones, and the M5Stack Unit PoE-P4 with its HDMI add-on. If one maker stops selling a board, another one works.</li>
     <li><strong>Everything is open.</strong> The firmware and the web console are Apache-2.0, published and building in public CI.</li>
   </ul>
 
