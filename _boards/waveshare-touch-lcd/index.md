@@ -12,6 +12,7 @@ spec.Chip: ESP32-P4, rev 1.x or rev 3.x (an image for each)
 spec.Memory: 32 MB PSRAM, 32 MB flash
 spec.Network: Wi-Fi 6 (ESP32-C6 over SDIO), no Ethernet
 spec.To the target: USB-A (A-to-A cable, 5 V wire cut)
+spec.Flashing port: USB-C, the one marked UART
 spec.Capture connector: 15-pin 1.0 mm camera connector, Raspberry Pi order
 spec.microSD: yes
 spec.Size: 164 x 97 mm

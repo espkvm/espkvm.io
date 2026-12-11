@@ -13,6 +13,7 @@ spec.Memory: 32 MB PSRAM, 32 MB flash
 spec.Size: 68 x 55 mm
 spec.Network: 100M Ethernet with PoE, Wi-Fi 6 (ESP32-C6)
 spec.To the target: USB-A
+spec.Flashing port: USB-C
 spec.Capture connector: 15-pin Raspberry Pi camera connector
 spec.microSD: yes
 spec.Measured: 1080p H.264 at 23 fps (rev 3.x)

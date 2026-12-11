@@ -12,6 +12,7 @@ spec.Memory: 32 MB PSRAM, 16 MB flash
 spec.Size: 85 x 56 mm
 spec.Network: 100M Ethernet, Wi-Fi 6 (ESP32-C6)
 spec.To the target: USB-C, the OTG-HS one
+spec.Flashing port: USB-C, the one marked UART
 spec.Capture connector: 15-pin Raspberry Pi camera connector
 spec.microSD: yes
 link.VIEWE documentation: https://github.com/VIEWESMART/ESP32-P4-Pi

@@ -13,12 +13,14 @@ spec.Memory: 32 MB PSRAM, 16 MB flash
 spec.Capture: HDMI in, built in (TC358743)
 spec.Network: Wi-Fi 6 on 2.4 and 5 GHz (ESP32-C5)
 spec.To the target: USB-C
+spec.Flashing port: EXT (Power EXT), with USB Debugging turned on
 spec.Screen: 240x240 colour (ST7789)
 spec.microSD: yes
 spec.Power: 5 V, 500 mA, from either USB-C port
 spec.HDMI audio: no, the capture chip's audio lines are not wired to the P4
 spec.Size: 42 x 42 x 23 mm
 link.JetKVM product page: https://jetkvm.com/products/jetkvm-mini
+keep_firmware: yes
 flasher: jetkvm-mini-w
 photo: board.webp
 photo_style: product

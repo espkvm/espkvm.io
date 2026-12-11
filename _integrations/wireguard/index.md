@@ -2,7 +2,7 @@
 name: WireGuard
 title: ESP-KVM over WireGuard
 page_title: WireGuard IP-KVM, with the client in the firmware - ESP-KVM
-description: ESP-KVM has a WireGuard client in its firmware. It connects to a WireGuard server of yours and answers at its tunnel address, while the console stays open on the local network too.
+description: ESP-KVM has a WireGuard client in its firmware. It connects to a WireGuard server of yours, and the console stays open on the local network too.
 tip: WireGuard client, to a hub of your own
 summary: A split tunnel to a WireGuard hub of your own.
 mark: mark.svg

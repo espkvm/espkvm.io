@@ -7,6 +7,7 @@ order: 40
 role: Clock (optional)
 chip: RTC8563
 summary: An RTC8563 (a PCF8563 twin) with its battery inside and a Grove connector.
+description: The M5Stack Unit RTC keeps ESP-KVM's clock through a power cut with its own battery. It plugs into the Unit PoE-P4 and takes four wires on other boards.
 boards: m5-poe-p4
 spec.Chip: RTC8563, at 0x51
 spec.Connector: Grove (HY2.0-4P), cable in the box

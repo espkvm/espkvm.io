@@ -13,6 +13,7 @@ spec.Memory: 32 MB PSRAM, 32 MB flash
 spec.Size: 78 x 21 mm
 spec.Network: 100M Ethernet, PoE with an add-on module (in the ESP32-P4-POE-ETH kits)
 spec.To the target: USB 2.0 OTG on an MX1.25 connector
+spec.Flashing port: USB-C
 spec.Capture connector: 22-pin 0.5 mm camera connector (the Pi 5 / Zero kind)
 spec.microSD: yes
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-eth.htm
@@ -21,7 +22,7 @@ photo: board.webp
 photo_style: product
 ---
 
-The board ESP-KVM was written on, and the default image: the flasher offers it
+The board ESP-KVM was written on, and the default image: the flasher lists it
 first. Ethernet only, no Wi-Fi.
 
 ## Wiring

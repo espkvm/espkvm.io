@@ -13,6 +13,7 @@ spec.Memory: 32 MB PSRAM, 16 MB flash
 spec.Size: 69 x 53 mm (Arduino Uno)
 spec.Network: 100M Ethernet (TI DP83825I), 802.3af PoE
 spec.To the target: USB-C, the one marked OTG
+spec.Flashing port: USB-C, the one marked Serial/JTAG
 spec.Capture connector: 22-pin 0.5 mm camera connector (Pi 5 kind)
 spec.microSD: yes
 link.SparkFun product page: https://www.sparkfun.com/sparkfun-iot-redboard-esp32-p4-poe.html

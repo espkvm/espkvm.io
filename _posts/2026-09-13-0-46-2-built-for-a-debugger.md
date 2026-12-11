@@ -1,6 +1,6 @@
 ---
 title: Compiled for a debugger all along
-description: 0.46.2 is the first build at -O2. Also why a device with 314 KB of free RAM could not find 155 KB of it, and a watchdog that now reboots instead of writing a warning.
+description: 0.46.2 is the first build at -O2. Also why a device with 314 KB of free RAM could not find 155 KB of it, and a watchdog that now reboots the device.
 tags: video, diagnostics, update
 date: 2026-09-13
 ---

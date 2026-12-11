@@ -13,6 +13,7 @@ spec.Memory: 32 MB PSRAM, 16 MB flash
 spec.Size: 85 x 56 mm
 spec.Network: 100M Ethernet, PoE with an add-on module (not included), Wi-Fi 6 (ESP32-C6)
 spec.To the target: USB-A (jumper; A-to-A cable, 5 V wire cut)
+spec.Flashing port: USB-C
 spec.Capture connector: 15-pin Raspberry Pi camera connector
 spec.microSD: yes
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-module-dev-kit.htm

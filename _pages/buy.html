@@ -33,11 +33,18 @@ output: boards/buy/index.html
   .buy-card:hover {
     border-color: var(--accent);
   }
-  .buy-foot {
+  .buy-page .buy-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin: 0;
-    padding: 9px 12px;
+    padding: 12px;
     border-top: 1px solid var(--border);
+  }
+  .buy-foot .btn {
+    padding: 9px 12px;
     font-size: 14px;
+    text-decoration: none;
   }
   .buy-cases {
     margin: 8px 0 0;

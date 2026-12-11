@@ -2,6 +2,7 @@
 title: ESP32-P4-NANO KVM 10-inch rack mount
 author: Crisspii
 summary: A 10-inch rack panel that holds one or two ESP32-P4-NANO KVMs in their printed cases.
+description: A 3D-printed front panel that holds one or two ESP32-P4-NANO KVMs in a 10-inch rack, in their cases, with or without the OLED. By Crisspii, on MakerWorld.
 boards: p4-nano
 photo: case.webp
 photo_style: photo

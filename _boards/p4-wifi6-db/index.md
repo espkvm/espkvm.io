@@ -14,6 +14,7 @@ spec.Size: 70 x 21 mm, 76 mm with the PCB antenna
 spec.Antenna: two versions, a PCB antenna on the board or an external FPC one on a cable; tested with the FPC one
 spec.Network: dual-band Wi-Fi 6 (ESP32-C5) only
 spec.To the target: USB OTG on a 4-pin header
+spec.Flashing port: USB-C
 spec.Capture connector: 22-pin 0.5 mm camera connector (Pi 5 kind)
 spec.microSD: yes
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-wifi6-db.htm

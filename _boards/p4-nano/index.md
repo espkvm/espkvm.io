@@ -14,6 +14,7 @@ spec.Size: 50 x 50 mm
 spec.Network: 100M Ethernet, PoE with the add-on PoE module (in kits B, C and D), Wi-Fi 6 (ESP32-C6)
 spec.microSD: yes, pins not confirmed on hardware yet
 spec.To the target: USB-A (A-to-A cable, 5 V wire cut)
+spec.Flashing port: USB-C
 spec.Capture connector: 15-pin Raspberry Pi camera connector
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-nano.htm
 photo: board.jpg

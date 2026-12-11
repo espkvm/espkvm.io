@@ -9,6 +9,7 @@ order: 20
 role: A button on the box (optional)
 chip: Button
 summary: A push button on a Grove cable. A short press and a 1.5 s hold each run an action - the target's power button, reset, Wake-on-LAN, a runbook, a dashcam clip, a screenshot.
+description: The M5Stack Unit Button on an ESP-KVM box. A short press or a hold runs an action: the target's power button, reset, Wake-on-LAN or a screenshot.
 spec.Wiring: the yellow Grove wire to a free GPIO; pressed reads low
 spec.Setting: Settings → Power → Button on the box
 spec.Firmware: 0.61.0 or newer

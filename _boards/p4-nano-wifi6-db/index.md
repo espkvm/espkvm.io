@@ -6,6 +6,7 @@ status: tested
 order: 130
 role: The device - community-tested
 summary: The NANO with a dual-band ESP32-C5, so it can join a 5 GHz network.
+description: The ESP32-P4-NANO with a dual-band ESP32-C5: Ethernet, Wi-Fi 6 on 2.4 and 5 GHz, microSD and ready ESP-KVM firmware.
 flasher: p4-nano-wifi6-db
 capture: c790, c792, waveshare-19137
 spec.Chip: ESP32-P4, rev 3.x
@@ -14,6 +15,7 @@ spec.Size: 52 x 50 mm
 spec.Network: 100M Ethernet, PoE with the add-on PoE module (in kits B, C and D), dual-band Wi-Fi 6 (ESP32-C5)
 spec.microSD: yes
 spec.To the target: USB-A (A-to-A cable, 5 V wire cut)
+spec.Flashing port: USB-C
 spec.Capture connector: 15-pin Raspberry Pi camera connector
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-nano-wifi6-db.htm
 photo: board.webp

@@ -13,6 +13,7 @@ spec.Size: 60 x 25.4 mm
 spec.Network: Wi-Fi 6 (ESP32-C6) only
 spec.microSD: yes
 spec.To the target: USB-C, the OTG-HS one
+spec.Flashing port: USB-C, the one beside the RST button
 spec.Capture connector: 15-pin Raspberry Pi camera connector
 spec.Measured: about 9 fps of 1080p MJPEG over Wi-Fi (0.56.2)
 link.DFRobot product page: https://www.dfrobot.com/product-2915.html

@@ -9,6 +9,7 @@ order: 22
 role: Status display (optional)
 chip: Grove OLED
 summary: A 1.51" transparent 128x64 OLED (SSD1309) with two Grove ports. Pick "SSD1309 128x64" in Settings.
+description: The M5Stack Unit Glass2 as a status display for ESP-KVM: a 1.51" see-through OLED, 128x64, that plugs into the Grove port of the Unit PoE-P4.
 spec.Controller: SSD1309, 128x64, I2C at 0x3C (0x3D by a solder pad)
 spec.Connector: two Grove (HY2.0-4P), linked, so the bus passes on
 spec.Setting: Settings → Display → "SSD1309 128x64"

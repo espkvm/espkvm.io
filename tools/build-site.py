@@ -191,15 +191,30 @@ def affiliate_url(url):
 
 def buy_links(item):
     """The links that sell the board: [(text, url, shop or None)]. A shop
-    link is a product or shop page, or any link a shop tags as affiliate."""
+    link is a product or shop page, or any link a shop tags as affiliate. A
+    maker's wiki or docs on the shop's host sell nothing."""
     out = []
     for label, url in item["links"]:
+        if re.search(r"\b(wiki|docs|documentation|FAQ)\b", label):
+            continue
         aff = affiliate_url(url)
         if not aff and not re.search(r"\b(product|shop) page$", label):
             continue
         text = re.sub(r" (product |shop )?page$", "", label)
         out.append((text, aff[0] if aff else url, aff[1] if aff else None))
     return out
+
+
+CART = ('<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>'
+        '<path d="M2 3h3l2.6 12h11l2.4-8.5H6"/></svg>')
+
+
+def buy_button(item, text, url, shop):
+    """A shop link as a green button with a cart."""
+    link = buy_link(item, buy_text(text, shop), url, shop, "btn btn-buy")
+    return link.replace(">", ">" + CART, 1)
 
 
 def buy_link(item, text, url, shop, cls=""):
@@ -220,12 +235,11 @@ def buy_text(text, shop):
 
 
 def buy_line(item, cls):
-    """The shop links as one line of text, or "" when there are none."""
+    """The shop links as a row of buttons, or "" when there are none."""
     links = buy_links(item)
     if not links:
         return ""
-    return '<p class="%s">%s</p>' % (cls, " &middot; ".join(
-        buy_link(item, buy_text(text, shop) + " &#8599;", url, shop) for text, url, shop in links))
+    return '<p class="%s">%s</p>' % (cls, " ".join(buy_button(item, *link) for link in links))
 
 
 def buy_cell(item):
@@ -782,8 +796,8 @@ def compare_page(shell, catalog, capture=False):
     else:
         meta = {"title": "Compare ESP32-P4 boards for ESP-KVM, an open-source IP-KVM",
                 "og_title": "Compare ESP-KVM boards",
-                "description": "The ESP32-P4 boards ESP-KVM runs on side by side, with their rating "
-                               "for an IP-KVM. Chip revision, memory, network, HDMI capture, USB to the target, microSD and "
+                "description": "The ESP32-P4 boards ESP-KVM runs on side by side: rating for an "
+                               "IP-KVM, chip revision, memory, network, HDMI capture, microSD and "
                                "measured frame rates."}
     meta.update({"canonical": url, "og_type": "website"})
     return render_page(shell, meta, content, json_ld(breadcrumbs(
@@ -1414,7 +1428,9 @@ def fill_catalog(body, catalog):
                        "rev1": "rev 1" in chip, "rev3": "rev 3" in chip,
                        "tested": b["meta"].get("status") == "tested",
                        "flash": int(fl.group(1)) if fl else None,
-                       "psram": int(ps.group(1)) if ps else None}
+                       "psram": int(ps.group(1)) if ps else None,
+                       "port": dict(b["specs"]).get("Flashing port", ""),
+                       "backup": b["meta"].get("keep_firmware") == "yes"}
     return body.replace("/* catalog:memory */ {}", json.dumps(memory, sort_keys=True))
 
 
@@ -1516,20 +1532,22 @@ def item_page(shell, item, catalog):
     if m.get("flasher"):
         actions.append('<a class="btn btn-primary" href="/flash/?board=%s" data-install>Install from the browser</a>'
                        % quote(m["flasher"]))
+    planned = m.get("status") == "candidate"
+    buy = {u: (text, u, shop) for text, u, shop in buy_links(item)}
     shops = []
-    buy = {u for _, u, _ in buy_links(item)}
     for label, url in item["links"]:
         aff = affiliate_url(url)
-        if aff and aff[1] not in shops:
-            shops.append(aff[1])
-        if (aff[0] if aff else url) in buy:
-            text = re.sub(r" (product |shop )?page$", "", label)
-            actions.append(buy_link(item, buy_text(text, aff[1] if aff else None) + " &#8599;",
-                                    aff[0] if aff else url, aff[1] if aff else None, "btn btn-buy"))
+        link = buy.get(aff[0] if aff else url)
+        if link and link[2] and link[2] not in shops:
+            shops.append(link[2])
+        if link and not planned:
+            actions.append(buy_button(item, *link))
+        elif link:
+            # A board with no image yet: where to find it, not a reason to buy it.
+            actions.append(buy_link(item, label, link[1], link[2], "btn"))
         else:
             actions.append('<a class="btn" href="%s" rel="noopener">%s</a>'
                            % (html.escape(url), html.escape(label)))
-    planned = m.get("status") == "candidate"
     if kind == "device" and not planned:
         # This board next to the first two tested others.
         others = [b["id"] for b in catalog["tested"] if b["id"] != item["id"]][:2]
@@ -1640,10 +1658,10 @@ def item_page(shell, item, catalog):
           <div class="role{untested}">{role}</div>
           <h1>{title}</h1>
           <p class="lead">{summary}</p>
-          {specs}
-          {revnote}
           <p class="board-actions">{actions}</p>
           {affnote}
+          {specs}
+          {revnote}
           {trynote}
           {credit}
         </div>
@@ -2254,7 +2272,7 @@ def page_sentences(content):
     """The sentences of a page's own paragraphs, in order: what a short description
     is topped up from."""
     out = []
-    for para in re.findall(r"<p\b[^>]*>(.*?)</p>", content, re.S):
+    for para in re.findall(r'<p\b(?! class="board-aff")[^>]*>(.*?)</p>', content, re.S):
         out += sentences(para)
     return out
 

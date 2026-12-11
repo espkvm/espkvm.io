@@ -141,6 +141,30 @@ output: flash/index.html
       }
       /* The last tile is not a board: it is where a board that is missing gets
          asked for. Dashed, so it does not read as something you can flash. */
+      /* Once a board is chosen only that one stays, as a row. */
+      .board-grid.folded .board-card:not([aria-pressed="true"]) {
+        display: none;
+      }
+      .board-grid.folded .board-card {
+        flex-direction: row;
+        gap: 14px;
+        padding: 8px 14px 8px 8px;
+        text-align: left;
+      }
+      .board-grid.folded .board-card img {
+        width: 72px;
+      }
+      .board-grid.folded .board-card .name {
+        flex: 1;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      #board-change[hidden] {
+        display: none;
+      }
+      #step-board {
+        scroll-margin-top: 72px;
+      }
       .board-card-add {
         border-style: dashed;
         color: var(--faint);
@@ -149,6 +173,83 @@ output: flash/index.html
       .board-card-add img {
         background: none;
         opacity: 0.75;
+      }
+      /* Three steps, top to bottom: connect, choose, install. */
+      .step {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 0 0 22px;
+        margin: 0 0 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .step:last-of-type {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+      }
+      .step h2 {
+        align-self: flex-start;
+        margin: 0;
+      }
+      .step-text {
+        align-self: flex-start;
+        margin: 0;
+        text-align: left;
+      }
+      .port-hint {
+        margin: 0;
+      }
+      .port-hint[hidden] {
+        display: none;
+      }
+      .install .btn[disabled],
+      .install .btn[disabled]:hover {
+        background: var(--bg-raised);
+        border-color: var(--border);
+        color: var(--faint);
+        cursor: default;
+      }
+      /* The optional buttons are quiet, so Install is the one that stands out. */
+      .install .btn-quiet {
+        background: var(--bg-raised);
+        border-color: var(--border);
+        color: var(--text);
+      }
+      .install .btn-quiet:hover {
+        background: var(--bg-raised);
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      /* The chosen board, kept on screen while Install is further down. */
+      .flash-bar {
+        position: fixed;
+        left: 50%;
+        bottom: 16px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        box-sizing: border-box;
+        padding: 8px 8px 8px 16px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--bg-raised);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+        font-size: 14px;
+        transform: translateX(-50%);
+      }
+      .flash-bar[hidden] {
+        display: none;
+      }
+      .flash-bar .btn {
+        flex: none;
+        padding: 9px 16px;
+        border-radius: 8px;
       }
       /* "Check my board": a button, what it does, and what it read. */
       .detect {
@@ -210,7 +311,7 @@ output: flash/index.html
       }
       /* The same warning again in words, once a board is picked: the badge says
          which board, this says what it means. */
-      #flash-result { text-align: left; }
+      #flash-result, .detect-out { text-align: left; }
       .flash-tips { margin: .5rem 0 .6rem; padding-left: 1.3rem; }
       .flash-tips li { margin: .25rem 0; }
       .board-note.warn {
@@ -271,6 +372,66 @@ output: flash/index.html
       .rev-help[hidden] {
         display: none;
       }
+      /* The esptool commands, one tab per system. */
+      .os-tabs {
+        margin: 0 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .os-tablist {
+        display: flex;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-raised);
+      }
+      .os-tablist button {
+        padding: 10px 18px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        color: var(--muted);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .os-tablist button:hover {
+        color: var(--text);
+      }
+      .os-tablist button[aria-selected="true"] {
+        border-bottom-color: var(--accent);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .os-tablist button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -3px;
+      }
+      .os-panel {
+        padding: 14px 16px 2px;
+      }
+      .os-panel[hidden] {
+        display: none;
+      }
+      .os-panel > p {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      .os-panel > p:last-child {
+        margin-bottom: 12px;
+      }
+      .backup-box {
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+      }
+      .backup-box summary {
+        cursor: pointer;
+        color: var(--accent);
+        text-align: center;
+      }
+      .backup-box .detect {
+        margin-top: 10px;
+      }
       .file-install {
         margin-top: 8px;
         text-align: left;
@@ -325,6 +486,7 @@ output: flash/index.html
       .btn:hover {
         background: var(--accent-hover);
         border-color: var(--accent-hover);
+        color: var(--accent-text);
       }
 
       /* Said before anything else when the browser cannot flash at all. */
@@ -394,68 +556,86 @@ output: flash/index.html
           <button type="button" class="btn btn-sm" id="copy-link">Copy the link to open it there</button>
           <span class="detect-note" id="copy-out"></span>
         </div>
-        <div class="detect">
-          <button type="button" class="btn btn-sm" id="detect-btn">Check my board</button>
-          <span class="detect-note">
-            Optional. Reads the chip revision and the flash size over USB and suggests
-            the image that fits. The board restarts afterwards.
-          </span>
-          <p class="detect-out" id="detect-out" hidden></p>
+        <div class="step">
+          <h2>1. Connect the board</h2>
+          <p class="step-text">
+            Use a USB cable that carries data, because some only charge. If the board has two
+            USB sockets, take the serial one (often marked UART or Serial/JTAG), not the
+            OTG one that goes to the target. Close Arduino IDE, serial monitors and anything
+            else that may hold the port.
+          </p>
         </div>
-        <div class="detect">
-          <button type="button" class="btn btn-sm" id="backup-btn">Back up the flash</button>
-          <span class="detect-note">
-            Optional. Saves everything on the device's flash to a file on this computer
-            first, so you can go back to the firmware it came with. Worth it on a device
-            with signed firmware, like the JetKVM Mini. Takes a few minutes.
-          </span>
-          <p class="detect-out" id="backup-out" hidden></p>
-          <progress class="backup-bar" id="backup-bar" max="1" value="0" hidden></progress>
+
+        <div class="step" id="step-board">
+          <h2>2. Choose your board</h2>
+          <div class="board-grid" id="board-grid" hidden role="group" aria-label="Choose your board"></div>
+          <button type="button" class="btn btn-sm btn-quiet" id="board-change" aria-controls="board-grid" hidden>Choose another board</button>
+          <p class="rev-help" id="rev-help" hidden>
+            This board ships with either chip revision, and each needs its own image.
+            Read the marking on the ESP32-P4 (or on its module&rsquo;s lid): the part
+            number ends in <strong>X</strong> on rev 3.x (<strong>ESP32-P4NRW32X</strong>)
+            and not on rev 1.x (<strong>ESP32-P4NRW32</strong>). On the chip itself the
+            second character of the manufacturing code says it exactly:
+            <strong>E</strong> is rev 1.3. <strong>F</strong>, <strong>G</strong> or
+            <strong>H</strong> is rev 3.0, 3.1 or 3.2. Or press
+            <strong>Check my board</strong> and let the chip say it.
+          </p>
+          <div
+            class="rev-row"
+            id="rev-row"
+            hidden
+            role="group"
+            aria-label="Choose your chip revision"
+          >
+            <span class="rev-label">Chip revision:</span>
+            <button type="button" class="rev-btn" data-rev="1" aria-pressed="true">
+              rev 1.x<small>ESP32-P4NRW32</small>
+            </button>
+            <button type="button" class="rev-btn" data-rev="3" aria-pressed="false">
+              rev 3.x<small>ESP32-P4NRW32X</small>
+            </button>
+          </div>
+          <div class="detect">
+            <button type="button" class="btn btn-sm btn-quiet" id="detect-btn">Check my board</button>
+            <span class="detect-note">
+              Not sure which one it is? This reads the chip revision and the flash size over
+              USB and marks the boards that do not fit. The board restarts afterwards.
+            </span>
+            <div class="detect-out" id="detect-out" hidden></div>
+          </div>
         </div>
-        <div class="board-grid" id="board-grid" hidden role="group" aria-label="Choose your board"></div>
-        <p class="rev-help" id="rev-help" hidden>
-          This board ships with either chip revision, and each needs its own image.
-          Read the marking on the ESP32-P4 (or on its module&rsquo;s lid): the part
-          number ends in <strong>X</strong> on rev 3.x (<strong>ESP32-P4NRW32X</strong>)
-          and not on rev 1.x (<strong>ESP32-P4NRW32</strong>). On the chip itself the
-          second character of the manufacturing code says it exactly:
-          <strong>E</strong> is rev 1.3; <strong>F</strong>, <strong>G</strong> or
-          <strong>H</strong> is rev 3.0, 3.1 or 3.2. Or press
-          <strong>Check my board</strong> above and let the chip say it.
-        </p>
-        <div
-          class="rev-row"
-          id="rev-row"
-          hidden
-          role="group"
-          aria-label="Choose your chip revision"
-        >
-          <span class="rev-label">Chip revision:</span>
-          <button type="button" class="rev-btn" data-rev="1" aria-pressed="true">
-            rev 1.x<small>ESP32-P4NRW32</small>
-          </button>
-          <button type="button" class="rev-btn" data-rev="3" aria-pressed="false">
-            rev 3.x<small>ESP32-P4NRW32X</small>
-          </button>
+
+        <div class="step" id="step-install">
+          <h2>3. Install</h2>
+          <p class="port-hint" id="port-hint" hidden></p>
+          <details class="backup-box" id="backup-box">
+            <summary>Back up the flash first (optional)</summary>
+            <div class="detect">
+              <button type="button" class="btn btn-sm btn-quiet" id="backup-btn">Back up the flash</button>
+              <span class="detect-note">
+                Saves everything on the device's flash to a file on this computer, so you can
+                go back to the firmware it came with. Worth it on a device with signed
+                firmware, like the JetKVM Mini. Takes a few minutes.
+              </span>
+              <div class="detect-out" id="backup-out" hidden></div>
+              <progress class="backup-bar" id="backup-bar" max="1" value="0" hidden></progress>
+            </div>
+          </details>
+          <esp-web-install-button id="install">
+            <button slot="activate" class="btn" id="install-btn" disabled>Choose your board</button>
+            <span slot="unsupported" class="unsupported">
+              This browser cannot talk to serial devices. Use Chrome or Edge
+              on a computer. Firefox, Safari and every browser on iOS cannot.
+            </span>
+            <span slot="not-allowed" class="unsupported">
+              Serial access needs a secure page. Open this over https.
+            </span>
+          </esp-web-install-button>
+          <p class="board-note" id="board-note"></p>
+          <div class="board-note warn" id="flash-result" hidden></div>
         </div>
-        <esp-web-install-button
-          id="install"
-          manifest="https://fw.espkvm.io/flash/manifest.json"
-        >
-          <button slot="activate" class="btn">Install ESP-KVM</button>
-          <span slot="unsupported" class="unsupported">
-            This browser cannot talk to serial devices. Chrome or Edge on a
-            desktop can; Firefox and Safari cannot, and neither can any browser
-            on iOS.
-          </span>
-          <span slot="not-allowed" class="unsupported">
-            Serial access needs a secure page. Open this over https.
-          </span>
-        </esp-web-install-button>
-        <p class="board-note" id="board-note"></p>
-        <div class="board-note warn" id="flash-result" hidden></div>
         <p class="board-note">
-          ESP-KVM comes with no warranty; you flash and use it at your own risk.
+          ESP-KVM comes with no warranty. You flash and use it at your own risk.
           <a href="/disclaimer/">Disclaimer</a>.
         </p>
 
@@ -493,10 +673,14 @@ output: flash/index.html
         </details>
       </div>
 
+      <div class="flash-bar" id="flash-bar" hidden>
+        <span id="flash-bar-name"></span>
+        <button type="button" class="btn" id="flash-bar-btn">Install</button>
+      </div>
+
       <section>
         <h2>What to expect</h2>
         <ol>
-          <li>Connect the board to this computer with a USB-C cable.</li>
           <li>
             Press <strong>Install</strong> and pick the board&rsquo;s serial port
             from the list the browser shows. On Linux it is usually
@@ -520,13 +704,6 @@ output: flash/index.html
             this cable again unless something goes badly wrong.
           </li>
         </ol>
-
-        <div class="note">
-          <strong>Two USB ports, one of them right.</strong> These boards have a
-          USB-serial port and a USB-OTG port. Flashing goes through the serial
-          one &mdash; the OTG port is what the target machine sees as a keyboard.
-          If the port list is empty, try the other socket.
-        </div>
 
         <div class="note">
           <strong>If Install fails to connect</strong> (&ldquo;Failed to
@@ -556,7 +733,7 @@ output: flash/index.html
         <div class="note">
           <strong>A full flash from this page erases everything,</strong>
           including any rescue image you put in the device&rsquo;s flash. That is
-          fine for a first install; on a board you are only updating, the console
+          fine for a first install. On a board you are only updating, the console
           route above keeps the rescue image (and your settings). Re-upload the
           rescue image afterwards if you use this page instead.
         </div>
@@ -566,14 +743,47 @@ output: flash/index.html
         <h2>If the browser will not do it</h2>
         <p>
           Web Serial exists in Chrome and Edge on desktop, and nowhere else.
-          Every other browser has to fall back to the command line, which does
-          the same thing:
+          On any other browser, or when the page cannot reach the board, esptool
+          does the same from a terminal. It is Espressif&rsquo;s own flashing tool.
         </p>
-        <pre><code>esptool --chip esp32p4 -b 921600 write-flash @flash_args</code></pre>
         <p>
-          Take the full-flash archive from the
-          <a href="https://github.com/espkvm/espkvm/releases">releases page</a>,
-          unpack it, and run that inside the unpacked folder.
+          First download the file for your board from the
+          <a href="https://github.com/espkvm/espkvm/releases/latest">latest release</a>:
+          <code>espkvm-&lt;version&gt;-&lt;board&gt;-merged.bin</code>. If your board has a second file with
+          <code>-rev3</code> in the name, that one is for a rev 3.x chip. Then open a
+          terminal in the folder with the file.
+        </p>
+        <div class="os-tabs">
+          <div class="os-tablist" role="tablist" aria-label="Your system">
+            <button type="button" role="tab" id="os-tab-win" aria-controls="os-panel-win" aria-selected="true">Windows</button>
+            <button type="button" role="tab" id="os-tab-mac" aria-controls="os-panel-mac" aria-selected="false" tabindex="-1">macOS</button>
+            <button type="button" role="tab" id="os-tab-linux" aria-controls="os-panel-linux" aria-selected="false" tabindex="-1">Linux</button>
+          </div>
+          <div class="os-panel" role="tabpanel" id="os-panel-win" aria-labelledby="os-tab-win">
+            <p>Install esptool:</p>
+            <pre tabindex="0"><code>py -m pip install esptool</code></pre>
+            <p>Connect the board and write the file:</p>
+            <pre tabindex="0"><code>py -m esptool --chip esp32p4 -b 921600 write-flash 0x0 espkvm-&lt;version&gt;-&lt;board&gt;-merged.bin</code></pre>
+            <p>It needs <a href="https://www.python.org/downloads/" rel="noopener">Python</a> 3.10 or newer. With several serial devices connected, add the port before <code>write-flash</code>: <code>-p COM4</code>. Device Manager shows the number.</p>
+          </div>
+          <div class="os-panel" role="tabpanel" id="os-panel-mac" aria-labelledby="os-tab-mac" hidden>
+            <p>Install esptool:</p>
+            <pre tabindex="0"><code>brew install esptool</code></pre>
+            <p>Connect the board and write the file:</p>
+            <pre tabindex="0"><code>esptool --chip esp32p4 -b 921600 write-flash 0x0 espkvm-&lt;version&gt;-&lt;board&gt;-merged.bin</code></pre>
+            <p>The first command needs <a href="https://brew.sh/" rel="noopener">Homebrew</a>. With several serial devices connected, add the port before <code>write-flash</code>: <code>-p /dev/cu.usbserial-XXXX</code>. <code>ls /dev/cu.*</code> lists them.</p>
+          </div>
+          <div class="os-panel" role="tabpanel" id="os-panel-linux" aria-labelledby="os-tab-linux" hidden>
+            <p>Install esptool:</p>
+            <pre tabindex="0"><code>pipx install esptool</code></pre>
+            <p>Connect the board and write the file:</p>
+            <pre tabindex="0"><code>esptool --chip esp32p4 -b 921600 write-flash 0x0 espkvm-&lt;version&gt;-&lt;board&gt;-merged.bin</code></pre>
+            <p>It needs Python 3.10 or newer. No pipx on Debian or Ubuntu? Run <code>sudo apt install pipx</code>, then <code>pipx ensurepath</code>, and open a new terminal. With several serial devices connected, add the port before <code>write-flash</code>: <code>-p /dev/ttyACM0</code>.</p>
+          </div>
+        </div>
+        <p>
+          Like Install, this erases the settings. Drivers and port names are in the
+          <a href="https://github.com/espkvm/espkvm/blob/main/docs/FLASHING.md">flashing guide</a>.
         </p>
         <p class="board-note">
           The installer on this page is
@@ -645,9 +855,9 @@ output: flash/index.html
       ];
 
       const UNTESTED_NOTE =
-        "Nobody has run this firmware on this board. It was configured from the vendor's schematic: the pins should be right, the image builds and boots in theory, and that is all anyone can promise. It cannot damage the board - the worst case is an image that does not start, which a reflash undoes. Tell us how it goes either way.";
+        "Nobody has run this firmware on this board. It was configured from the vendor's schematic: the pins should be right, the image builds and boots in theory, and that is all anyone can promise. It cannot damage the board. At worst the image does not start, and a reflash undoes that. Tell me how it goes either way.";
       const REV_NOTE =
-        "Cannot read the marking? Pick rev 1.x. A board flashed with the wrong image stays dark until the other one is installed; nothing is damaged.";
+        "Cannot read the marking? Pick rev 1.x. A board flashed with the wrong image stays dark until the other one is installed. Nothing is damaged.";
 
       // Flash and PSRAM per board from the same catalog, for the hints below.
       const MEMORY = /* catalog:memory */ {};
@@ -673,6 +883,40 @@ output: flash/index.html
       let rev = "1";
       // What "Check my board" read, if it was pressed: a suggestion, never a lock.
       let detected = null;
+      // The revision was chosen or read, not just left at the first guess.
+      let revKnown = false;
+
+      const installBtn = document.getElementById("install-btn");
+      const portHint = document.getElementById("port-hint");
+      const bar = document.getElementById("flash-bar");
+      const barBtn = document.getElementById("flash-bar-btn");
+      // A warning sits beside Install: go there, do not install past it.
+      const mustRead = () => !!board && !!(board.untested || board.note);
+      const needsRev = () => !!board && !!board.manifestRev3 && !revKnown;
+      // Which socket flashes this board, where its page says so ("Flashing port").
+      const flashPort = () => (board && MEMORY[board.id] && MEMORY[board.id].port) || "";
+
+      // The bar stays while a board is chosen and Install itself is off screen.
+      let installSeen = false;
+      const drawBar = () => {
+        bar.hidden = !board || installSeen || !("serial" in navigator);
+        if (!board) return;
+        document.getElementById("flash-bar-name").textContent =
+          board.label + (board.manifestRev3 && revKnown ? ", rev " + rev + ".x" : "");
+        barBtn.textContent = needsRev() ? "Chip revision" : mustRead() ? "Next" : "Install";
+      };
+      new IntersectionObserver((entries) => {
+        installSeen = entries[entries.length - 1].isIntersecting;
+        drawBar();
+      }).observe(btn);
+      barBtn.addEventListener("click", () => {
+        if (needsRev()) {
+          document.getElementById("rev-help").scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          document.getElementById("step-install").scrollIntoView({ block: "center" });
+          if (!mustRead()) installBtn.click();
+        }
+      });
 
       // The install button reads its manifest when it is pressed, so swapping the
       // attribute is all a board or revision change has to do.
@@ -693,20 +937,44 @@ output: flash/index.html
           .filter(Boolean)
           .join(" ");
         note.classList.toggle("warn", !!board.untested || !!board.note);
+        installBtn.disabled = false;
+        installBtn.textContent = "Install ESP-KVM";
+        portHint.textContent = flashPort() ? "Flashing port on this board: " + flashPort() + "." : "";
+        portHint.hidden = !flashPort();
+        drawBar();
       };
+
+      // The grid is long, so it folds to the chosen board and opens again on request.
+      const changeBtn = document.getElementById("board-change");
+      const foldGrid = (folded) => {
+        grid.classList.toggle("folded", folded);
+        changeBtn.hidden = !folded;
+      };
+      const openGrid = () => {
+        foldGrid(false);
+        const chosen = grid.querySelector('[aria-pressed="true"]');
+        if (chosen) chosen.focus();
+      };
+      changeBtn.addEventListener("click", openGrid);
 
       const select = (b, card, auto) => {
         board = b;
-        // A board is offered on the older silicon first: that is what people
-        // have, and it is the safer guess - unless the chip was read.
+        // A board is offered on the older silicon first, unless the chip was read.
         rev = detected && detected.revFamily ? detected.revFamily : "1";
+        revKnown = !!(detected && detected.revFamily);
+        // A device that comes with a firmware worth keeping shows the backup.
+        document.getElementById("backup-box").open = !!(MEMORY[b.id] && MEMORY[b.id].backup);
         for (const c of grid.children) {
           /* The "ask for a board" tile is a link, not one of the choices. */
           if (c.classList.contains("board-card-add")) continue;
           c.setAttribute("aria-pressed", String(c === card));
         }
+        report(null); // what went wrong was about the board chosen before
         apply();
+        foldGrid(true);
         if (!auto) {
+          // Folding moved everything up, so go to where the next choice is.
+          document.getElementById("step-board").scrollIntoView({ block: "start" });
           track("flash_board", { board: b.id });
           const it = shopItem(b, rev);
           track("select_item", Object.assign({ item_list_name: "flasher" }, it));
@@ -717,6 +985,7 @@ output: flash/index.html
       for (const r of revBtns) {
         r.addEventListener("click", () => {
           rev = r.dataset.rev;
+          revKnown = true;
           apply();
           track("flash_rev", { board: board.id, rev });
         });
@@ -738,12 +1007,72 @@ output: flash/index.html
       // After an install, ask how it went: a prefilled post in Discussions.
       // A failure is the one I most need to hear about.
       const DISCUSS = "https://github.com/orgs/espkvm/discussions/new";
-      const FLASH_TIPS = [
-        "Close the dialog. Hold BOOT, press and release RESET, then let go of BOOT. The chip now waits in its bootloader. Press Install again.",
-        "Close anything else that has the port open: another tab with this site's serial monitor, Arduino IDE, idf.py monitor, PuTTY. Only one program can use a serial port at a time.",
-        "Use the board's USB-serial socket, not the OTG one, and a data cable. Some cables only charge, and then the port does not appear at all.",
-        "Unplug the board, wait a few seconds, plug it back in and reload this page.",
-      ];
+      const TIPS = {
+        boot: "Hold BOOT, press and release RESET, then let go of BOOT. The chip now waits in its bootloader. Try again.",
+        busy: "Close anything else that has the port open: another tab with this site's serial monitor, Arduino IDE, idf.py monitor, PuTTY. Only one program can use a serial port at a time.",
+        cable: "Try another USB cable. Some only charge, and then the port does not appear at all.",
+        replug: "Unplug the board, wait a few seconds, plug it back in and reload this page.",
+      };
+      const OS = /Windows/.test(navigator.userAgent) ? "win" : /Linux/.test(navigator.userAgent) ? "linux" : /Mac/.test(navigator.userAgent) ? "mac" : "";
+
+      // The esptool commands open on the visitor's own system.
+      const osTabs = [...document.querySelectorAll(".os-tablist [role=tab]")];
+      function showOs(tab) {
+        for (const t of osTabs) {
+          t.setAttribute("aria-selected", String(t === tab));
+          t.tabIndex = t === tab ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = t !== tab;
+        }
+      }
+      osTabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => showOs(tab));
+        tab.addEventListener("keydown", (e) => {
+          const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          const next = osTabs[(i + step + osTabs.length) % osTabs.length];
+          showOs(next);
+          next.focus();
+        });
+      });
+      if (OS) showOs(document.getElementById("os-tab-" + OS));
+
+      const DRIVER_TIP = {
+        text: "Windows may need a driver for the board's USB bridge. Most Waveshare boards have a CH343: ",
+        href: "https://www.wch.cn/downloads/CH343SER_ZIP.html",
+        link: "driver from WCH",
+      };
+      const DIALOUT_TIP =
+        "On Linux your user needs access to the port: sudo usermod -a -G dialout $USER, then log out and in again. On Arch the group is uucp.";
+      const socketTip = () =>
+        flashPort()
+          ? "Check the socket. The flashing port on this board: " + flashPort() + "."
+          : "Try the board's other USB socket. Flashing goes through the serial one, often marked UART or Serial/JTAG, not through OTG.";
+
+      // What to try, in the order that helps for this kind of failure.
+      function tipsFor(reason) {
+        if (reason === "no_port") return [socketTip(), TIPS.cable, OS === "win" && DRIVER_TIP, TIPS.replug];
+        if (reason === "port_busy") return [TIPS.busy, OS === "linux" && DIALOUT_TIP, TIPS.replug];
+        return [TIPS.boot, TIPS.busy, socketTip(), TIPS.cable, TIPS.replug];
+      }
+      function addTips(box, reason) {
+        const ol = document.createElement("ol");
+        ol.className = "flash-tips";
+        for (const tip of tipsFor(reason).filter(Boolean)) {
+          const li = document.createElement("li");
+          li.textContent = tip.text || tip;
+          if (tip.href) {
+            const a = document.createElement("a");
+            a.href = tip.href;
+            a.rel = "noopener";
+            a.target = "_blank";
+            a.textContent = tip.link;
+            li.append(a, ".");
+          }
+          ol.appendChild(li);
+        }
+        box.appendChild(ol);
+      }
 
       function report(how, error) {
         const box = document.getElementById("flash-result");
@@ -771,14 +1100,7 @@ output: flash/index.html
         if (how !== "done") {
           // What fixes most failed installs, here where the error shows rather
           // than further down the page. "Failed to initialize" is nearly all of them.
-          const ol = document.createElement("ol");
-          ol.className = "flash-tips";
-          for (const tip of FLASH_TIPS) {
-            const li = document.createElement("li");
-            li.textContent = tip;
-            ol.appendChild(li);
-          }
-          box.appendChild(ol);
+          addTips(box, "no_sync");
           box.appendChild(document.createTextNode("If it still fails, post the error and I will look at it. A failed install is the report I need most. "));
         }
         const a = document.createElement("a");
@@ -805,9 +1127,16 @@ output: flash/index.html
           try {
             const port = await ask(opts);
             track("flash_port", { ...p, stage: "picked" });
+            if (p.from === "install") report(null);
             return port;
           } catch (e) {
             track("flash_port", { ...p, stage: "none" });
+            if (p.from === "install" && e && e.name === "NotFoundError") {
+              const box = document.getElementById("flash-result");
+              box.textContent = "No port chosen. If your board was not in the list:";
+              addTips(box, "no_port");
+              box.hidden = false;
+            }
             throw e;
           }
         };
@@ -833,7 +1162,7 @@ output: flash/index.html
         proto.updated = function (changed) {
           if (updated) updated.call(this, changed);
           const st = this._installState && this._installState.state;
-          if (!board || !st || st === this._trackedState) return;
+          if ((!board && !fromFile) || !st || st === this._trackedState) return;
           this._trackedState = st;
           const p = fromFile ? { board: "file", rev: "file" } : { board: board.id, rev };
           const item = fromFile ? shopItem({ id: "file", label: "Image from a file" }, "file") : shopItem(board, rev);
@@ -869,7 +1198,7 @@ output: flash/index.html
         proto.disconnectedCallback = function () {
           if (disconnected) disconnected.call(this);
           const st = this._trackedState;
-          if (board && (st === "preparing" || st === "erasing" || st === "writing")) {
+          if ((board || fromFile) && (st === "preparing" || st === "erasing" || st === "writing")) {
             this._trackedState = "closed";
             const p = fromFile ? { board: "file", rev: "file" } : { board: board.id, rev };
             track("flash_abort", Object.assign({ stage: st }, p));
@@ -975,7 +1304,7 @@ output: flash/index.html
       const render = () => {
       if (shown.length > 1) {
         // A card per board; clicking one swaps the install manifest.
-        shown.forEach((b, i) => {
+        shown.forEach((b) => {
           const card = document.createElement("button");
           card.type = "button";
           card.className = "board-card";
@@ -1003,11 +1332,16 @@ output: flash/index.html
           card.dataset.id = b.id;
           card.dataset.rev3 = b.manifestRev3 ? "1" : "";
           card.dataset.rev1 = b.manifest ? "1" : "";
-          card.addEventListener("click", () => select(b, card));
+          card.addEventListener("click", () => {
+            // The one board left in a folded grid opens it again.
+            if (grid.classList.contains("folded")) openGrid();
+            else select(b, card);
+          });
           grid.appendChild(card);
-          const wanted = shown.some((x) => x.id === WANTED);
-          if (wanted ? b.id === WANTED : i === 0) select(b, card, true);
-          if (wanted && b.id === WANTED) card.scrollIntoView({ block: "nearest" });
+          if (b.id === WANTED) {
+            select(b, card, true);
+            card.scrollIntoView({ block: "nearest" });
+          }
         });
         // And one tile that is not a board: the way to ask for the one missing.
         const ask = document.createElement("a");
@@ -1075,10 +1409,28 @@ output: flash/index.html
           const tag = document.createElement("span");
           tag.className = "tag tag-hint";
           tag.textContent = why.join(", ");
-          tag.title = "From the board check above. Only a hint: choose it anyway if you know better.";
+          tag.title = "From the board check. Only a hint: choose it anyway if you know better.";
           c.appendChild(tag);
         }
       };
+      // Why a read failed, and what to try, where the result would have been.
+      async function readFailed(out, e, what, then) {
+        const msg = e && e.message ? e.message : String(e);
+        let reason = /No port selected|cancel/i.test(msg) ? "no_port" : "read_failed";
+        try {
+          reason = (await import("/assets/js/board-check.js")).errorReason(e);
+        } catch (_) {}
+        if (then) then(reason);
+        out.classList.add("warn");
+        if (reason === "no_web_serial") {
+          out.textContent = "This browser cannot talk to serial devices. Use Chrome or Edge on a computer.";
+          return;
+        }
+        out.textContent =
+          reason === "no_port" ? "No port chosen. If your board was not in the list:" : what + ": " + msg;
+        addTips(out, reason);
+      }
+
       detectBtn.addEventListener("click", async () => {
         detectBtn.disabled = true;
         detectOut.hidden = false;
@@ -1104,15 +1456,12 @@ output: flash/index.html
           markCards();
           if (board) {
             rev = d.revFamily || rev;
+            revKnown = revKnown || !!d.revFamily;
             apply();
           }
         } catch (e) {
-          import("/assets/js/board-check.js").then((m) => track("flash_detect_error", { reason: m.errorReason(e) }));
-          detectOut.classList.add("warn");
-          const msg = e && e.message ? e.message : String(e);
-          detectOut.textContent = /No port selected|cancel/i.test(msg)
-            ? "No port chosen. If the list was empty: try the board's other USB socket, or another cable (some only charge)."
-            : "Could not read the board: " + msg + ". Hold BOOT while pressing RESET, then try again - or just choose by hand.";
+          await readFailed(detectOut, e, "Could not read the board", (reason) =>
+            track("flash_detect_error", { reason }));
         } finally {
           portFor = "install";
           detectBtn.disabled = false;
@@ -1159,11 +1508,7 @@ output: flash/index.html
             "Install a file below, or write it back with esptool (write-flash 0x0 " + name + "), " +
             "and the device is back as it was.";
         } catch (e) {
-          backupOut.classList.add("warn");
-          const msg = e && e.message ? e.message : String(e);
-          backupOut.textContent = /No port selected|cancel/i.test(msg)
-            ? "No port chosen."
-            : "Could not read the flash: " + msg + ". Hold BOOT while pressing RESET, then try again.";
+          await readFailed(backupOut, e, "Could not read the flash");
         } finally {
           portFor = "install";
           backupBtn.disabled = false;

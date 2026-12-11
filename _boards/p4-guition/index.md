@@ -13,6 +13,7 @@ spec.Size: 92 x 62 mm
 spec.Network: 100M Ethernet, Wi-Fi 6 (ESP32-C6)
 spec.microSD: yes, pins not confirmed on hardware yet
 spec.To the target: USB-C, the OTG-HS one
+spec.Flashing port: USB-C, the one that is not OTG-HS
 spec.Capture connector: camera connector J3
 photo: board.webp
 photo_style: product

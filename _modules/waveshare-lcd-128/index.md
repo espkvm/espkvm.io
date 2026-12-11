@@ -14,6 +14,7 @@ spec.Size: 1.28" 240x240, IPS
 spec.Wiring: VCC, GND, DIN, CLK, CS, DC, RST and BL to the board
 spec.Power: 3.3 V or 5 V
 spec.Setting: Settings → Display
+link.Waveshare product page: https://www.waveshare.com/1.28inch-lcd-module.htm
 link.Waveshare wiki: https://www.waveshare.com/wiki/1.28inch_LCD_Module
 photo: module.webp
 photo_style: product

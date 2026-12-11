@@ -2,6 +2,7 @@
 title: JetKVM Mini 1U 10-inch rack mount
 author: Judomuerte
 summary: A 1U panel that holds a JetKVM Mini in a 10-inch rack.
+description: A 3D-printed 1U panel that holds a JetKVM Mini in a 10-inch rack, with three M2 screws and two adhesive pads. By Judomuerte, on Thingiverse.
 boards: jetkvm-mini
 photo: case.webp
 photo_style: photo

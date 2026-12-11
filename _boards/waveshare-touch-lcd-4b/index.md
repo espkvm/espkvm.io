@@ -12,6 +12,7 @@ spec.Chip: ESP32-P4NRW32, rev 1.x (an image for rev 3.x too)
 spec.Memory: 32 MB PSRAM, 16 MB flash
 spec.Network: Wi-Fi 6 (ESP32-C6 over SDIO); Ethernet PHY with its pairs on the pin header
 spec.To the target: USB-C, the one marked USB-OTG
+spec.Flashing port: USB-C, the one marked USB TO UART
 spec.Capture connector: 15-pin 1.0 mm camera connector, Raspberry Pi order
 spec.microSD: yes
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-4b.htm

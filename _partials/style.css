@@ -1294,6 +1294,9 @@
         gap: 8px;
         margin: 16px 0 0;
       }
+      .board-head .board-specs {
+        margin-top: 20px;
+      }
       .board-intro {
         margin: 0 0 24px;
         padding: 12px 16px;
@@ -1331,16 +1334,25 @@
         white-space: nowrap;
         font-weight: 600;
       }
-      /* A shop link on a board's page: green, so it does not compete with
-         the orange Install button. */
+      /* A shop link: green with a cart, so it stands beside Install and is
+         not taken for it. */
       .btn-buy {
-        border-color: var(--ok);
-        color: var(--ok);
-      }
-      .btn-buy:hover {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         background: var(--ok);
         border-color: var(--ok);
-        color: #ffffff;
+        color: var(--accent-text);
+        font-weight: 600;
+      }
+      .btn-buy:hover {
+        background: color-mix(in srgb, var(--ok) 85%, var(--text));
+        border-color: transparent;
+        color: var(--accent-text);
+      }
+      .btn-buy svg {
+        flex: none;
       }
       .board-aff {
         color: var(--faint);

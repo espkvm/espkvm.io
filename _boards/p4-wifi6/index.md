@@ -6,6 +6,7 @@ status: tested
 order: 60
 role: The device - wireless only
 summary: The PoE board without the wired port. Capture and USB confirmed; Wi-Fi is the only way in.
+description: A narrow ESP32-P4 board with Wi-Fi 6 and no Ethernet. HDMI capture, USB keyboard and mouse work on it with ESP-KVM.
 flasher: p4-wifi6
 capture: c790, c792, waveshare-19137
 spec.Chip: ESP32-P4, rev 1.x or rev 3.x (an image for each)
@@ -16,6 +17,7 @@ spec.Capture connector: 15-pin Raspberry Pi camera connector
 spec.microSD: yes
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-wifi6.htm
 spec.To the target: USB OTG on an MX1.25 4-pin header
+spec.Flashing port: USB-C
 photo: board.webp
 photo_style: product
 ---
