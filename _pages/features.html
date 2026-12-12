@@ -236,7 +236,7 @@ output: features/index.html
         <tr><td>WiFi</td><td>On boards with an ESP32-C6, or an ESP32-C5 for 5&nbsp;GHz. Joins a network or makes its own, with a rescue hotspot and a captive portal.</td></tr>
         <tr><td>Ethernet with WiFi as the backup</td><td>Pull the cable and the device moves to WiFi, then back, with no restart.</td></tr>
         <tr><td>Tailscale, built in</td><td>The device joins your tailnet itself: no port forward, no gateway, no cloud of mine.</td></tr>
-        <tr><td>WireGuard</td><td>A split tunnel to your own hub. The key is made on the device.</td></tr>
+        <tr><td>WireGuard and AmneziaWG <span class="tag tag-new">new</span></td><td>A split tunnel to your own hub. The key is made on the device, or comes from a .conf you import. AmneziaWG 1.0 to 3.1 for networks that block WireGuard.</td></tr>
         <tr><td>Safety net <span class="tag tag-new">new</span></td><td>A change to Wi-Fi, the address, Tailscale or WireGuard that cuts the device off goes back by itself after 10 minutes. With no network for half an hour, the device restarts.</td></tr>
       </table>
     </div>
@@ -269,7 +269,8 @@ output: features/index.html
         <tr><td>Settings to a file, and back</td><td>No secrets in the file, and a device's own identity is left alone.</td></tr>
         <tr><td>Thermal protection</td><td>Halves the frame rate when the chip is warm, and stops encoding when it is hot until it cools.</td></tr>
         <tr><td>A clock that survives a restart</td><td>Optional: a DS3231 or a similar chip on the capture board's I2C bus, found by itself.</td></tr>
-        <tr><td>A small status display</td><td>Optional: an I2C OLED or a round GC9A01 with the address, the link and the capture.</td></tr>
+        <tr><td>A status display</td><td>Optional: an I2C OLED or a round GC9A01 with the address, the link and the capture.</td></tr>
+        <tr><td>A 7-inch touch screen <span class="tag tag-new">new</span></td><td>Optional, on the DSI connector: the device's state, the target's picture as a touchpad, buttons for power, reset and the KVM switch, and an on-screen keyboard.</td></tr>
         <tr><td>The console in your language <span class="tag tag-new">new</span></td><td>Each browser picks its own, and the device can keep one for all of them, sign-in page included. Belarusian so far. More can be made in the demo, see <a href="/translations/">translations</a>.</td></tr>
         <tr><td>Diagnostics and a live log</td><td>Memory, temperatures, the network and the capture, and the device's own log as it happens.</td></tr>
       </table>
