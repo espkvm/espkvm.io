@@ -1,6 +1,6 @@
 ---
 title: Macros and runbooks
-description: The script language ESP-KVM macros and runbooks are written in - the commands, every key name, what a wait can and cannot see, and the limits.
+description: The script language for ESP-KVM macros and runbooks: the commands, every key name, what a wait can and cannot see, and the limits.
 canonical: https://espkvm.io/scripts/
 og_type: article
 output: scripts/index.html
@@ -41,10 +41,10 @@ output: scripts/index.html
   <header class="hero">
     <h1>Macros and runbooks</h1>
     <p class="tagline">
-      One script language for both. A <strong>macro</strong> is played by the
-      console in your browser and stops if the tab closes. A
-      <strong>runbook</strong> is run by the device itself: it can wait for words
-      on the screen, and it carries on with the browser closed.
+      Both use one script language. The console in your browser plays a
+      <strong>macro</strong>, and it stops if you close the tab. The device itself
+      runs a <strong>runbook</strong>, which can wait for words on the screen and
+      carries on with the browser closed.
     </p>
   </header>
 
@@ -66,11 +66,11 @@ output: scripts/index.html
       <table>
         <tr><td><code>wait <em>phrase</em></code></td><td>hold until a row of the screen contains the phrase</td></tr>
         <tr><td><code>gone <em>phrase</em></code></td><td>hold until no row contains it</td></tr>
-        <tr><td><code>timeout <em>seconds</em></code></td><td>how long the waits below it may take; 60 if unsaid</td></tr>
+        <tr><td><code>timeout <em>seconds</em></code></td><td>how long the waits below it may take, 60 if you do not set it</td></tr>
         <tr><td><code>record</code></td><td>start recording the screen to the microSD card, and go on to the next line</td></tr>
         <tr><td><code>record <em>seconds</em></code></td><td>the same, stopping by itself after that long</td></tr>
         <tr><td><code>record stop</code></td><td>stop the recording</td></tr>
-        <tr><td><code>timelapse <em>every</em></code></td><td>record one frame every that many seconds, played back at 25 fps, until stopped</td></tr>
+        <tr><td><code>timelapse <em>every</em></code></td><td>record a frame, wait that many seconds and repeat, until you stop it. It plays back at 25 fps</td></tr>
         <tr><td><code>timelapse <em>every</em> <em>seconds</em></code></td><td>the same, stopping by itself after that long</td></tr>
         <tr><td><code>screenshot</code></td><td>save the screen as a JPEG on the microSD card</td></tr>
         <tr><td><code>hdmi standby</code>, <code>hdmi wake</code></td><td>put the HDMI source to standby, or wake it, over HDMI-CEC</td></tr>
@@ -78,18 +78,19 @@ output: scripts/index.html
       </table>
     </div>
     <p>
-      A recording started by a runbook carries on after the runbook ends, until
-      <code>record stop</code>, its length, or the length limit in Settings. If a
-      recording or a screenshot cannot be made &mdash; no card, H.264 not selected
-      &mdash; the runbook stops there and says why.
+      A recording started by a runbook carries on after the runbook ends. It stops
+      at <code>record stop</code>, at the length you gave it or at the length limit
+      in Settings. If the device cannot make a recording or a screenshot, for
+      example because there is no card or H.264 is not selected, the runbook stops
+      there and says why.
     </p>
     <p>
-      A wait that runs out stops the runbook at that line, and the panel says
-      so. The device reads the screen as characters, so a wait only ever sees a
-      text screen &mdash; a BIOS, a boot menu, a boot loader, a console. On a
-      picture, <code>wait</code> runs out and <code>gone</code> is satisfied at
-      once. Phrases are matched within one row, case is ignored, and a phrase
-      is at most 63 ASCII characters.
+      If a wait runs out of time, the runbook stops at that line and the panel says
+      so. The device reads the screen as characters, so a wait works only on a text
+      screen such as a BIOS, a boot menu, a boot loader or a console. On a graphical
+      screen, <code>wait</code> runs out of time and <code>gone</code> passes at
+      once. The whole phrase must be in one row, case is ignored, and a phrase is at
+      most 63 ASCII characters.
     </p>
   </section>
 
@@ -109,14 +110,14 @@ output: scripts/index.html
         <tr><td>the usual</td><td><code>enter</code> / <code>return</code>, <code>esc</code> / <code>escape</code>, <code>tab</code>, <code>space</code>, <code>backspace</code></td></tr>
         <tr><td>arrows</td><td><code>up</code>, <code>down</code>, <code>left</code>, <code>right</code></td></tr>
         <tr><td>navigation</td><td><code>home</code>, <code>end</code>, <code>pageup</code> / <code>pgup</code>, <code>pagedown</code> / <code>pgdn</code>, <code>insert</code> / <code>ins</code>, <code>delete</code> / <code>del</code></td></tr>
-        <tr><td>punctuation</td><td><code>minus</code>, <code>equal</code> &mdash; the <code>-</code> and <code>=</code> keys</td></tr>
+        <tr><td>punctuation</td><td><code>minus</code>, <code>equal</code> (the <code>-</code> and <code>=</code> keys)</td></tr>
         <tr><td>locks and the rest</td><td><code>capslock</code>, <code>scrolllock</code>, <code>pause</code>, <code>printscreen</code> / <code>prtsc</code> / <code>sysrq</code></td></tr>
       </table>
     </div>
     <p>
-      The key is a position, not a character: <code>key a</code> presses the key
-      that is <code>a</code> on a US keyboard, whatever the target&rsquo;s layout
-      says it is.
+      Key names follow the positions on a US keyboard. <code>key a</code> presses
+      the key that is <code>a</code> there, even if the target&rsquo;s layout has
+      another letter on it.
     </p>
     <p>
       A modifier on its own is a keypress too: <code>key gui</code> taps the
@@ -127,9 +128,10 @@ output: scripts/index.html
   <section class="doc">
     <h2>DuckyScript</h2>
     <p>
-      You can also paste a Hak5 <strong>DuckyScript</strong> and it runs as-is
-      &mdash; the same payloads written for a Rubber Ducky. It is recognised by
-      its upper-case verbs, so nothing has to be switched; put it in the same box.
+      You can also paste a Hak5 <strong>DuckyScript</strong>, the script language of
+      the Rubber Ducky, and it runs as it is. Put it in the same box. ESP-KVM
+      recognises it by its upper-case commands, so you do not need to switch
+      anything.
     </p>
     <div class="table-scroll">
       <table>
@@ -144,19 +146,19 @@ output: scripts/index.html
     </div>
     <p>
       Only the keyboard is covered. <code>STRING</code> is US ASCII, like
-      <code>type</code>. DuckyScript cannot wait for the screen &mdash; for that
-      use a runbook in the language above.
+      <code>type</code>. DuckyScript cannot wait for the screen. For that use a
+      runbook in the language above.
     </p>
   </section>
 
   <section class="doc">
     <h2>Typing</h2>
     <p>
-      <code>type</code> is different in the two places. A macro sends each
-      character through the keyboard layout chosen in Settings &rarr; Input, so
-      it can type what that layout can. A runbook runs on the device, which has
-      no layout tables: it types printable US ASCII only, and the editor refuses
-      a line with anything else.
+      <code>type</code> works differently in a macro and in a runbook. A macro uses
+      the keyboard layout chosen in Settings &rarr; Input, so it can type any
+      character that layout has. A runbook runs on the device, which has no layout
+      tables. It types printable US ASCII only, and the editor refuses a line with
+      anything else.
     </p>
   </section>
 
@@ -165,7 +167,7 @@ output: scripts/index.html
     <p>
       A runbook has at most 64 steps, a <code>delay</code> is 1 to 60000 ms, a
       <code>timeout</code> 1 to 3600 s, a <code>record</code> 1 to 86400 s. All the runbooks together must fit in
-      3000 bytes, all the macros in 2000; the editor says when they do not.
+      3000 bytes, and all the macros in 2000. The editor tells you when they do not.
     </p>
   </section>
 
@@ -173,26 +175,26 @@ output: scripts/index.html
     <h2>Schedules</h2>
     <p>
       The Automation panel can also fire a runbook, or a single action, on a
-      timetable. A schedule is a five-field cron line - <code>minute hour
-      day-of-month month weekday</code> - and an action. <code>0 7 * * 1-5</code>
-      is 07:00 on weekdays; <code>*/15 * * * *</code> is every 15 minutes.
+      timetable. A schedule is an action and a 5-field cron line: <code>minute
+      hour day-of-month month weekday</code>. <code>0 7 * * 1-5</code>
+      is 07:00 on weekdays and <code>*/15 * * * *</code> is every 15 minutes.
     </p>
     <p>
       The action is Wake-on-LAN, an ATX button (power, reset, force-off), a named
       runbook, saving a dashcam clip, a screenshot to the card, or a restart of
       the device (the clip and the screenshot need firmware 0.61.0 or newer).
-      The button on the box offers the same actions. Schedules need the wall clock, which
-      the device sets over SNTP &mdash; point it at a time server on the local
-      network if there is no internet. Until the clock is set nothing fires, and
-      the panel says so. Times are in the time zone from Settings, System: a
-      city from the list. Underneath it is a POSIX TZ string
+      The button on the box offers the same actions. Schedules need the right time,
+      which the device gets over SNTP. If you have no internet, point it at a time
+      server on the local network. Until the clock is set, no schedule runs, and the
+      panel says so. Times are in the time zone you pick from the list of cities in
+      Settings, System. The device stores it as a POSIX TZ string
       (<code>UTC0</code>, <code>MSK-3</code>).
     </p>
   </section>
 
   <section class="doc">
     <h2>Examples</h2>
-    <p>Into the setup of a machine that says so on its splash screen:</p>
+    <p>Enter the setup of a machine that shows &ldquo;Press F2&rdquo; on its splash screen:</p>
 <pre><code>timeout 120
 wait Press F2
 key f2
@@ -208,7 +210,7 @@ key enter
 wait #
 type systemctl start nginx
 key enter</code></pre>
-    <p>Restart a machine and keep a video of how its boot went, with a picture of the setup screen:</p>
+    <p>Restart a machine, record its boot and take a screenshot of the setup screen:</p>
 <pre><code>record 180
 key ctrl+alt+del
 timeout 120
@@ -221,7 +223,7 @@ screenshot</code></pre>
 delay 200
 key enter</code></pre>
     <p>
-      The same reference lives in the firmware repository as
+      The same reference is in the firmware repository as
       <a href="https://github.com/espkvm/espkvm/blob/main/docs/SCRIPTS.md">docs/SCRIPTS.md</a>.
     </p>
   </section>

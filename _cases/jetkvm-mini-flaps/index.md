@@ -9,8 +9,8 @@ photo: case.webp
 photo_style: photo
 ---
 
-Two halves close around the Mini. The bottom has two countersunk holes for wood screws, so it hangs on a wall. The back is a little wider for the cables.
+The frame is two halves that close around the Mini. The bottom half has 2 countersunk holes for wood screws, so you can hang it on a wall. The back is a little wider for the cables.
 
 - The Mini version has a cut-out over the Ethernet port, so you can press the cable's release tab.
-- The Mini W version is drawn from a Mini. The author has no Mini W yet.
-- The halves take M2 screws: machine screws with threaded inserts, or 12 mm self-tapping screws. Assembly notes are on the model page.
+- The author drew the Mini W version from a Mini and has no Mini W yet.
+- M2 screws hold the halves together: machine screws with threaded inserts, or 12 mm self-tapping screws. Assembly notes are on the model page.

@@ -4,7 +4,7 @@ family: Waveshare
 kind: device
 status: tested
 order: 130
-role: The device - community-tested
+role: The device, community-tested
 summary: The NANO with a dual-band ESP32-C5, so it can join a 5 GHz network.
 description: The ESP32-P4-NANO with a dual-band ESP32-C5: Ethernet, Wi-Fi 6 on 2.4 and 5 GHz, microSD and ready ESP-KVM firmware.
 flasher: p4-nano-wifi6-db
@@ -22,16 +22,13 @@ photo: board.webp
 photo_style: product
 ---
 
-The first supported board that can join a 5 GHz network. It carries an
-ESP32-P4NRW32**X**, which is rev 3.x silicon, so it has one image and no pre-3.0
-twin.
+This is the first supported board that can join a 5 GHz network. It carries an ESP32-P4NRW32**X**, which is rev 3.x silicon, so it has one image and none for chips before rev 3.0.
 
-Its right-hand header also brings out the high-speed USB pair, so the target
-can be wired there instead of the Type-A socket.
+Its right-hand header also has the high-speed USB pair, so you can wire the target there instead of the Type-A socket.
 
 ## Wiring
 
 - The Type-A socket for the target always carries 5 V, as on the NANO.
-- So the lead to the target is an **A-to-A cable with the 5 V wire cut**. A plain A-to-A cable joins two 5 V supplies.
+- So connect the target with an **A-to-A cable with the 5 V wire cut**. A plain A-to-A cable joins 2 separate 5 V supplies.
 
-Run by a user with a C790 from AliExpress, with no problems. Wi-Fi has not been tried on it yet.
+A user ran it with a C790 from AliExpress and had no problems. Wi-Fi has not been tried on it yet.

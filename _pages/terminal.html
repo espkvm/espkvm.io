@@ -1,6 +1,6 @@
 ---
 title: ESP-KVM terminal - the target's screen on an M5Stack Tab5
-description: Experimental firmware that turns an M5Stack Tab5 into a handheld console for an ESP-KVM device. The target's screen on the Tab5, touch, a keyboard and the power buttons, with no browser and no computer.
+description: Experimental firmware that turns an M5Stack Tab5 into a handheld console for an ESP-KVM device. See the target's screen on the Tab5 and control it by touch or keyboard, without a browser or a second computer.
 canonical: https://espkvm.io/terminal/
 og_type: article
 output: terminal/index.html
@@ -74,9 +74,10 @@ output: terminal/index.html
   <span class="term-flag">Experimental</span>
   <h1>ESP-KVM terminal</h1>
   <p class="tagline">
-    Firmware for the M5Stack Tab5 that shows an ESP-KVM device's screen on
-    the Tab5. Touch, the Tab5 keyboard or a USB keyboard and mouse control the
-    target. No browser, no computer: a KVM console you hold in one hand.
+    Firmware for the M5Stack Tab5. It connects to an ESP-KVM device and shows the
+    screen of the computer behind it (the target). You control the target by touch,
+    with the Tab5 keyboard or with a USB keyboard and mouse. You do not need a
+    browser or another computer.
   </p>
   <div class="term-actions">
     <a class="btn btn-primary" href="https://github.com/espkvm/espkvm-term" rel="noopener">The code and the releases</a>
@@ -96,11 +97,11 @@ output: terminal/index.html
       height="964"
       alt="An M5Stack Tab5 with its keyboard, showing the same desktop as the laptop screen behind it, mouse pointer included."
     />
-    <span class="shot-demo-badge">&#9654; Watch it run &mdash; 26 seconds</span>
+    <span class="shot-demo-badge">&#9654; Watch it run (26 seconds)</span>
   </a>
   <figcaption>
-    The Tab5 in front, the target's own screen behind it. In the video a
-    clip plays on the laptop, to show how the picture keeps up over Wi-Fi.
+    The Tab5 in front, the target's own screen behind it. In the video the laptop
+    plays a clip, so you can see how the picture keeps up over Wi-Fi.
   </figcaption>
 </figure>
 <script>
@@ -121,11 +122,10 @@ output: terminal/index.html
 </script>
 
 <p class="note">
-  <strong>An experiment.</strong> The Tab5 has the same ESP32-P4 as the KVM,
-  so I wanted to see what it could do with it. I do not know yet how many
-  people want one, or how well it works day to day outside my desk. It works
-  for me. If you try it, or decide you would never use it, I would like to
-  hear either.
+  <strong>This is an experiment.</strong> The Tab5 has the same ESP32-P4 as the KVM,
+  so I wanted to see what it could do. It works for me. I do not know yet how many
+  people want one, or how well it works day to day outside my desk. Tell me if you
+  try it, or if you decide you would never use it.
 </p>
 
 <section>
@@ -134,18 +134,18 @@ output: terminal/index.html
     <table class="term-table">
       <thead><tr><th>What</th><th>How</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td>Wi-Fi</td><td>Through the Tab5's ESP32-C6; remembers the network.</td><td><span class="st st-ok">Works</span></td></tr>
-        <tr><td>Finding devices</td><td>ESP-KVM devices on the network show up by themselves (mDNS).</td><td><span class="st st-ok">Works</span></td></tr>
-        <tr><td>Sign-in</td><td>A device's certificate is trusted only after you check its fingerprint.</td><td><span class="st st-ok">Works</span></td></tr>
+        <tr><td>Wi-Fi</td><td>Through the Tab5's ESP32-C6. It remembers the network.</td><td><span class="st st-ok">Works</span></td></tr>
+        <tr><td>Finding devices</td><td>The Tab5 finds ESP-KVM devices on the network over mDNS.</td><td><span class="st st-ok">Works</span></td></tr>
+        <tr><td>Sign-in</td><td>The Tab5 trusts a device's certificate only after you check its fingerprint.</td><td><span class="st st-ok">Works</span></td></tr>
         <tr><td>The picture</td><td>MJPEG, up to about 20 fps at 1280&times;720.</td><td><span class="st st-ok">Works</span></td></tr>
         <tr><td>Tailscale</td><td>About 11-14 fps on my network.</td><td><span class="st st-ok">Works</span></td></tr>
         <tr><td>Reconnecting</td><td>When the device or the network drops.</td><td><span class="st st-ok">Works</span></td></tr>
-        <tr><td>Touch</td><td>Touch as the pointer or a trackpad, two-finger scroll, pinch to zoom up to 8&times;.</td><td><span class="st st-ok">Works</span></td></tr>
+        <tr><td>Touch</td><td>Touch as the pointer or a trackpad, 2-finger scroll, pinch to zoom up to 8&times;.</td><td><span class="st st-ok">Works</span></td></tr>
         <tr><td>Keyboards</td><td>The M5Stack Keyboard for Tab5, or a USB keyboard and mouse.</td><td><span class="st st-ok">Works</span></td></tr>
-        <tr><td>Extra keys</td><td>Esc, F1-F12, the arrows; Ctrl, Alt, Win and Shift held for the next key.</td><td><span class="st st-ok">Works</span></td></tr>
+        <tr><td>Extra keys</td><td>Esc, F1-F12 and the arrows. Ctrl, Alt, Win and Shift stay held for the next key.</td><td><span class="st st-ok">Works</span></td></tr>
         <tr><td>Target power</td><td>Power, reset, Wake-on-LAN, Ctrl+Alt+Del.</td><td><span class="st st-ok">Works</span></td></tr>
-        <tr><td>The Tab5 itself</td><td>Sleep, brightness, battery level; turns over when held upside down.</td><td><span class="st st-ok">Works</span></td></tr>
-        <tr><td>Several saved networks</td><td>Up to five; the strongest one in range is joined.</td><td><span class="st st-new st-icon" role="img" aria-label="Not tried yet"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></td></tr>
+        <tr><td>The Tab5 itself</td><td>Sleep, brightness and battery level. The picture turns when you hold it upside down.</td><td><span class="st st-ok">Works</span></td></tr>
+        <tr><td>Several saved networks</td><td>Up to 5. The Tab5 joins the strongest one in range.</td><td><span class="st st-new st-icon" role="img" aria-label="Not tried yet"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></td></tr>
         <tr><td>Updates</td><td>From GitHub releases, with a way back after a bad one.</td><td><span class="st st-new st-icon" role="img" aria-label="Not tried yet"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></td></tr>
         <tr><td>2FA sign-in</td><td>A code from an authenticator app.</td><td><span class="st st-new st-icon" role="img" aria-label="Not tried yet"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></td></tr>
         <tr><td>Several devices</td><td>Switching between them, forgetting one.</td><td><span class="st st-new st-icon" role="img" aria-label="Not tried yet"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></td></tr>
@@ -157,7 +157,7 @@ output: terminal/index.html
 
 <section>
   <h2>What it needs</h2>
-  <p>The Tab5 and its keyboard. Other P4 boards with a screen, and how close each is to running the terminal, are on <a href="/boards/all/#terminal">every ESP32-P4 board</a>.</p>
+  <p>For other P4 boards with a screen, and how close each is to running the terminal, see <a href="/boards/all/#terminal">every ESP32-P4 board</a>.</p>
   <div class="cat-grid">
 <!-- catalog:terminal -->
   </div>
@@ -171,12 +171,12 @@ output: terminal/index.html
 <section>
   <h2>Installing it</h2>
   <p>
-    Each release on GitHub has two files. <code>espkvm-term-merged.bin</code>
+    Each release on GitHub has 2 files. <code>espkvm-term-merged.bin</code>
     goes onto a Tab5 at address 0x0 and replaces what is there, M5 Launcher
     included. <code>espkvm-term.bin</code> is for M5 Launcher: copy it to the
     SD card and install it from there. After that the Tab5 updates itself
-    from its TERMINAL screen. Building from source needs ESP-IDF 6.1 and the
-    espkvm repository next to it; the README has the steps.
+    from its TERMINAL screen. To build from source you need ESP-IDF 6.1 and the
+    espkvm repository next to it. The README has the steps.
   </p>
 </section>
 </div>

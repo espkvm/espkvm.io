@@ -30,6 +30,6 @@ photo_style: product
 
 The WT9932P4C61-TINY is a narrow board for a breadboard, built on the WT01P461-S1 module. The module has an ESP32-P4 rev 3.x with 32 MB of PSRAM and an ESP32-C61 for 2.4 GHz Wi-Fi.
 
-The capture side fits. The camera connector J2 is a 15-pin 1.0 mm one, and Wireless-Tag says it uses the Raspberry Pi pin order. The high-speed USB has its own USB-C socket, J10, with the 5.1k CC resistors of a device port. The other USB-C socket, J9, is the full-speed port on GPIO 24 and 25. There is a microSD slot.
+The capture board should fit. The camera connector J2 is a 15-pin 1.0 mm one, and Wireless-Tag says it uses the Raspberry Pi pin order. The high-speed USB has its own USB-C socket, J10, with the 5.1k CC resistors of a device port. The other USB-C socket, J9, is the full-speed port on GPIO 24 and 25. There is a microSD slot.
 
-The network is the problem. There is no Ethernet, and the C61 talks to the P4 over SPI. ESP-KVM only runs Wi-Fi chips over SDIO today, so this board needs SPI support for the co-processor first.
+The network is what stops a port for now. There is no Ethernet, and the C61 talks to the P4 over SPI. ESP-KVM only runs Wi-Fi chips over SDIO today, so this board needs SPI support for the co-processor first.

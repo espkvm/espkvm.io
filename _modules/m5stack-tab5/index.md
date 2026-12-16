@@ -19,12 +19,8 @@ photo: module.webp
 photo_style: product
 ---
 
-Not a part of the KVM itself: a second device that talks to it over the
-network. With the [ESP-KVM terminal](/terminal/) firmware the Tab5 finds
-ESP-KVM devices on the network, signs in, and shows the target's screen. A
-finger is the pointer; the [Keyboard for Tab5](/modules/m5stack-tab5-keyboard/) or a USB keyboard types.
+The Tab5 is a second device that talks to the KVM over the network. With the [ESP-KVM terminal](/terminal/) firmware it finds ESP-KVM devices on the network, signs in and shows the target's screen. You move the pointer with a finger and type on the [Keyboard for Tab5](/modules/m5stack-tab5-keyboard/) or a USB keyboard.
 
-The picture is MJPEG only: the Tab5's chip has no H.264 decoder, so set the
-KVM's codec to MJPEG. Over Wi-Fi it shows 10 to 20 fps at 1280x720.
+The Tab5's chip has no H.264 decoder, so it shows MJPEG only. Set the KVM's codec to MJPEG. Over Wi-Fi it shows 10 to 20 fps at 1280x720.
 
-It is an experiment; more on [its page](/terminal/).
+The terminal is an experiment. You can read more on [its page](/terminal/).

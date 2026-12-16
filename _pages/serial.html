@@ -1,6 +1,6 @@
 ---
 title: Serial monitor in the browser
-description: Read an ESP-KVM board's serial log from this page - no terminal, nothing installed - and save it to a file to attach to a bug report.
+description: Read an ESP-KVM board's serial log from this page, without installing a terminal, and save it to a file to attach to a bug report.
 canonical: https://espkvm.io/serial/
 og_type: website
 output: serial/index.html
@@ -139,9 +139,9 @@ output: serial/index.html
   <header class="hero">
     <h1>Serial monitor</h1>
     <p class="tagline">
-      Read the board&rsquo;s log from this page and save it to a file. No
-      terminal to install, no drivers to find, and nothing leaves your browser
-      &mdash; the log is never uploaded anywhere.
+      Read the board&rsquo;s log from this page and save it to a file. You do not
+      need to install a terminal. The log stays in your browser and the page never
+      uploads it.
     </p>
   </header>
 
@@ -160,15 +160,15 @@ output: serial/index.html
 
   <p class="status" id="status"><span class="dot"></span>Not connected.</p>
   <p class="unsupported" id="unsupported" hidden>
-    This browser cannot talk to serial devices. Chrome or Edge on a desktop can;
-    Firefox and Safari cannot, and neither can any browser on iOS.
+    This browser cannot talk to serial devices. Use Chrome or Edge on a desktop.
+    Firefox, Safari and every browser on iOS cannot.
   </p>
 
   <details class="paste">
-    <summary>Not at the board? Paste a log instead</summary>
+    <summary>Paste a log instead</summary>
     <p class="hint">
-      A log somebody sent you, or one downloaded from the device
-      (<code>Settings &rarr; System &rarr; Download log</code>). It gets the same
+      Use this for a log somebody sent you, or one you downloaded from the device
+      (<code>Settings &rarr; System &rarr; Download log</code>). You get the same
       colouring and the same Save button.
     </p>
     <textarea id="paste-in" placeholder="Paste a log here."></textarea>
@@ -185,26 +185,24 @@ output: serial/index.html
       <li>Connect the board to this computer with a USB cable.</li>
       <li>
         Press <strong>Connect</strong> and pick the board&rsquo;s port. On Linux
-        it is usually <code>/dev/ttyACM0</code> or <code>/dev/ttyUSB0</code>; on
-        Windows a COM port; on macOS a <code>usbmodem</code> or
+        it is usually <code>/dev/ttyACM0</code> or <code>/dev/ttyUSB0</code>, on
+        Windows a COM port, and on macOS a <code>usbmodem</code> or
         <code>usbserial</code> entry.
       </li>
       <li>
-        The log appears as it arrives. Panics, warnings and the boot banner are
-        coloured so they are findable in a long capture.
+        The log appears as it arrives. Panics, warnings and the boot banner have
+        colours, so you can find them in a long log.
       </li>
       <li>
         Press <strong>Save to file</strong> and attach the file to your issue or
-        discussion. That single file usually answers a question that would
-        otherwise take a week of messages.
+        discussion. That one file usually saves a long exchange of messages.
       </li>
     </ol>
 
     <p class="note">
       This page only listens. It never writes to the port, and it clears DTR and
-      RTS as soon as the port opens &mdash; asserting those is what holds a board
-      in reset or drops it into the ROM loader, and a monitor that did it would
-      change the very thing you are trying to watch.
+      RTS as soon as the port opens, because those 2 signals can hold a board in
+      reset or put it into the ROM loader.
     </p>
 
     <h2>If the log is empty</h2>
@@ -217,16 +215,16 @@ output: serial/index.html
         bridge and the board keeps running.
       </li>
       <li>
-        <strong>Nothing at all, at any speed.</strong> Check the cable: some USB-C
-        cables carry power only. And make sure nothing else has the port open -
-        a terminal, an IDE monitor, or a flashing tool still running.
+        <strong>Nothing at all, at any speed.</strong> Check the cable, because some
+        USB-C cables carry power only. Make sure nothing else has the port open,
+        such as a terminal, an IDE monitor or a flashing tool.
       </li>
       <li>
-        <strong>Garbage characters.</strong> Wrong speed. ESP-KVM logs at 115200.
+        <strong>Garbage characters.</strong> The speed is wrong. ESP-KVM logs at 115200.
       </li>
       <li>
         <strong>The port is not in the list.</strong> On Linux your user may not
-        be in the <code>dialout</code> group; on Windows and macOS a CH34x board
+        be in the <code>dialout</code> group. On Windows and macOS a CH34x board
         needs its driver. The
         <a href="/flash/">flashing page</a> has the same notes in more detail.
       </li>

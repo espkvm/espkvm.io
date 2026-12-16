@@ -1,24 +1,20 @@
 ---
 title: 0.32.0 - settings to a file, and back
-description: Save the configuration before you change it, or bring a second device up like the first.
+description: Save the settings to a file before you change them, or use the file to set up a second device like the first.
 tags: console
 date: 2026-08-23
 image:
 ---
 
-Two buttons at the foot of Settings: save to a file, load from a file. For the
-two things you actually do with settings. Keep a copy of a working setup before
-restoring defaults, and set a second device up like the first.
+There are 2 new buttons at the bottom of Settings: save to a file and load from a file. Use them to keep a copy of a working setup before you restore defaults, or to set up a second device like the first.
 
-The file is plain JSON with the firmware version and the board in its header, so
-you can read it and know what it came from.
+The file is plain JSON with the firmware version and the board in its header, so you can read it and know what it came from.
 
-Two things it deliberately does not carry:
+I left 2 things out of it on purpose:
 
-- passwords and keys, because the device never serves them at all - they cannot be in a file it writes;
-- the device's own identity. Hostname and static addresses stay as they are, because two devices answering to one name means two certificates and a browser that trusts neither.
+- Passwords and keys. The device never sends them out at all, so they cannot be in a file it writes.
+- The device's own identity. Hostname and static addresses stay as they are, because if 2 devices answer to one name there are 2 certificates, and the browser trusts neither.
 
-Loading a file shows what it would change before anything is written, and says
-afterwards what it skipped instead of a bare "done".
+When you load a file, the console shows what it would change before anything is written, and afterwards it lists what it skipped.
 
 [Release v.0.32.0 on GitHub](https://github.com/espkvm/espkvm/releases/tag/v.0.32.0)

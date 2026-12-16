@@ -21,13 +21,11 @@ photo: board.webp
 photo_style: product
 ---
 
-The Function EV with an ESP32-C5-MINI-1 where the C6 was. Espressif's own
-esp-hosted preset for this board puts the C5 on the same pins the C6 used, so
-the image is the Function EV's with the co-processor swapped.
+This is the Function EV with an ESP32-C5-MINI-1 where the C6 was. Espressif's own esp-hosted preset for this board puts the C5 on the same pins the C6 used, so the image is the Function EV's with the co-processor swapped.
 
 ## Wiring
 
-- The HS OTG goes to a Type-C and a Type-A, and they cannot be used at once. The target goes on the **Type-C**.
+- The HS OTG goes to a Type-C and a Type-A, and you cannot use both at once. The target goes on the **Type-C**.
 - Flashing and the log go through the chip's own USB Serial/JTAG Type-C.
 
-Built from the user guide, not yet run on one.
+I built the image from the user guide and have not run it on this board yet.

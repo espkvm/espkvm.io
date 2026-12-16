@@ -6,8 +6,8 @@ description: Open-source custom firmware for the JetKVM Mini W, the Wi-Fi model 
 kind: device
 status: tested
 order: 901
-role: The device - community-tested, Wi-Fi
-summary: The Wi-Fi model of the JetKVM Mini, with an ESP32-C5 for Wi-Fi 6 in place of the Ethernet. The rest is the Mini.
+role: The device, community-tested, Wi-Fi
+summary: The Wi-Fi model of the JetKVM Mini, with an ESP32-C5 for Wi-Fi 6 in place of the Ethernet. Everything else is the same as on the Mini.
 spec.Chip: ESP32-P4X, rev 3.x
 spec.Memory: 32 MB PSRAM, 16 MB flash
 spec.Capture: HDMI in, built in (TC358743)
@@ -26,15 +26,15 @@ photo: board.webp
 photo_style: product
 ---
 
-The Mini W is the [JetKVM Mini](/boards/jetkvm-mini/) with an ESP32-C5 for Wi-Fi 6 on 2.4 and 5 GHz instead of the Ethernet port. Everything else is the same box, and the steps before flashing are on the Mini's page.
+The Mini W is the [JetKVM Mini](/boards/jetkvm-mini/) with an ESP32-C5 for Wi-Fi 6 on 2.4 and 5 GHz instead of the Ethernet port. Everything else is the same. The steps to take before flashing are on the Mini's page.
 
-[@JannF](https://github.com/JannF) runs ESP-KVM on a Mini W ([#109](https://github.com/orgs/espkvm/discussions/109)): the picture, keyboard and mouse, the buttons and the screen work, over its Wi-Fi. The microSD slot has not been tried on it, but it is the same as on the Mini, where I tested it. Make the backup from the [Mini's page](/boards/jetkvm-mini/) first. At worst the image does not start, and you flash it again over USB.
+[@JannF](https://github.com/JannF) runs ESP-KVM on a Mini W ([#109](https://github.com/orgs/espkvm/discussions/109)): the picture, keyboard and mouse, the buttons and the screen work, over its Wi-Fi. The microSD slot has not been tried on it, but it is the same as on the Mini, where I tested it. Make the backup described on the [Mini's page](/boards/jetkvm-mini/) first. At worst the image does not start, and you flash it again over USB.
 
 On the first boot ESP-KVM opens its own setup hotspot, and the screen shows a code to join it. The ESP32-C5 keeps the firmware it ships with.
 
 ## What ESP-KVM adds
 
-Things JetKVM's own firmware for the Mini W does not have:
+JetKVM's own firmware for the Mini W does not have these:
 
 - A VNC server. TigerVNC connects to it over TLS, next to the browser console.
 - Recordings, screenshots and a dashcam on the microSD card.

@@ -46,17 +46,17 @@ output: boards/all/index.html
     <h1>Every ESP32-P4 board</h1>
     <p class="tagline">
       The ESP32-P4 boards I have looked at, and whether ESP-KVM runs on them.
-      Supported boards are in the <a href="/boards/">catalog</a>, rated for a
-      KVM out of five; the others say what is missing.
+      Supported boards are in the <a href="/boards/">catalog</a>, with a rating out
+      of 5 for use as a KVM. For the others I say what is missing.
     </p>
   </header>
 
   <section>
     <h2>What a board needs</h2>
     <ul class="every-need">
-      <li><strong>32 MB of PSRAM.</strong> Capture, the encoder and TLS do not fit in 16 MB. On the chip it reads NRW32 (rev 1.x) or NRW32X (rev 3.x); NRW16 boards do not qualify.</li>
-      <li><strong>A free camera connector.</strong> The HDMI capture board plugs into the P4's MIPI-CSI: a Raspberry Pi style 15-pin or 22-pin ribbon. A camera soldered onto that connector, or a board-to-board plug, takes it away.</li>
-      <li><strong>The P4's high-speed USB on a connector it can drive as a device.</strong> That port is the keyboard and mouse the target sees. Behind a hub, or not brought out at all, it cannot be.</li>
+      <li><strong>32 MB of PSRAM.</strong> Capture, the encoder and TLS do not fit in 16 MB. The chip marking has NRW32 (rev 1.x) or NRW32X (rev 3.x). NRW16 boards do not qualify.</li>
+      <li><strong>A free camera connector.</strong> The HDMI capture board plugs into the P4's MIPI-CSI connector with a Raspberry Pi style 15-pin or 22-pin ribbon. You cannot use a board that has a camera soldered onto that connector, or a board-to-board plug in its place.</li>
+      <li><strong>The P4's high-speed USB on a connector it can drive as a device.</strong> The target sees a keyboard and mouse on that port. This does not work if the port is behind a hub or has no connector on the board.</li>
       <li><strong>A network.</strong> An Ethernet PHY on the board, or an ESP32-C6, C5 or C61 for Wi-Fi.</li>
     </ul>
   </section>
@@ -64,9 +64,8 @@ output: boards/all/index.html
   <section id="add">
     <h2>Have a board that is not supported yet?</h2>
     <p>
-      If it is a candidate or a maybe below, or not in the list at all, one
-      request is enough: I add a board as soon as someone who has it can try
-      a test build.
+      If it is a candidate or a maybe below, or not in the list at all, send me one
+      request. I add a board as soon as someone who has it can try a test build.
     </p>
 <!-- catalog:request_steps -->
   </section>
@@ -74,11 +73,11 @@ output: boards/all/index.html
   <section>
     <h2>ESP32-P4 boards for ESP-KVM</h2>
     <p>
-      Green has it, orange does not, no colour is not known yet. The four
-      columns are the four needs above. For the camera, what counts is whether
-      the capture board's Raspberry Pi ribbon fits: a 15-pin or 22-pin
-      connector in Pi order. A connector of another kind, or with an
-      unpublished pinout, stays unknown.
+      The 4 columns are the 4 needs above. Green means the board has it,
+      orange means it does not, and no colour means I do not know yet. For the
+      camera I check whether the capture board's Raspberry Pi ribbon fits, which
+      takes a 15-pin or 22-pin connector in Pi order. I leave a connector of another
+      kind, or with an unpublished pinout, as unknown.
     </p>
 <!-- catalog:all_filters -->
     <div class="table-scroll every-wide">
@@ -92,10 +91,10 @@ output: boards/all/index.html
 
     <h2 id="terminal">Boards for ESP-KVM terminal</h2>
     <p>
-      <a href="/terminal/">ESP-KVM terminal</a> is the other end: a board with a
-      screen that shows a KVM's picture, with no browser. It needs a screen with
-      touch and a network, but no camera connector and no USB to a target. Today
-      it is written for the Tab5 only.
+      <a href="/terminal/">ESP-KVM terminal</a> is separate firmware that shows a
+      KVM's picture on a board with a screen, without a browser. The board needs a
+      touch screen and a network, but no camera connector and no USB to a target.
+      Today it is written for the Tab5 only.
     </p>
     <div class="table-scroll every-wide">
       <table class="every-table">
@@ -107,10 +106,11 @@ output: boards/all/index.html
     </div>
 
     <p class="note">
-      Everything but the supported boards is read from schematics and vendor
-      pages, not from hardware. Have one of the candidates, or a P4 board that
-      is not here? <a href="https://github.com/espkvm/espkvm/issues/new">Open an issue</a>
-      with a link to its schematic.
+      For every board that is not supported, I read the schematics and vendor pages
+      and did not have the hardware. If you have one of the candidates, or a P4
+      board that is not here,
+      <a href="https://github.com/espkvm/espkvm/issues/new">open an issue</a> with a
+      link to its schematic.
     </p>
   </section>
 </div>

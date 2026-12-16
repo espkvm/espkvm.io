@@ -22,9 +22,9 @@ photo: board.webp
 photo_style: product
 ---
 
-A 4" 720x720 touch display board, the panel half of Waveshare's ESP32-P4-86-Panel-ETH-2RO. It carries the ESP32-P4-Core module (an ESP32-P4NRW32, 16 MB of flash), an ESP32-C6-MINI-1U on SDIO, a microSD slot and an IP101 Ethernet PHY.
+This is a 4" 720x720 touch display board, the panel half of Waveshare's ESP32-P4-86-Panel-ETH-2RO. It carries the ESP32-P4-Core module (an ESP32-P4NRW32, 16 MB of flash), an ESP32-C6-MINI-1U on SDIO, a microSD slot and an IP101 Ethernet PHY.
 
-For ESP-KVM it has the [Module-DEV-KIT](/boards/p4-module-devkit/)'s layout, so the image is that one with its own name. I made it from the published schematic, and nobody has run it on this board yet. The screen stays dark for now.
+It has the same layout as the [Module-DEV-KIT](/boards/p4-module-devkit/), so it gets the same image under its own name. I made it from the published schematic, and nobody has run it on this board yet. The screen stays dark for now.
 
 ## Wiring
 

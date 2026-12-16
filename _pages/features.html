@@ -1,6 +1,6 @@
 ---
 title: ESP-KVM features - everything the firmware does today
-description: The full list of what ESP-KVM does, from video, keyboard and mouse to recording, automation, power control and Home Assistant. And what it does not do yet.
+description: The full list of what ESP-KVM does and what it does not do yet: video, keyboard and mouse, recording, automation, power control and Home Assistant.
 canonical: https://espkvm.io/features/
 og_type: article
 output: features/index.html
@@ -88,16 +88,17 @@ output: features/index.html
   <header class="hero">
     <h1>What ESP-KVM does</h1>
     <p class="tagline">
-      Everything in the firmware today, in one list. Where something is new and
-      not tried on hardware yet, or needs a part you may not have, it says so.
+      Everything in the firmware today, in one list. I marked what is new or not
+      tried on hardware yet, and what needs a part you may not have.
     </p>
   </header>
 
   <p class="lede">
     ESP-KVM is open-source firmware for an ESP32-P4 board with an HDMI capture
-    chip: the target computer's screen, keyboard and mouse in a browser tab,
-    from the BIOS up. There is no Linux and no cloud. Anything a board cannot
-    do, the console shows switched off with the reason.
+    chip. It plugs into another computer, called the target below, and gives you its
+    screen, keyboard and mouse in a browser tab, even in the BIOS. It uses no Linux
+    and no cloud. If your board cannot do something, the console shows it switched
+    off and tells you why.
   </p>
 
   <ul class="toc">
@@ -120,15 +121,15 @@ output: features/index.html
       <table class="feat-table">
         <tr><td>Follows the target's resolution</td><td>From an 800&times;600 firmware screen to a 1080p desktop, with nothing to set.</td></tr>
         <tr><td>MJPEG and H.264</td><td>Both encoded by the chip's hardware. H.264 uses far less bandwidth on a screen that barely changes, and needs HTTPS in the browser.</td></tr>
-        <tr><td>Adapts to a slow link</td><td>Over WiFi or a VPN the stream lowers its quality instead of stuttering.</td></tr>
-        <tr><td>H.264 over WebRTC</td><td>The console takes H.264 over WebRTC (UDP) when it can, and over the WebSocket when it cannot. A lost packet then costs one frame instead of stalling the picture, which helps on Wi-Fi and mobile links. No STUN or TURN server, and it works over Tailscale.</td></tr>
-        <tr><td>HDMI audio <span class="tag tag-new">new</span></td><td>The target's sound in the console, with the picture over WebRTC or on its own socket. On boards with a TC358743: three wires and a ground from the capture board to pins you pick.</td></tr>
+        <tr><td>Adapts to a slow link</td><td>Over WiFi or a VPN the stream lowers its quality so that it does not stutter.</td></tr>
+        <tr><td>H.264 over WebRTC</td><td>The console takes H.264 over WebRTC (UDP) when it can, and over the WebSocket when it cannot. With WebRTC a lost packet costs one frame and does not stall the picture, which helps on Wi-Fi and mobile links. It uses no STUN or TURN server and works over Tailscale.</td></tr>
+        <tr><td>HDMI audio <span class="tag tag-new">new</span></td><td>You hear the target's sound in the console. It comes with the picture over WebRTC, or on its own socket. It works on boards with a TC358743 and needs 3 wires and a ground from the capture board to pins you pick.</td></tr>
         <tr><td>Sound over USB <span class="tag tag-new">new</span></td><td>For a board that cannot take the sound from HDMI, such as the JetKVM Mini: the target gets a USB speaker, "ESP-KVM Speaker", and what it plays comes to the console and the recordings.</td></tr>
         <tr><td>VNC <span class="tag tag-new">new</span></td><td>The picture, keyboard and mouse in TigerVNC or Remmina, over TLS with VeNCrypt. TigerVNC gets the same H.264 stream as the browser. Off until you set a password. Written by Jan Heil.</td></tr>
         <tr><td>USB screen sharing <span class="tag tag-new">new</span></td><td>The target sends its screen over USB instead of HDMI, from JetKVM's open-source <a href="https://github.com/jetkvm/os-services" rel="noopener">OS Services</a> running on it. Built in on the wired JetKVM Mini. Written by Ruben Jongejan.</td></tr>
-        <tr><td>Measured delay</td><td>"Measure the delay" times the whole round trip, mouse to picture: about 120&nbsp;ms at 1080p H.264.</td></tr>
-        <tr><td>Several viewers</td><td>Anyone signed in can watch; one is in control at a time, and control can be taken over.</td></tr>
-        <tr><td>A viewing token for dashboards</td><td>Opens the stream and the figures, and nothing that can touch the target. Off until you make one.</td></tr>
+        <tr><td>Measured delay</td><td>"Measure the delay" times the whole round trip from mouse to picture. On a rev 3.x Function EV it is about 60&nbsp;ms at 1080p50 in H.264.</td></tr>
+        <tr><td>Several viewers</td><td>Anyone signed in can watch. One person has control at a time, and another can take it over.</td></tr>
+        <tr><td>A viewing token for dashboards</td><td>It opens the stream and the figures, and cannot control the target. Off until you make one.</td></tr>
         <tr><td>EDID presets</td><td>The device tells the target which modes to offer, so a BIOS picks one that is easy to capture.</td></tr>
       </table>
     </div>
@@ -139,16 +140,16 @@ output: features/index.html
     <div class="table-scroll">
       <table class="feat-table">
         <tr><td>Keyboard, mouse and media keys</td><td>The device is a USB keyboard and mouse to the target. Works in a BIOS, with no drivers.</td></tr>
-        <tr><td>Absolute and relative pointer</td><td>Absolute: the click lands where you aimed, whatever the target's mouse acceleration. Relative for the few programs that need it.</td></tr>
-        <tr><td>Alt+Tab, Ctrl+W, the Windows key</td><td>Reach the target in Chrome and Edge, in full screen with control taken. Firefox and Safari give a page no way to catch them.</td></tr>
-        <tr><td>Paste text <span class="tag tag-new">new</span></td><td>Typed out as key presses, with the target's keyboard layout: one of 21, Western European ones with dead keys included. Where Windows and Linux differ, the target's OS decides.</td></tr>
-        <tr><td>Phone and tablet</td><td>A touch trackpad, or direct touch where a tap clicks where it lands, with a loupe for small targets. An on-screen keyboard, with a short tick under the finger on Android. Three fingers give a middle click, and swiped up they open the keyboard. Pinch to zoom in on a small part of the screen. The screen stays on while the picture plays.</td></tr>
-        <tr><td>Fn keyboard <span class="tag tag-new">new</span></td><td>F1-F12, Esc, Enter, the arrows and the media keys (volume, tracks, a laptop's screen brightness) on one on-screen layout. Media keys on your own keyboard reach the target too, when your OS lets them through.</td></tr>
-        <tr><td>Command palette <span class="tag tag-new">new</span></td><td>Ctrl+K or Ctrl+Shift+P, then a few letters: a panel, a key combination, a macro, a runbook or one setting by its name. Enter runs it.</td></tr>
-        <tr><td>Bar buttons <span class="tag tag-new">new</span></td><td>A key like F2 or Del, a combination, a macro or a runbook as a button on the bar under the picture. Up to 8, kept on the device, so every browser shows the same ones.</td></tr>
+        <tr><td>Absolute and relative pointer</td><td>In absolute mode the click lands where you aimed, whatever the target's mouse acceleration. A few programs need relative mode.</td></tr>
+        <tr><td>Alt+Tab, Ctrl+W, the Windows key</td><td>These keys reach the target in Chrome and Edge when you are in full screen and have control. In Firefox and Safari a page cannot catch them.</td></tr>
+        <tr><td>Paste text <span class="tag tag-new">new</span></td><td>The device types the text as key presses in the target's keyboard layout. There are 21 layouts, including Western European ones with dead keys. Where Windows and Linux differ, the device goes by the target's OS.</td></tr>
+        <tr><td>Phone and tablet</td><td>Use the screen as a trackpad, or turn on direct touch, where a tap clicks where it lands and a loupe helps with small targets. There is an on-screen keyboard, and on Android you feel a short tick under the finger. Tap with 3 fingers for a middle click, or swipe up with 3 to open the keyboard. Pinch to zoom in on a small part of the screen. Your phone's screen stays on while the picture plays.</td></tr>
+        <tr><td>Fn keyboard <span class="tag tag-new">new</span></td><td>One on-screen layout with F1-F12, Esc, Enter, the arrows and the media keys (volume, tracks, a laptop's screen brightness). Media keys on your own keyboard reach the target too, when your OS lets them through.</td></tr>
+        <tr><td>Command palette <span class="tag tag-new">new</span></td><td>Press Ctrl+K or Ctrl+Shift+P and type a few letters to find a panel, a key combination, a macro, a runbook or a setting. Enter runs it.</td></tr>
+        <tr><td>Bar buttons <span class="tag tag-new">new</span></td><td>Put a key such as F2 or Del, a combination, a macro or a runbook on the bar under the picture. You can have up to 8. The device keeps them, so every browser shows the same ones.</td></tr>
         <tr><td>Key macros</td><td>Your own buttons for key sequences. <a href="https://github.com/espkvm/espkvm/blob/main/docs/SCRIPTS.md">The commands</a>.</td></tr>
         <tr><td>Wake from the keyboard</td><td>Over USB, if the machine allows it. Otherwise Wake-on-LAN or the ATX power button.</td></tr>
-        <tr><td>Gamepad</td><td>The device can be a controller for a Nintendo Switch; a pad on your own computer drives it through the console. An original Xbox pad (XID) was tried on a real Xbox in a fork. The Xbox 360 pad mode for Windows and a Steam Deck is not tried on hardware yet.</td></tr>
+        <tr><td>Gamepad</td><td>The device can be a controller for a Nintendo Switch. You play with a pad on your own computer, through the console. An original Xbox pad (XID) was tried on a real Xbox in a fork. The Xbox 360 pad mode for Windows and a Steam Deck is not tried on hardware yet.</td></tr>
       </table>
     </div>
   </section>
@@ -157,10 +158,10 @@ output: features/index.html
     <h2>Text screens</h2>
     <div class="table-scroll">
       <table class="feat-table">
-        <tr><td>Copy text off a BIOS screen</td><td>A BIOS, a boot loader or a console: select it with the mouse, or copy the whole screen. Not OCR - the characters are matched against the fonts these screens draw with, so text comes back exactly or not at all.</td></tr>
-        <tr><td>Text instead of video</td><td>On a character screen the device can send the text instead of a picture: a couple of kilobytes a screen, for a link too slow for video.</td></tr>
-        <tr><td>Watch for words</td><td>Give it phrases; it alerts when one appears, with nobody looking. Off by default.</td></tr>
-        <tr><td>A screen of one colour</td><td>A stop screen or a blank output is noticed, and can raise an alert or save a clip.</td></tr>
+        <tr><td>Copy text off a BIOS screen</td><td>In a BIOS, a boot loader or a console, select text with the mouse or copy the whole screen. The device compares each character with the fonts these screens use, so text comes back exactly or not at all. It does not use OCR.</td></tr>
+        <tr><td>Text instead of video</td><td>On a character screen the device can send the text instead of a picture. That takes a couple of kilobytes a screen and helps when the link is too slow for video.</td></tr>
+        <tr><td>Watch for words</td><td>Give it phrases, and it alerts you when one appears, even with no browser open. Off by default.</td></tr>
+        <tr><td>A screen of one colour</td><td>The device notices a stop screen or a blank output, and can alert you or save a clip.</td></tr>
       </table>
     </div>
   </section>
@@ -169,12 +170,12 @@ output: features/index.html
     <h2>Virtual media</h2>
     <div class="table-scroll">
       <table class="feat-table">
-        <tr><td>Boot from a disk image</td><td>An image handed to the target as a USB drive it can boot from, from a microSD card (FAT32 or exFAT, MBR or GPT).</td></tr>
-        <tr><td>An image with no card</td><td>A small rescue image kept in the device's own flash. netboot.xyz goes there in one click.</td></tr>
-        <tr><td>Boot from a URL <span class="tag tag-new">new</span></td><td>Paste a link and the target boots the image straight from the web server. Nothing is copied to the card, and the image can be bigger than it. The server has to support HTTP Range requests.</td></tr>
-        <tr><td>Boot from this computer <span class="tag tag-new">new</span></td><td>Pick a file in the console and the target reads it from the browser tab as it boots. Nothing is uploaded first. The tab has to stay open.</td></tr>
-        <tr><td>Drop a file <span class="tag tag-new">new</span></td><td>Drop a file on the picture and it goes onto the card. A text file dropped on the other half is typed on the target.</td></tr>
-        <tr><td>Pick the image on the box <span class="tag tag-new">new</span></td><td>The menu on the status screen lists the images on the card. Pick one with the buttons and the target sees it, and a Media page on the screen shows which image is in the drive.</td></tr>
+        <tr><td>Boot from a disk image</td><td>The target sees an image from the microSD card as a USB drive and can boot from it. The card can be FAT32 or exFAT, MBR or GPT.</td></tr>
+        <tr><td>An image with no card</td><td>Keep a small rescue image in the device's own flash. netboot.xyz goes there in one click.</td></tr>
+        <tr><td>Boot from a URL <span class="tag tag-new">new</span></td><td>Paste a link and the target boots the image straight from the web server. Nothing is copied to the card, so the image can be bigger than the card. The server has to support HTTP Range requests.</td></tr>
+        <tr><td>Boot from this computer <span class="tag tag-new">new</span></td><td>Pick a file in the console and the target reads it from the browser tab as it boots. You upload nothing first, but the tab has to stay open.</td></tr>
+        <tr><td>Drop a file <span class="tag tag-new">new</span></td><td>Drop a file on the picture and it goes onto the card. If you drop a text file on the other half, the device types it on the target.</td></tr>
+        <tr><td>Pick the image on the box <span class="tag tag-new">new</span></td><td>The menu on the status screen lists the images on the card. Pick one with the buttons and the target sees it. A Media page on the screen shows which image is in the drive.</td></tr>
         <tr><td>Download onto the card</td><td>Paste a link and the device downloads the image itself.</td></tr>
         <tr><td>The whole card as a disk</td><td>The target sees the card itself, read-write.</td></tr>
       </table>
@@ -185,11 +186,11 @@ output: features/index.html
     <h2>Recording</h2>
     <div class="table-scroll">
       <table class="feat-table">
-        <tr><td>Record the screen and take screenshots</td><td>To the microSD card. The stream the viewers already get is saved, so nothing is encoded twice. A panel lists, plays and downloads them.</td></tr>
-        <tr><td>Dashcam</td><td>The last minutes kept, in memory or on the card. Saved as an MP4 with chapters on a stop screen, a watched phrase, the power going off or a button - and sent to Telegram.</td></tr>
+        <tr><td>Record the screen and take screenshots</td><td>Both go to the microSD card. The device saves the stream the viewers already get, so it encodes nothing twice. A panel lists, plays and downloads them.</td></tr>
+        <tr><td>Dashcam</td><td>The device keeps the last minutes in memory or on the card. It saves them as an MP4 with chapters when a stop screen or a watched phrase appears, when the power goes off or when you press a button, and sends the clip to Telegram.</td></tr>
         <tr><td>Sound in recordings <span class="tag tag-new">new</span></td><td>With HDMI audio on, recordings and dashcam clips carry the sound as Opus.</td></tr>
         <tr><td>Timelapse</td><td>A frame every few seconds, played back at 25 fps.</td></tr>
-        <tr><td>Search a recording</td><td>The screen's text is saved beside the video; search it and play from that moment. Character screens only.</td></tr>
+        <tr><td>Search a recording</td><td>The device saves the screen's text beside the video, so you can search it and play from that moment. Character screens only.</td></tr>
       </table>
     </div>
   </section>
@@ -198,15 +199,15 @@ output: features/index.html
     <h2>Automation</h2>
     <div class="table-scroll">
       <table class="feat-table">
-        <tr><td>Runbooks</td><td>A macro that waits for words on the screen: <code>wait Press F2</code>, then <code>key f2</code>. Runs on the device, with the browser closed. Character screens only.</td></tr>
-        <tr><td>Screen areas <span class="tag tag-new">new</span></td><td>Draw a rectangle on the picture and the device watches it: for a change, a picture that stops moving, one it has seen before, or a colour. A notification, a dashcam clip, a Home Assistant sensor, or <code>wait area Name</code> in a runbook. Any screen, not only text.</td></tr>
-        <tr><td>Scheduler</td><td>Actions on a cron timetable: Wake-on-LAN in the morning, a runbook overnight, a reset every Sunday.</td></tr>
-        <tr><td>Notifications</td><td>To Telegram, with a screenshot or a clip, or to a webhook: a watched phrase, a blank screen, a panic in the target's log.</td></tr>
-        <tr><td>Home Assistant</td><td>Over MQTT, found by itself: sensors, buttons for each runbook, an update entity, and a camera with a still of the screen. Off by default.</td></tr>
+        <tr><td>Runbooks</td><td>A macro that waits for words on the screen: <code>wait Press F2</code>, then <code>key f2</code>. It runs on the device, so you can close the browser. Character screens only.</td></tr>
+        <tr><td>Screen areas <span class="tag tag-new">new</span></td><td>Draw a rectangle on the picture and the device watches it for a change, a picture that stops moving, one it has seen before, or a colour. It can then send a notification, save a dashcam clip or update a Home Assistant sensor, and a runbook can wait for it with <code>wait area Name</code>. Works on any screen, text or graphics.</td></tr>
+        <tr><td>Scheduler</td><td>Runs actions on a cron timetable, such as Wake-on-LAN in the morning, a runbook overnight or a reset every Sunday.</td></tr>
+        <tr><td>Notifications</td><td>The device tells you about a watched phrase, a blank screen or a panic in the target's log. Messages go to Telegram with a screenshot or a clip, to ntfy, to your browser or to a webhook.</td></tr>
+        <tr><td>Home Assistant</td><td>Home Assistant finds the device over MQTT. You get sensors, a button for each runbook, an update entity, and a camera with a still of the screen. Off by default.</td></tr>
         <tr><td>REST API</td><td>Everything the console does, for scripts. An AI agent can use it too, behind a switch that is off by default.</td></tr>
-        <tr><td>MCP</td><td>The device is an MCP server at /mcp: an agent such as Claude Code reads the screen and, if its token allows, types and presses the power button.</td></tr>
-        <tr><td>Guess the target's OS</td><td>From the way it talks to the USB keyboard. A Nintendo Switch, a Steam Deck or a TV stick says its name over HDMI-CEC.</td></tr>
-        <tr><td>Device profiles</td><td>Pointer, gamepad and video settings for each target. The device switches to one by itself when that target is attached, from HDMI-CEC or USB. Presets for a Steam Deck, a Switch and a Mi TV Stick. A new device asks once what it will be plugged into.</td></tr>
+        <tr><td>MCP</td><td>The device is an MCP server at /mcp. An agent such as Claude Code can read the screen and, if its token allows, type and press the power button.</td></tr>
+        <tr><td>Guess the target's OS</td><td>The device guesses it from the way the target talks to the USB keyboard. A Nintendo Switch, a Steam Deck or a TV stick sends its name over HDMI-CEC.</td></tr>
+        <tr><td>Device profiles</td><td>Keep pointer, gamepad and video settings for each target. The device recognises a target over HDMI-CEC or USB and switches to its profile. There are presets for a Steam Deck, a Switch and a Mi TV Stick. A new device asks once what you will plug it into.</td></tr>
       </table>
     </div>
   </section>
@@ -216,14 +217,14 @@ output: features/index.html
     <div class="table-scroll">
       <table class="feat-table">
         <tr><td>ATX power control</td><td>Power, reset and the power LED, wired to the motherboard's front-panel header. <a href="https://github.com/espkvm/espkvm/blob/main/docs/wiring.md">Wiring</a>.</td></tr>
-        <tr><td>A KVM switch <span class="tag tag-new">new</span></td><td>Several machines behind one device, picked by name in the Power menu, from a schedule, a button, Home Assistant or the API. One wire to the switch's select button, or a TESmart switch over the network. <a href="https://github.com/espkvm/espkvm/blob/main/docs/wiring.md#a-kvm-switch">Wiring</a>.</td></tr>
+        <tr><td>A KVM switch <span class="tag tag-new">new</span></td><td>Connect several machines to one device through a KVM switch. Pick one by name in the Power menu, or from a schedule, a button, Home Assistant or the API. It takes one wire to the switch's select button, or a TESmart switch over the network. <a href="https://github.com/espkvm/espkvm/blob/main/docs/wiring.md#a-kvm-switch">Wiring</a>.</td></tr>
         <tr><td>Wake-on-LAN</td><td>From the console, a schedule, a button or Home Assistant.</td></tr>
-        <tr><td>Redfish <span class="tag tag-new">new</span></td><td>The server-management API of iDRAC and iLO, for tools such as redfishtool and OpenStack Ironic: power on, off and reset, and booting an image at a URL. Off by default, with a password of its own. <a href="https://github.com/espkvm/espkvm/blob/main/docs/API.md#redfish">The calls</a>.</td></tr>
+        <tr><td>Redfish <span class="tag tag-new">new</span></td><td>The server-management API of iDRAC and iLO, for tools such as redfishtool and OpenStack Ironic. It can power the target on and off, reset it and boot an image from a URL. Off by default, with a password of its own. <a href="https://github.com/espkvm/espkvm/blob/main/docs/API.md#redfish">The calls</a>.</td></tr>
         <tr><td>A button on the box</td><td>A push button on a free pin, with one action for a short press and one for a hold.</td></tr>
-        <tr><td>Serial console <span class="tag tag-new">new</span></td><td>Two pins to the target's UART give a terminal in the browser that keeps the boot messages. For a NAS, a router or a server with no screen. Or no wires at all: a serial port over the USB cable the target already has. Not tried on hardware yet.</td></tr>
+        <tr><td>Serial console <span class="tag tag-new">new</span></td><td>Wire 2 pins to the target's UART and you get a terminal in the browser that keeps the boot messages. Use it for a NAS, a router or a server with no screen. You can also have a serial port with no extra wires, over the USB cable the target already has.</td></tr>
         <tr><td>ESP-KVM Tools <span class="tag tag-new">new</span></td><td><a href="https://github.com/espkvm/tools">ESP-KVM Tools</a>, a small program for Linux, Windows and macOS, talks to the device over the USB cable. The console shows the machine's name, OS and addresses, moves text to and from its clipboard and shuts it down cleanly. Reading the clipboard and power are switched on at the machine. <a href="/espkvm-tools/">Details</a>.</td></tr>
-        <tr><td>The target's log over the network <span class="tag tag-new">new</span></td><td>netconsole or syslog over UDP, kept and shown live, with an alert on "Kernel panic". No wiring. Not tried on hardware yet.</td></tr>
-        <tr><td>HDMI-CEC</td><td>The device acts as a TV: see the source's name, send it remote keys, standby and wake. Media boxes, consoles and a Raspberry Pi speak CEC; an ordinary PC does not. Boards with a TC358743 chip.</td></tr>
+        <tr><td>The target's log over the network <span class="tag tag-new">new</span></td><td>netconsole or syslog over UDP, kept and shown live, with an alert on "Kernel panic". No wiring.</td></tr>
+        <tr><td>HDMI-CEC</td><td>The device acts as a TV. You see the source's name and can send it remote keys, standby and wake. Media boxes, consoles and a Raspberry Pi support CEC, and an ordinary PC does not. Needs a board with a TC358743 chip.</td></tr>
       </table>
     </div>
   </section>
@@ -233,11 +234,11 @@ output: features/index.html
     <div class="table-scroll">
       <table class="feat-table">
         <tr><td>Ethernet, PoE on some boards</td><td>With IPv6 and a local name, <code>espkvm.local</code>.</td></tr>
-        <tr><td>WiFi</td><td>On boards with an ESP32-C6, or an ESP32-C5 for 5&nbsp;GHz. Joins a network or makes its own, with a rescue hotspot and a captive portal.</td></tr>
-        <tr><td>Ethernet with WiFi as the backup</td><td>Pull the cable and the device moves to WiFi, then back, with no restart.</td></tr>
-        <tr><td>Tailscale, built in</td><td>The device joins your tailnet itself: no port forward, no gateway, no cloud of mine.</td></tr>
-        <tr><td>WireGuard and AmneziaWG <span class="tag tag-new">new</span></td><td>A split tunnel to your own hub. The key is made on the device, or comes from a .conf you import. AmneziaWG 1.0 to 3.1 for networks that block WireGuard.</td></tr>
-        <tr><td>Safety net <span class="tag tag-new">new</span></td><td>A change to Wi-Fi, the address, Tailscale or WireGuard that cuts the device off goes back by itself after 10 minutes. With no network for half an hour, the device restarts.</td></tr>
+        <tr><td>WiFi</td><td>On boards with an ESP32-C6, or an ESP32-C5 for 5&nbsp;GHz. The device joins a network or makes its own. It has a rescue hotspot with a captive portal.</td></tr>
+        <tr><td>Ethernet with WiFi as the backup</td><td>If you pull the cable, the device moves to WiFi, and later back, with no restart.</td></tr>
+        <tr><td>Tailscale, built in</td><td>The device joins your tailnet itself. You need no port forwarding and no gateway, and I run no cloud for it.</td></tr>
+        <tr><td>WireGuard and AmneziaWG <span class="tag tag-new">new</span></td><td>A split tunnel to your own hub. The device makes the key, or you import a .conf that has one. AmneziaWG 1.0 to 3.1 is for networks that block WireGuard.</td></tr>
+        <tr><td>Safety net <span class="tag tag-new">new</span></td><td>If a change to Wi-Fi, the address, Tailscale or WireGuard cuts the device off, the device undoes it after 10 minutes. With no network for half an hour, the device restarts.</td></tr>
       </table>
     </div>
   </section>
@@ -247,16 +248,16 @@ output: features/index.html
     <div class="table-scroll">
       <table class="feat-table">
         <tr><td>HTTPS from the first boot</td><td>The device is its own certificate authority. Import its CA once and the browser trusts it, which also opens H.264.</td></tr>
-        <tr><td>Let's Encrypt over Tailscale <span class="tag tag-new">new</span></td><td>A real certificate for the device's tailnet name, got and renewed on the device. No warning, nothing to import. <a href="/blog/0-63-0-lets-encrypt-over-tailscale/">How it works</a>.</td></tr>
-        <tr><td>Your own certificate</td><td>From an internal CA or any other, in Settings or with <code>PUT /api/v1/tls/cert</code> from a renewal hook.</td></tr>
-        <tr><td>Login and two-factor sign-in</td><td>A password, and optionally a TOTP app with eight recovery codes.</td></tr>
+        <tr><td>Let's Encrypt over Tailscale <span class="tag tag-new">new</span></td><td>The device gets and renews a real certificate for its tailnet name. The browser shows no warning and you import nothing. <a href="/blog/0-63-0-lets-encrypt-over-tailscale/">How it works</a>.</td></tr>
+        <tr><td>Your own certificate</td><td>Use one from an internal CA or any other. Add it in Settings or with <code>PUT /api/v1/tls/cert</code> from a renewal hook.</td></tr>
+        <tr><td>Login and two-factor sign-in</td><td>You sign in with a password, and you can add a TOTP app with 8 recovery codes.</td></tr>
         <tr><td>Your own USB and monitor names <span class="tag tag-new">new</span></td><td>The target can see a plain USB device and a plain monitor instead of ESP-KVM, or the names and IDs you type in.</td></tr>
-        <tr><td>Password reset by hand</td><td>The board button, held after a reset, clears a lost password and the second factor. No reflash.</td></tr>
+        <tr><td>Password reset by hand</td><td>Hold the board button after a reset to clear a lost password and the second factor. You do not need to reflash.</td></tr>
       </table>
     </div>
     <p>
-      It is still not meant for the public internet: secure boot and signed
-      updates are not on. Reach it over a VPN.
+      Do not put it on the public internet, because secure boot and signed updates
+      are not on. Reach it over a VPN.
     </p>
   </section>
 
@@ -264,15 +265,15 @@ output: features/index.html
     <h2>The device</h2>
     <div class="table-scroll">
       <table class="feat-table">
-        <tr><td>Updates from the browser</td><td>One click, two firmware slots, and a bad update goes back to the one that worked by itself. Any older release can be installed too.</td></tr>
+        <tr><td>Updates from the browser</td><td>Update in one click. The device has 2 firmware slots, and after a bad update it goes back to the version that worked. You can also install any older release.</td></tr>
         <tr><td>Flash from the browser</td><td>The first install needs only a USB cable and Chrome or Edge: <a href="/flash/">the flasher</a>.</td></tr>
-        <tr><td>Settings to a file, and back</td><td>No secrets in the file, and a device's own identity is left alone.</td></tr>
-        <tr><td>Thermal protection</td><td>Halves the frame rate when the chip is warm, and stops encoding when it is hot until it cools.</td></tr>
-        <tr><td>A clock that survives a restart</td><td>Optional: a DS3231 or a similar chip on the capture board's I2C bus, found by itself.</td></tr>
-        <tr><td>A status display</td><td>Optional: an I2C OLED or a round GC9A01 with the address, the link and the capture.</td></tr>
-        <tr><td>A 7-inch touch screen <span class="tag tag-new">new</span></td><td>Optional, on the DSI connector: the device's state, the target's picture as a touchpad, buttons for power, reset and the KVM switch, and an on-screen keyboard.</td></tr>
-        <tr><td>The console in your language <span class="tag tag-new">new</span></td><td>Each browser picks its own, and the device can keep one for all of them, sign-in page included. Belarusian so far. More can be made in the demo, see <a href="/translations/">translations</a>.</td></tr>
-        <tr><td>Diagnostics and a live log</td><td>Memory, temperatures, the network and the capture, and the device's own log as it happens.</td></tr>
+        <tr><td>Settings to a file, and back</td><td>The file has no secrets in it, and loading it does not change the device's own identity.</td></tr>
+        <tr><td>Thermal protection</td><td>The device halves the frame rate when the chip is warm. When it is hot, it stops encoding until it cools.</td></tr>
+        <tr><td>A clock that survives a restart</td><td>Optional: a DS3231 or a similar chip on the capture board's I2C bus. The device finds it by itself.</td></tr>
+        <tr><td>A status display</td><td>Optional: an I2C OLED or a round GC9A01 that shows the address, the link and the capture.</td></tr>
+        <tr><td>A 7-inch touch screen <span class="tag tag-new">new</span></td><td>Optional, on the DSI connector. It shows the device's state and the target's picture, which works as a touchpad. It also has an on-screen keyboard and buttons for power, reset and the KVM switch.</td></tr>
+        <tr><td>The console in your language <span class="tag tag-new">new</span></td><td>Each browser picks its own language, and the device can keep one for all of them, sign-in page included. Belarusian and Lithuanian so far. You can add another in the demo, see <a href="/translations/">translations</a>.</td></tr>
+        <tr><td>Diagnostics and a live log</td><td>See memory, temperatures, the network, the capture and the device's own log live.</td></tr>
       </table>
     </div>
   </section>
@@ -281,15 +282,15 @@ output: features/index.html
     <h2>Not yet</h2>
     <div class="table-scroll">
       <table class="feat-table">
-        <tr><td>Frame rate</td><td>Not 60 fps at 1080p: 20-30 fps is what a microcontroller does. Fine for a BIOS and a desktop, not for a game.</td></tr>
+        <tr><td>Frame rate</td><td>1080p runs at 20-30 fps on this microcontroller, and 60 fps is out of reach. That is fine for a BIOS and a desktop, but too slow for a game.</td></tr>
       </table>
     </div>
     <p>
       What comes next is in the
       <a href="https://github.com/espkvm/espkvm/blob/main/ROADMAP.md">roadmap</a>,
-      and how it stands next to PiKVM, JetKVM and the others is on the
-      <a href="/compare/">comparison page</a>. Or
-      <a href="https://demo.espkvm.io/" rel="noopener">try the live demo</a>.
+      and the <a href="/compare/">comparison page</a> covers PiKVM, JetKVM and the
+      others. You can also <a href="https://demo.espkvm.io/" rel="noopener">try the
+      live demo</a>.
     </p>
   </section>
 </div>

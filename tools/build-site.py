@@ -698,11 +698,11 @@ def compare_page(shell, catalog, capture=False):
     else:
         h1, url = "Compare boards", SITE + "/boards/compare/"
         lead = ("The ESP32-P4 boards ESP-KVM runs on, side by side. Pick the ones you are "
-                "choosing between; the address of this page keeps the choice, so it can "
-                "be sent to someone. \"Untested\" means built from the vendor's schematic "
-                "and not yet run by anyone. Green marks the best of the boards shown. "
-                "The first row is the board's rating for a KVM, out of five. Dashed screens on an "
-                "untested board are missing until someone tests it on hardware.")
+                "choosing between. The address of this page keeps your choice, so you can "
+                "send it to someone. \"Untested\" means I built the image from the maker's "
+                "schematic and nobody has run it yet. Green marks the best of the boards shown. "
+                "The first row is the board's rating for a KVM, out of 5. Dashed screens on an "
+                "untested board are missing only because nobody has tested it.")
         other = '<a href="/boards/compare/capture/">Compare the capture boards &rarr;</a> &middot; <a href="/boards/all/">Every ESP32-P4 board, supported or not &rarr;</a>'
 
     content = """
@@ -779,8 +779,7 @@ def compare_page(shell, catalog, capture=False):
     </script>
 """.format(picks=picks, head=head, rows=rows, tested=tested, store=store, affnote=affiliate_note(shops),
            fit_tune="" if capture else fit_tune_html(
-               "Untick what does not matter to you; the rating row follows, and this browser "
-               "remembers it, here and on the board list."),
+               "Untick what does not matter to you. The rating row changes, and this browser remembers your choice, here and on the board list."),
            fit_tune_js="" if capture else fit_tune_js("""function (els) {
           els.forEach(function (el) { el.closest("td").dataset.score = el.dataset.halves; });
           document.dispatchEvent(new Event("fit-change"));
@@ -1274,7 +1273,7 @@ def every_page(shell, e):
         <p>{chip}</p>
         {src}
         {ask}
-        <p><strong>ESP-KVM</strong> is free, open-source firmware that turns an ESP32-P4 board into an IP-KVM: another computer&rsquo;s screen, keyboard and mouse in your browser, from the BIOS up. <a href="/boards/">The boards it runs on &rarr;</a></p>
+        <p><strong>ESP-KVM</strong> is free, open-source firmware that turns an ESP32-P4 board into an IP-KVM: another computer&rsquo;s screen, keyboard and mouse in your browser, even in the BIOS. <a href="/boards/">The boards it runs on &rarr;</a></p>
       </div>
     </article>
 """.format(name=html.escape(e["name"]), cls={"no": "st-no", "terminal": "st-alt"}.get(v, "st-new"),
@@ -1500,9 +1499,9 @@ def rev_note(item):
     if "rev 1" not in chip or "rev 3" not in chip:
         return ""
     return ('<p class="board-revnote"><strong>Which revision?</strong> Read the chip: '
-            "<strong>ESP32-P4NRW32X</strong>, with an X at the end, is rev 3.x; "
+            "<strong>ESP32-P4NRW32X</strong>, with an X at the end, is rev 3.x. "
             "<strong>ESP32-P4NRW32</strong> without it is rev 1.x. "
-            "The product code does not tell. Or plug the board in and "
+            "The product code does not tell you. Or plug the board in and "
             '<a href="/tools/#board-check">read it in the browser</a>: it shows the '
             "revision, the flash and the PSRAM.</p>")
 
@@ -1520,7 +1519,7 @@ def try_note(item):
            % (quote("Tried it: " + name), quote(body)))
     return ('<div class="board-try"><strong>Have one?</strong> Nobody has run ESP-KVM on this '
             "yet. If you try it, tell me how it went, whether it worked or not: "
-            "one report moves it to tested or gets the bug fixed. "
+            "I will mark it as tested or look for the bug. "
             '<a href="%s" rel="noopener" target="_blank" data-try>Post your result &rarr;</a></div>'
             % html.escape(url))
 
@@ -1607,22 +1606,22 @@ def item_page(shell, item, catalog):
     name = html.escape(m["title"])
     if planned:
         intro = ("<strong>ESP-KVM</strong> is free, open-source firmware that turns an "
-                 "ESP32-P4 board into an IP-KVM: another computer's screen, keyboard and "
-                 "mouse in your browser, from the BIOS up, with no Linux and no cloud. "
-                 "There is no ESP-KVM image for the %s yet, and one request from "
-                 "someone who has it is enough to make one." % name)
+                 "ESP32-P4 board into an IP-KVM. You see another computer's screen in your "
+                 "browser and control it, even in the BIOS. There is no ESP-KVM image "
+                 "for the %s yet. If you have this board, one request is enough for me "
+                 "to make one." % name)
     elif kind == "device":
         # A device with the capture built in (the JetKVM Mini) needs no extra board.
         add = ("Flash it" if "built in" in m.get("spec.Capture", "")
                else "Add an HDMI capture board, flash it")
         intro = ("<strong>ESP-KVM</strong> is free, open-source firmware that turns the "
-                 "%s into an IP-KVM: the screen, keyboard and mouse of another computer "
-                 "in your browser, from the BIOS up. %s from the browser, and it runs "
-                 "with no Linux, no app and no cloud." % (name, add))
+                 "%s into an IP-KVM. You see another computer's screen in your browser and "
+                 "control it, even in the BIOS. %s from the browser. You need no app and "
+                 "no cloud account." % (name, add))
     elif kind == "capture":
         intro = ("<strong>ESP-KVM</strong> is free, open-source firmware that turns an "
-                 "ESP32-P4 board into an IP-KVM: another computer's screen, keyboard and "
-                 "mouse in your browser, from the BIOS up. The %s is the part that "
+                 "ESP32-P4 board into an IP-KVM. You see another computer's screen in your "
+                 "browser and control it, even in the BIOS. The %s is the part that "
                  "brings the computer's HDMI in." % name)
     elif item["section"] == "modules":
         part = {"display": "a small screen on the box that shows its address and health",
@@ -1634,13 +1633,13 @@ def item_page(shell, item, catalog):
                 "terminal": "with the experimental ESP-KVM terminal firmware it shows "
                             "the target's screen in your hand, with no browser"}[kind]
         intro = ("<strong>ESP-KVM</strong> is free, open-source firmware that turns an "
-                 "ESP32-P4 board into an IP-KVM: another computer's screen, keyboard and "
-                 "mouse in your browser, from the BIOS up. The %s is an optional extra: "
+                 "ESP32-P4 board into an IP-KVM. You see another computer's screen in your "
+                 "browser and control it, even in the BIOS. The %s is an optional extra: "
                  "%s." % (name, part))
     else:
         intro = ("<strong>ESP-KVM</strong> is free, open-source firmware that turns an "
-                 "ESP32-P4 board into an IP-KVM: another computer's screen, keyboard and "
-                 "mouse in your browser, from the BIOS up. This is a printed case for one, "
+                 "ESP32-P4 board into an IP-KVM. You see another computer's screen in your "
+                 "browser and control it, even in the BIOS. This is a printed case for one, "
                  "made by someone who built it.")
     intro = ('<p class="board-intro">%s <a href="/">What it does &rarr;</a> '
              '<a href="https://demo.espkvm.io/" rel="noopener">Try the demo &rarr;</a></p>'
@@ -1722,17 +1721,17 @@ def catalog_page(shell, catalog):
     <article class="board-page">
       <h1>Boards</h1>
       <p class="lead">
-        The ESP32-P4 boards ESP-KVM runs on, the HDMI capture boards that feed
-        them, the optional status displays, clocks and serial adapters, and printed cases.
-        Have a board already? <a href="/tools/#board-check">Read it in the browser</a>
-        to see its chip revision, flash and PSRAM, and which of these it matches.
-        "Untested" means built from the vendor's schematic or the chip's
-        datasheet and not yet run by anyone.
+        You need an ESP32-P4 board and an HDMI capture board. The JetKVM Mini has
+        both in one. Displays, clocks, power control and cases are optional.
+        Not sure what to get? See <a href="/boards/buy/">which one to buy</a>.
+        Have a board already? <a href="/tools/#board-check">Check it in the browser</a>.
+        "Untested" means nobody has run ESP-KVM on it yet. I built the image from
+        the maker's documents.
       </p>{by_maker}
 
       <h2 class="cat-head" id="devices">ESP32-P4 boards <span class="cat-count" id="cat-count">{n}</span></h2>
       <div class="cat-filters" id="cat-filters" hidden>{buttons}</div>
-      <p class="cat-note">Sorted by how well a board suits a KVM, out of five screens. Tested on hardware counts most, then a rev 3.x chip, Ethernet, PoE, a plain USB cable to the target, Wi-Fi, microSD, a capture ribbon that fits as is and a small board (up to 20 cm² for the whole half point, up to 40 for half of it). Each board's page says what it has and what it lacks. On an untested board, the dashed screens are missing until someone tests it on hardware.</p>
+      <p class="cat-note">The best boards for a KVM come first, rated out of 5 screens. If you can, pick a tested board with a rev 3.x chip: its picture is much faster. Dashed screens on an untested board are missing only because nobody has tested it. You can change what counts below.</p>
       {fit_tune}
       <div class="cmp-cta">
         <p><strong>Choosing between a few?</strong> Put them side by side: the rating, chip, memory, Ethernet, PoE, Wi-Fi, microSD and the measured frame rate, with the best marked.</p>
@@ -1877,8 +1876,8 @@ def catalog_page(shell, catalog):
                    for slug, (name, _) in sorted(families(catalog).items()))
                if families(catalog) else ""),
            n=len(devices), buttons=buttons, devices=tiles(devices),
-           fit_tune=fit_tune_html("Untick what does not matter to you; the screens and the order "
-                                  "follow, and this browser remembers it."),
+           fit_tune=fit_tune_html("Untick what does not matter to you. The screens and the order "
+                                  "change, and this browser remembers your choice."),
            fit_tune_js=fit_tune_js("""function (els) {
           var grid = document.getElementById("cat-devices"), add = grid.querySelector(".cat-card-add");
           els.map(function (el, n) { return [el, n]; }).sort(function (a, b) {
@@ -1907,7 +1906,7 @@ def catalog_page(shell, catalog):
         "title": "ESP32-P4 boards for an IP-KVM, rated - ESP-KVM boards and cases",
         "og_title": "ESP-KVM boards, rated",
         "description": "The ESP32-P4 boards ESP-KVM runs on, rated for an IP-KVM out of "
-                       "five and sorted best first. Also which ones have been run on "
+                       "5 and sorted best first. Also which ones have been run on "
                        "hardware, the HDMI capture boards, status displays, clocks, "
                        "serial adapters and "
                        "printed cases for them.",
@@ -1923,6 +1922,7 @@ def catalog_page(shell, catalog):
 BOARD_NAMES = [
     (r"(?:Waveshare )?(?:ESP32-P4-)?NANO-WIFI6-DB", "p4-nano-wifi6-db"),
     (r"(?:Espressif )?ESP32-P4X-C5[- ]Function[- ]EV(?:[- ]Board)?", "funcev-c5"),
+    (r"(?:Waveshare )?(?:ESP32-P4-)?WIFI6-DB-POE-ETH", "p4-poe-db"),
     (r"(?:Waveshare )?ESP32-P4-WIFI6-DB", "p4-wifi6-db"),
     (r"(?:Waveshare )?(?:ESP32-P4-)?WIFI6-POE-ETH", "p4-poe"),
     (r"(?:Waveshare )?(?:ESP32-P4-)?WIFI6-DEV-KIT", "p4-wifi6-devkit"),
@@ -2720,8 +2720,8 @@ def post_page(shell, post, known=frozenset()):
       </div>
       <footer class="post-foot">
         <p>
-          ESP-KVM is an open-source IP-KVM on the ESP32-P4 &mdash;
-          <a href="https://github.com/espkvm/espkvm">the code is on GitHub</a>,
+          ESP-KVM is an open-source IP-KVM on the ESP32-P4.
+          <a href="https://github.com/espkvm/espkvm">The code is on GitHub</a>,
           and you can <a href="/flash/">install it from the browser</a> or
           <a href="https://demo.espkvm.io/">try the console</a> without any hardware.
         </p>
@@ -2830,8 +2830,8 @@ def index_page(shell, posts, tag=None, all_tags=None):
                  % (len(posts), "" if len(posts) == 1 else "s", html.escape(tag)))
     else:
         heading = "Blog"
-        blurb = ("What broke, what the number was, and what the chip turned out "
-                 "to be doing. <a href=\"/blog/feed.xml\">RSS</a>.")
+        blurb = ("Release notes, bugs I fixed and measurements from real boards. "
+                 "<a href=\"/blog/feed.xml\">RSS</a>.")
 
     content = """
     <div class="post">

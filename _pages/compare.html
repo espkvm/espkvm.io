@@ -210,42 +210,42 @@ output: compare/index.html
   <header class="hero">
     <h1>ESP-KVM compared with PiKVM, JetKVM, NanoKVM, PicoKVM and GL.iNet Comet</h1>
     <p class="tagline">
-      An honest look at where an IP-KVM on a microcontroller wins, where it
-      loses, and when you should buy one of the others instead.
+      Where an IP-KVM on a microcontroller does better, where it does worse, and
+      when you should buy one of the others instead.
     </p>
   </header>
 
   <p class="lede">
     Almost every IP-KVM is a small Linux computer: a Raspberry Pi, a Rockchip or
     a RISC-V board running a full operating system. ESP-KVM is firmware on an
-    ESP32-P4 microcontroller, with no operating system at all. That one
-    difference explains most of what follows - the lower frame rate, the
-    quick start, the short list of things to keep updated, and a
-    board you can buy from several makers instead of one box from one vendor.
+    ESP32-P4 microcontroller, with no operating system. Most of the differences on
+    this page come from that: ESP-KVM has a lower frame rate, starts quickly, leaves
+    you little to keep updated, and runs on boards from several makers.
   </p>
 
   <section class="nolinux">
-    <h2>Why no Linux is the point</h2>
+    <h2>What you get without Linux</h2>
     <ul>
-      <li><strong>Ready about 15 seconds after power-on.</strong> There is no operating system to boot first - the firmware is the whole device.</li>
-      <li><strong>Nothing to maintain.</strong> No distribution, no package updates, no kernel to patch. The whole device is one firmware image, updated from the browser in one click.</li>
-      <li><strong>Less to attack.</strong> No shell, no SSH, no package manager. What answers on the network is the web console and the device's local name (mDNS) - plus MQTT or a VPN, only if you switch them on.</li>
-      <li><strong>A power cut cannot break it.</strong> There is no filesystem holding an operating system to corrupt. The firmware sits in flash in two slots, and a bad update puts the device back on the one that worked, by itself.</li>
-      <li><strong>Small, cool and quiet.</strong> A microcontroller board with no fan, on a 5 V USB supply or over PoE, small enough to stay attached to a machine.</li>
-      <li><strong>The same every time.</strong> Nothing updates itself in the background, so the device behaves tomorrow the way it did today.</li>
+      <li><strong>Ready about 15 seconds after power-on.</strong> The device starts its firmware directly, with no operating system to boot first.</li>
+      <li><strong>One file to update.</strong> There are no packages to update and no kernel to patch. The whole device is one firmware image, and you update it from the browser in one click.</li>
+      <li><strong>No shell, no SSH, no package manager.</strong> On the network the device answers with the web console and its local name (mDNS). MQTT, VNC, Redfish and the VPNs run only if you switch them on.</li>
+      <li><strong>A power cut cannot break it.</strong> It has no system disk to corrupt. The flash holds 2 firmware versions, and after a bad update the device goes back to the one that worked.</li>
+      <li><strong>No fan.</strong> It is a microcontroller board on a 5 V USB supply or PoE, small enough to leave attached to a machine.</li>
+      <li><strong>No surprise updates.</strong> The device does not update anything in the background.</li>
     </ul>
   </section>
 
   <p class="checked">
-    Checked on 25 September 2026, PicoKVM on 11 November 2026, and the rows
-    from audio to recording on 25 November 2026, the JetKVM Mini's HTTPS on 2 December 2026, against each vendor's own
-    pages and issue trackers. The sources are at the bottom. No prices here - they
-    change by the month and by the shop.
+    I checked these facts against each vendor's own pages and issue trackers on 25
+    September 2026. I checked PicoKVM on 11 November 2026, the rows from audio to
+    recording on 25 November 2026, and the JetKVM Mini's HTTPS on 2 December 2026.
+    The sources are at the bottom. I leave prices out because they change by the
+    month and by the shop.
   </p>
 
   <h2>The table</h2>
 
-  <p class="swipe-hint">Swipe the table sideways: ESP-KVM stays in place, the others slide past it.</p>
+  <p class="swipe-hint">Swipe the table sideways to see the others. The ESP-KVM column stays in place.</p>
   <div class="table-scroll compare-wide">
     <table class="compare-table">
       <thead>
@@ -283,7 +283,7 @@ output: compare/index.html
         </tr>
         <tr>
           <td>Video</td>
-          <td class="us">1080p: 20-23 fps MJPEG; H.264 25-27 fps on rev 3.x chips, 8-11 on rev 1.3. About 60 ms from mouse to picture on rev 3.x, measured</td>
+          <td class="us">1080p: 20-23 fps in MJPEG. In H.264, 25-27 fps on rev 3.x chips and 8-11 on rev 1.3. About 60 ms from mouse to picture on rev 3.x, measured</td>
           <td>Up to 1920x1200 at 60 fps, MJPEG and H.264</td>
           <td>1080p60 H.264, 30-60 ms claimed</td>
           <td>1080p30 or 720p60, H.264</td>
@@ -293,7 +293,7 @@ output: compare/index.html
         </tr>
         <tr>
           <td>Virtual media</td>
-          <td class="us">Yes: images on a microSD card (FAT32 or exFAT) or in flash, or straight from a web server or from the computer the console is open on, with nothing copied to the card</td>
+          <td class="us">Yes: from a microSD card (FAT32 or exFAT), from flash, from a web server or from the computer you opened the console on. With the last two, nothing is copied to the card</td>
           <td>Yes</td>
           <td>Yes</td>
           <td>Yes, from a microSD card or a URL</td>
@@ -323,12 +323,12 @@ output: compare/index.html
         </tr>
         <tr>
           <td>Network</td>
-          <td class="us">Ethernet; PoE and Wi-Fi on the boards that have them</td>
+          <td class="us">Ethernet, plus PoE and Wi-Fi on the boards that have them</td>
           <td>Gigabit Ethernet, Wi-Fi</td>
           <td>100 Mbit Ethernet</td>
           <td>Ethernet or Wi-Fi models</td>
-          <td>Ethernet; PoE and Wi-Fi options</td>
-          <td>Gigabit Ethernet; PoE, Wi-Fi 6 and 5G models</td>
+          <td>Ethernet, with PoE and Wi-Fi options</td>
+          <td>Gigabit Ethernet, with PoE, Wi-Fi 6 and 5G models</td>
           <td>100 Mbit Ethernet</td>
         </tr>
         <tr>
@@ -338,7 +338,7 @@ output: compare/index.html
           <td>JetKVM Cloud, or Tailscale installed by you</td>
           <td>JetKVM Cloud, WebRTC through a relay. Tailscale built in</td>
           <td>Tailscale supported</td>
-          <td>Tailscale built in; GL.iNet cloud</td>
+          <td>Tailscale built in, or GL.iNet cloud</td>
           <td>Guides for Tailscale, ZeroTier, WireGuard and others, set up by you</td>
         </tr>
         <tr>
@@ -373,8 +373,8 @@ output: compare/index.html
         </tr>
         <tr>
           <td>Text off the screen</td>
-          <td class="us">Reads the character grid of a text screen (BIOS, boot loader, console): exact, but text modes only</td>
-          <td>OCR (Tesseract) on any screen region; can misread</td>
+          <td class="us">Reads the characters of a text screen (BIOS, boot loader, console). Exact, but works in text modes only</td>
+          <td>OCR (Tesseract) on any screen region. It can misread</td>
           <td>Two-way clipboard through OS Services, which needs software running on the target</td>
           <td></td>
           <td></td>
@@ -383,11 +383,11 @@ output: compare/index.html
         </tr>
         <tr>
           <td>The target's serial port</td>
-          <td class="us">In the browser, wired to the device's pins, and its log over the network</td>
+          <td class="us">In the browser, wired to the device's pins. It can also receive the target's log over the network</td>
           <td></td>
           <td>Serial console add-on</td>
           <td></td>
-          <td>Two channels</td>
+          <td>2 channels</td>
           <td></td>
           <td></td>
         </tr>
@@ -434,44 +434,45 @@ output: compare/index.html
       </tbody>
     </table>
   </div>
-  <p class="legend"><b>&#x2713;&#xFE0E;</b> marks where ESP-KVM is ahead. The video row is where the others are ahead. On Home Assistant and text the approaches differ more than they rank. An empty cell means the vendor's pages do not say either way.</p>
+  <p class="legend"><b>&#x2713;&#xFE0E;</b> marks where ESP-KVM is ahead. The others are ahead on video. For Home Assistant and text off the screen, the products work differently and I did not pick a winner. An empty cell means the vendor's pages do not say either way.</p>
 
   <h2>When to pick something else</h2>
   <p>
-    If any of these matter to you, ESP-KVM is the wrong choice today:
+    ESP-KVM is the wrong choice today if you need any of these:
   </p>
   <ul>
-    <li><strong>Smooth 60 fps video or 4K.</strong> PiKVM, JetKVM, NanoKVM and the Comet all stream 1080p at 60 fps, and some go higher. ESP-KVM is fine for a BIOS, an installer or a console, and gets sluggish for a video playing on the target.</li>
-    <li><strong>A box that works out of the box.</strong> ESP-KVM is two boards and a ribbon cable; there is no case, no warranty and no vendor support. Flashing takes a minute from the browser, but the build is yours.</li>
-    <li><strong>Remote access with nothing to set up.</strong> JetKVM Cloud and GL.iNet's app get you in from anywhere after a sign-in with their service. ESP-KVM has no such service: you set up Tailscale or WireGuard on it yourself - which is the point, see below.</li>
-    <li><strong>A device you want to put on the public internet.</strong> There is a login and TLS, but no external security audit, and secure boot is not switched on. Reach it over the built-in VPN instead.</li>
+    <li><strong>Smooth 60 fps video or 4K.</strong> PiKVM, JetKVM, NanoKVM and the Comet all stream 1080p at 60 fps, and some go higher. ESP-KVM is fine for a BIOS, an installer or a console, but a video playing on the target looks sluggish.</li>
+    <li><strong>A finished product.</strong> ESP-KVM is 2 boards and a ribbon cable that you put together yourself, with no case, no warranty and no vendor support. Flashing takes a minute from the browser.</li>
+    <li><strong>Remote access with nothing to set up.</strong> JetKVM Cloud and GL.iNet's app get you in from anywhere after you sign in to their service. ESP-KVM has no such service, so you set up Tailscale or WireGuard on it yourself.</li>
+    <li><strong>A device you want to put on the public internet.</strong> ESP-KVM has a login and TLS, but it has had no external security audit, and secure boot is not switched on. Reach it over the built-in VPN instead.</li>
   </ul>
 
   <h2>When ESP-KVM is the better fit</h2>
   <ul>
-    <li><strong>No vendor cloud, ever.</strong> Tailscale and WireGuard run inside the firmware: the device joins your own tailnet and is reached directly. There is no account with me to create and no service of mine in the path - nothing that can be switched off, changed or bought out from under you. Several others build remote access around their own service: JetKVM's goes through JetKVM Cloud with a Google sign-in, GL.iNet has its own cloud and app. Both are optional, and JetKVM's cloud is open source and can be self-hosted.</li>
-    <li><strong>Nothing to administer.</strong> No Linux, no package updates, no operating system on an SD card. It is ready about 15 seconds after power-on and does one job.</li>
-    <li><strong>Automation on the device.</strong> Runbooks wait for words on a text screen (<code>wait Press F2</code>) and press keys, on the device itself, with the browser closed. The device can watch a BIOS or console for phrases while nobody is looking. Home Assistant picks everything up by itself over MQTT.</li>
+    <li><strong>No vendor cloud.</strong> Tailscale and WireGuard run inside the firmware, so the device joins your own tailnet and you connect to it directly. You create no account with me, and the connection uses no service of mine that could be switched off, changed or sold. Several others build remote access around their own service: JetKVM's goes through JetKVM Cloud with a Google sign-in, and GL.iNet has its own cloud and app. Both are optional, and JetKVM's cloud is open source and can be self-hosted.</li>
+    <li><strong>No system to administer.</strong> There is no Linux, so you have no packages to update and no operating system on an SD card. The device is ready about 15 seconds after power-on.</li>
+    <li><strong>Automation on the device.</strong> Runbooks wait for words on a text screen (<code>wait Press F2</code>) and press keys. They run on the device, so you can close the browser. The device can also watch a BIOS or console for phrases you give it. Home Assistant finds it over MQTT.</li>
     <li><strong>Hardware you choose.</strong> <a href="/boards/">22 ESP32-P4 devices</a> are supported (14 of them run on hardware so far), from a small Ethernet board to PoE and Wi-Fi ones, and the M5Stack Unit PoE-P4 with its HDMI add-on. If one maker stops selling a board, another one works.</li>
-    <li><strong>Everything is open.</strong> The firmware and the web console are Apache-2.0, published and building in public CI.</li>
+    <li><strong>Open source.</strong> The firmware and the web console are under Apache-2.0, and public CI builds them.</li>
   </ul>
 
   <h2>JetKVM vs PiKVM</h2>
   <p>
     Both are finished Linux appliances, and both do 1080p at 60 fps. PiKVM V4
     runs on a Raspberry Pi CM4, goes up to 1920x1200, has Gigabit Ethernet and
-    Wi-Fi, includes ATX power control and reads text off the screen with OCR;
-    it is the older project with the larger community, under GPL-3.0. JetKVM
-    runs on a Rockchip chip, claims 30-60 ms of latency over H.264, has 100 Mbit
-    Ethernet, sells ATX control as an add-on, comes with its own JetKVM Cloud
-    for access from outside, and has Home Assistant built in; its code is under
-    GPL-2.0. Where ESP-KVM fits beside them: no operating system at all, at a
-    lower frame rate - see the next section.
+    Wi-Fi, includes ATX power control and reads text off the screen with OCR. It is
+    the older project with the larger community, under GPL-3.0.
+  </p>
+  <p>
+    JetKVM runs on a Rockchip chip, claims 30-60 ms of latency over H.264 and has
+    100 Mbit Ethernet. ATX control is an add-on. It comes with its own JetKVM Cloud for
+    access from outside and has Home Assistant built in. Its code is under GPL-2.0.
+    Compared with both, ESP-KVM has no operating system and a lower frame rate.
   </p>
 
   <h2>PicoKVM vs JetKVM</h2>
   <p>
-    Luckfox PicoKVM runs a fork of JetKVM's own software, under the same GPL-2.0, on a Rockchip RV1106 like the JetKVM. So the two work much alike: 1080p at 60 fps, virtual media, 100 Mbit Ethernet and power buttons on an add-on board. PicoKVM adds H.265, comes as a bare board or in a small metal case with a 1.54" touch display, and can take its power from the target's USB. JetKVM has its own JetKVM Cloud for access from outside. For PicoKVM, Luckfox has guides for Tailscale, ZeroTier, WireGuard and others that you set up yourself.
+    Luckfox PicoKVM runs a fork of JetKVM's own software, under the same GPL-2.0, on a Rockchip RV1106 like the JetKVM. The two work much alike: 1080p at 60 fps, virtual media, 100 Mbit Ethernet and power buttons on an add-on board. PicoKVM adds H.265, comes as a bare board or in a small metal case with a 1.54" touch display, and can take its power from the target's USB. JetKVM has its own JetKVM Cloud for access from outside. For PicoKVM, Luckfox has guides for Tailscale, ZeroTier, WireGuard and others that you set up yourself.
   </p>
 
   <h2>NanoKVM vs PiKVM</h2>
@@ -479,100 +480,100 @@ output: compare/index.html
     Both run Linux and both do 1080p at 60 fps. PiKVM V4 is built on a
     Raspberry Pi CM4, has Gigabit Ethernet and Wi-Fi, includes ATX power
     control and reads text off the screen with OCR. Sipeed NanoKVM is built on a
-    RISC-V chip; the Lite is partly DIY, the Full and PCIe versions have ATX
-    control, and the NanoKVM-Pro goes up to 4K. Both are under GPL-3.0, both
-    take Tailscale for access from outside, and both reach Home Assistant
-    through a community integration from HACS. PiKVM is the older project with
+    RISC-V chip. The Lite is partly DIY, the Full and PCIe versions have ATX
+    control, and the NanoKVM-Pro goes up to 4K. Both are under GPL-3.0 and work with
+    Tailscale for access from outside. For Home Assistant, both need a community
+    integration from HACS. PiKVM is the older project with
     the larger community.
   </p>
 
   <h2>ESP-KVM as a PiKVM alternative</h2>
   <p>
-    PiKVM is the reference open-source IP-KVM, and it is better at video: 1080p
-    and up at 60 fps, with a large community and years of polish. What ESP-KVM
-    offers instead is a device with no operating system to maintain, VPN access
-    built into the firmware rather than installed on top, and Home Assistant
-    support out of the box. If you already run PiKVM and are happy, keep it. If
-    you need a KVM on several machines that mostly sit at a BIOS or a console,
-    the microcontroller build is simpler to live with.
+    PiKVM is the reference open-source IP-KVM. It is better at video, with 1080p and
+    up at 60 fps, and it has a large community and years of polish. ESP-KVM has no
+    operating system to maintain, and its firmware includes the VPN clients and Home
+    Assistant support. If you already run PiKVM and are happy, keep it. If you need
+    a KVM on several machines that mostly sit at a BIOS or a console, the
+    microcontroller build is simpler to live with.
   </p>
 
   <h2>ESP-KVM as a JetKVM alternative</h2>
   <p>
-    JetKVM is the polished small box: 1080p at 60 fps over H.264, and JetKVM Cloud for access from outside. For smooth video it is the better choice. ESP-KVM is the alternative when you would rather not depend on one box from one company: the same job on boards from several makers, Tailscale and WireGuard in the firmware with no service in between, and no Linux to keep updated. If you already have a JetKVM Mini, ESP-KVM installs on it too: the Mini runs on the ESP32-P4X, the chip ESP-KVM uses. Back up the Mini's flash before you install it. The steps are on the <a href="/boards/jetkvm-mini/">JetKVM Mini page</a>. Luckfox PicoKVM is another alternative close to JetKVM: it runs a fork of JetKVM's software on the same family of Rockchip chip.
+    JetKVM is the polished small box: 1080p at 60 fps over H.264, and JetKVM Cloud for access from outside. For smooth video it is the better choice. Choose ESP-KVM if you would rather not depend on one box from one company. It runs on boards from several makers, has Tailscale and WireGuard in the firmware with no service in between, and has no Linux to keep updated. If you already have a JetKVM Mini, ESP-KVM installs on it too: the Mini runs on the ESP32-P4X, the chip ESP-KVM uses. Back up the Mini's flash before you install it. The steps are on the <a href="/boards/jetkvm-mini/">JetKVM Mini page</a>. Luckfox PicoKVM is another alternative close to JetKVM: it runs a fork of JetKVM's software on the same family of Rockchip chip.
   </p>
 
   <h2>ESP-KVM and JetKVM Mini: the same chip</h2>
   <p>
     JetKVM announced the JetKVM Mini in September 2026. It uses the ESP32-P4X,
-    the same chip ESP-KVM runs on, which says something good about the idea: a
-    microcontroller is enough for a KVM. The Mini is a finished product from a
+    the same chip ESP-KVM runs on. The Mini is a finished product from a
     company, with a case and support, on sale since 26 October 2026. Its firmware is
     open source, at <a href="https://github.com/jetkvm/mini" rel="noopener">github.com/jetkvm/mini</a>.
     ESP-KVM has images for the <a href="/boards/jetkvm-mini/">Mini</a> and the
     <a href="/boards/jetkvm-mini-w/">Mini W</a> too, made from the pins in that
-    firmware. It is tested on a real Mini.
-    ESP-KVM is open-source firmware you can flash today onto boards from
-    Waveshare, Espressif, M5Stack, Guition and others. The flagship JetKVM, on a
-    Rockchip chip running Linux, is the one to pick for 1080p60 video. Its
-    built-in way in from outside is JetKVM Cloud: WebRTC through the company's
-    service, signing in with a Google account. That is optional, the cloud's
-    code is open and can be self-hosted, and Tailscale can be installed instead.
-    ESP-KVM has no service of its own to go through at all.
+    firmware. I tested it on a real Mini. ESP-KVM is open-source firmware you can
+    flash today onto boards from Waveshare, Espressif, M5Stack, Guition and others.
+  </p>
+  <p>
+    For 1080p60 video, pick the flagship JetKVM, which runs Linux on a Rockchip
+    chip. Its built-in way in from outside is JetKVM Cloud: WebRTC through the company's service, with a
+    Google sign-in. That is optional. The cloud's code is open and can be
+    self-hosted, and you can install Tailscale instead. ESP-KVM has no service of
+    its own.
   </p>
 
   <h2>ESP-KVM and Sipeed NanoKVM</h2>
   <p>
-    NanoKVM runs Linux on a RISC-V chip and streams 1080p at 60 fps; the
-    NanoKVM-Pro adds 4K. Its capture library used to be closed and has been
-    replaced by an open one since version 2.2.0. It is a finished unit with ATX
-    control on the Full and PCIe versions. ESP-KVM has the lower frame rate, and
-    no Linux underneath.
+    NanoKVM runs Linux on a RISC-V chip and streams 1080p at 60 fps. The NanoKVM-Pro
+    adds 4K. Its capture library used to be closed, and an open one replaced it in
+    version 2.2.0. It is a finished unit with ATX control on the Full and PCIe
+    versions. ESP-KVM has a lower frame rate and no Linux.
   </p>
 
   <h2>ESP-KVM and GL.iNet Comet</h2>
   <p>
     The Comet family is a line of finished products built on a fork of PiKVM's
     software: Gigabit Ethernet, PoE, Wi-Fi 6 and 5G models, Tailscale built in,
-    and GL.iNet's own cloud and app (optional; a self-hostable version exists).
-    It is the polished choice if you want a product. ESP-KVM is the choice if you want to own every part of the stack,
-    down to the firmware.
+    and GL.iNet's own cloud and app (optional, and a self-hostable version exists).
+    Choose it if you want a polished product. Choose ESP-KVM if you want control of
+    every part, down to the firmware.
   </p>
 
-  <h2>Also worth knowing about</h2>
+  <h2>Two more</h2>
   <p>
     <strong>TinyPilot</strong> (now the Voyager 3) is a Raspberry Pi based
-    appliance with 1920x1200 at 60 fps; its community edition is MIT, the Pro
-    software shipped on the devices is proprietary.
-    <strong>BliKVM</strong> builds PiKVM-compatible hardware - CM4, PCIe, HAT and
-    an Allwinner v4 with PoE - under GPL-3.0.
+    appliance with 1920x1200 at 60 fps. Its community edition is MIT, and the Pro
+    software shipped on the devices is proprietary. <strong>BliKVM</strong> builds
+    PiKVM-compatible hardware under GPL-3.0: CM4, PCIe, HAT and an Allwinner v4 with
+    PoE.
   </p>
 
   <section class="faq">
     <h2>Questions</h2>
     <h3>Is ESP-KVM a PiKVM alternative?</h3>
-    <p>For reaching a machine's BIOS, boot menu or a hung console from a browser, yes: video, keyboard and mouse, virtual media, ATX power and Wake-on-LAN are all there. For smooth 1080p60 video, no.</p>
+    <p>For reaching a machine's BIOS, boot menu or a hung console from a browser, yes. It has video, keyboard and mouse, virtual media, ATX power and Wake-on-LAN. For smooth 1080p60 video, no.</p>
     <h3>Does ESP-KVM run Linux?</h3>
-    <p>No. It is firmware on an ESP32-P4 microcontroller, built on ESP-IDF. There is no operating system to update or secure, a power cut cannot corrupt one, and a bad update rolls back by itself.</p>
+    <p>No. It is firmware on an ESP32-P4 microcontroller, built on ESP-IDF. It has no operating system that you would have to update or secure, or that a power cut could corrupt. A bad update rolls back by itself.</p>
     <h3>What frame rate does it reach at 1080p?</h3>
     <p>About 20-23 fps over MJPEG on every board. Over H.264, 25-27 fps on ESP32-P4 chips of revision 3.x and 8-11 fps on revision 1.3.</p>
     <h3>Which of these work with Home Assistant?</h3>
-    <p>All of them. ESP-KVM, JetKVM and JetKVM Mini have it built in: the device announces itself over MQTT and shows up by itself. PiKVM, NanoKVM and GL.iNet Comet have community integrations you install from HACS. On ESP-KVM it brings sensors, the power buttons, a camera with the screen and runbooks.</p>
+    <p>All but PicoKVM, whose pages do not mention it. ESP-KVM, JetKVM and JetKVM Mini have it built in, and Home Assistant finds the device over MQTT. PiKVM, NanoKVM and GL.iNet Comet have community integrations you install from HACS. With ESP-KVM you get sensors, the power buttons, a camera with the screen and runbooks.</p>
     <h3>Can I reach it from outside without port forwarding?</h3>
     <p>Yes, with the Tailscale or WireGuard client built into the firmware. No vendor cloud is involved.</p>
   </section>
 
   <h2>Try it before building one</h2>
   <p>
-    The <a href="https://demo.espkvm.io/" rel="noopener" data-demo="compare">console runs in your browser as a demo</a>,
-    against a simulated machine, with no hardware. When you have a board, the
+    You can <a href="https://demo.espkvm.io/" rel="noopener" data-demo="compare">try
+    the console in your browser</a> without any hardware. The demo controls a
+    simulated machine. When you have a board, the
     <a href="/flash/">web flasher</a> installs the firmware over USB in about a
     minute. The source is on <a href="https://github.com/espkvm/espkvm">GitHub</a>.
   </p>
   <p>
-    Still choosing, or already run one of these? Ask or tell in
-    <a href="https://github.com/espkvm/espkvm/discussions" rel="noopener" data-discuss="compare">GitHub Discussions</a>.
-    I answer there, including when the answer is &ldquo;take the other one&rdquo;.
+    If you are still choosing, ask in
+    <a href="https://github.com/espkvm/espkvm/discussions" rel="noopener" data-discuss="compare">GitHub
+    Discussions</a>. I answer there, and sometimes the answer is &ldquo;take the
+    other one&rdquo;.
   </p>
 
   <h2>Sources</h2>
@@ -590,5 +591,5 @@ output: compare/index.html
     <li>BliKVM: <a href="https://github.com/blikvm/blikvm" rel="noopener">github.com/blikvm/blikvm</a>, <a href="https://www.blikvm.com/docs/device-guides/BliKVM-v4-datasheet/" rel="noopener">BliKVM v4 datasheet</a></li>
     <li>ESP-KVM: the numbers are from the <a href="https://github.com/espkvm/espkvm#readme">README</a>, measured on hardware.</li>
   </ul>
-  <p class="checked">Something here out of date or wrong? <a href="https://github.com/espkvm/espkvm/issues/new">Open an issue</a> and I will fix it.</p>
+  <p class="checked">If something here is out of date or wrong, <a href="https://github.com/espkvm/espkvm/issues/new">open an issue</a> and I will fix it.</p>
 </div>

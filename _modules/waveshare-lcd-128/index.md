@@ -8,7 +8,7 @@ status: tested
 order: 31
 role: Status display (optional)
 chip: SPI LCD
-summary: Waveshare's round 240x240 colour SPI LCD on the GC9A01, with an 8-pin cable. The status pages in colour, plus a hotspot QR code a phone camera can join from.
+summary: Waveshare's round 240x240 colour SPI LCD on the GC9A01, with an 8-pin cable. It shows the status pages in colour, and a hotspot QR code that you can scan with a phone to join.
 spec.Controller: GC9A01
 spec.Size: 1.28" 240x240, IPS
 spec.Wiring: VCC, GND, DIN, CLK, CS, DC, RST and BL to the board
@@ -20,13 +20,11 @@ photo: module.webp
 photo_style: product
 ---
 
-The same GC9A01 display as the [common round LCD](/modules/lcd-gc9a01/), on
-Waveshare's own board. It comes with an 8-pin cable with loose ends, so it
-goes on any ESP32-P4 board's header without soldering.
+This is the same GC9A01 display as the [common round LCD](/modules/lcd-gc9a01/), on Waveshare's own board. The 8-pin cable in the box has loose ends, so you can connect it to any ESP32-P4 board's header without soldering.
 
 ## How to wire it
 
-The pins are named differently from the common board, and there is one more:
+Waveshare names the pins differently from the common board, and there is one more:
 
 | Waveshare | Common board | Goes to |
 |---|---|---|
@@ -42,9 +40,8 @@ The pins are named differently from the common board, and there is one more:
 - **BL** is the backlight. Put it on a GPIO and set **LCD backlight**, or wire it to 3V3 and leave that setting at None.
 - In Settings → Display, pick the GC9A01 and the pins. Each build offers a set of pins known to work on that board, so you only change them if you wired it differently.
 
-Settings → Pins draws the board's expansion header the way it is printed, with
-what holds each pin, so a free GPIO is easy to find.
+To find a free GPIO, open Settings → Pins. It draws the board's expansion header the way it is printed on the board and shows what uses each pin.
 
 ## Good to know
 
-- In hotspot mode it shows the join code as a QR, and it draws the recovery button's ring.
+- In hotspot mode it shows the join code as a QR. It also draws a ring for the recovery button.

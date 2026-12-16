@@ -10,6 +10,6 @@ photo: case.webp
 photo_style: photo
 ---
 
-A remix of the [enhanced enclosure](/cases/p4poe-dangamboa/) by [@Druidblack](https://github.com/Druidblack) ([#113](https://github.com/orgs/espkvm/discussions/113)): a new lid with a round window for the common red 1.28" SPI board with a GC9A01 240x240 screen, so the device's status shows on the box. The base is the enhanced box as is. That box is itself a remix of [jrowny's enclosure](/cases/p4poe-jrowny/).
+A remix of the [enhanced enclosure](/cases/p4poe-dangamboa/) by [@Druidblack](https://github.com/Druidblack) ([#113](https://github.com/orgs/espkvm/discussions/113)). The new lid has a round window for the common red 1.28" SPI board with a GC9A01 240x240 screen, so you can see the device's status on the box. The base is the enhanced box without changes. That box is itself a remix of [jrowny's enclosure](/cases/p4poe-jrowny/).
 
-The screen is wired to free pins and picked in Settings > Display > Panel as "GC9A01 240x240".
+Wire the screen to free pins and pick "GC9A01 240x240" in Settings > Display > Panel.

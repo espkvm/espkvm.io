@@ -27,8 +27,8 @@ photo: board.webp
 photo_style: product
 ---
 
-The SCINTIX P4 is a module with the same connectors and pin assignment as the Raspberry Pi CM4 and CM5. It has the ESP32-P4NRW32X (rev 3.x) with 32 MB of PSRAM, an Ethernet PHY on the module and an ESP32-C6 on SDIO. The camera socket and the USB ports come from whatever carrier board it sits on.
+The SCINTIX P4 is a module with the same connectors and pin assignment as the Raspberry Pi CM4 and CM5. It has the ESP32-P4NRW32X (rev 3.x) with 32 MB of PSRAM, an Ethernet PHY on the module and an ESP32-C6 on SDIO. The camera socket and the USB ports are on the carrier board you plug it into.
 
-RELOC's carrier guide answers most of what ESP-KVM needs. The module has one camera interface, CSI1, with 2 lanes, so the carrier's CAM1 connector is the one to use. CAM0 is not supported. On the Waveshare CM4 to Pi 4B adapter the camera was tested by RELOC, and its USB-C port works as a device port on the high-speed controller. That is the setup a port would start from. On the CM4 IO Board the main USB port goes to a hub, so it is a host port there.
+RELOC's carrier guide answers most of what ESP-KVM needs. The module has one camera interface, CSI1, with 2 lanes, so use the carrier's CAM1 connector. CAM0 is not supported. RELOC tested the camera on the Waveshare CM4 to Pi 4B adapter, and that adapter's USB-C port works as a device port on the high-speed controller. A port would start from that setup. On the CM4 IO Board the main USB port goes to a hub, so it is a host port there.
 
-A port would need a board definition for the module: the CSI pins, the PHY pins, the SDIO pins to the C6 and the USB routing (the J6 jumper on the module changes it). The carrier also matters: the capture board's ribbon has to fit its CAM1 socket, and its GPIO voltage has to be set to 3.3 V. I have not found a published schematic for the module.
+A port would need a board definition for the module: the CSI pins, the PHY pins, the SDIO pins to the C6 and the USB routing (the J6 jumper on the module changes it). The carrier has to fit too: its CAM1 socket must take the capture board's ribbon, and its GPIO voltage has to be set to 3.3 V. I have not found a published schematic for the module.

@@ -6,7 +6,7 @@ description: Open-source custom firmware for the JetKVM Mini and Mini W, which a
 kind: device
 status: tested
 order: 900
-role: The device - tested on a real Mini
+role: The device, tested on a real Mini
 summary: A small ready-made KVM on the ESP32-P4X, the chip ESP-KVM runs on, with Ethernet. I run ESP-KVM on my own Mini.
 spec.Chip: ESP32-P4X, rev 3.x
 spec.Memory: 32 MB PSRAM, 16 MB flash
@@ -26,24 +26,24 @@ photo: board.webp
 photo_style: product
 ---
 
-The JetKVM Mini is a small ready-made KVM. Inside is the ESP32-P4X, the chip ESP-KVM runs on, with the same 32 MB of PSRAM and a TC358743 for the HDMI input. The box, the screen and the USB port are already there, so nothing else is needed. Thank you, JetKVM, for building it and for publishing its firmware.
+The JetKVM Mini is a small ready-made KVM. Inside is the ESP32-P4X, the chip ESP-KVM runs on, with the same 32 MB of PSRAM and a TC358743 for the HDMI input. It already has the box, the screen and the USB port, so you need no other parts. Thank you, JetKVM, for building it and for publishing its firmware.
 
-ESP-KVM is tested on a real Mini: the picture, Ethernet and updates over the network, keyboard and mouse, the screen and its button, the microSD slot and sound. The [Mini W](/boards/jetkvm-mini-w/) is the same hardware with Wi-Fi in place of the Ethernet, and a user runs ESP-KVM on one.
+I tested ESP-KVM on a real Mini: the picture, Ethernet and updates over the network, keyboard and mouse, the screen and its button, the microSD slot and sound. The [Mini W](/boards/jetkvm-mini-w/) is the same hardware with Wi-Fi in place of the Ethernet, and a user runs ESP-KVM on one.
 
 ## What the image uses
 
 - The HDMI input, through the TC358743.
 - Ethernet on the Mini, the ESP32-C5 for Wi-Fi on the Mini W.
 - The microSD slot, for virtual media and recordings.
-- Sound over USB: the Mini offers the target a USB speaker, since its HDMI sound is not wired. Turn it on in Settings, Audio.
+- Sound over USB: the Mini appears to the target as a USB speaker, since its HDMI sound is not wired. Turn it on in Settings, Audio.
 - The 240x240 screen, switched on from the first boot for the address and the status.
 - The top button (SW3): a press shows the next page on the screen. Holding it turns the screen off or on.
-- The bottom button (SW2): a press opens a menu on the screen, for power on over USB, Wake-on-LAN, picking the image on the card, a screenshot, a restart and more. Held at start-up it resets the password.
-- Both buttons can do something else in Settings, Buttons.
+- The bottom button (SW2): a press opens a menu on the screen, for power on over USB, Wake-on-LAN, picking the image on the card, a screenshot, a restart and more. Hold it at start-up to reset the password.
+- You can give both buttons other jobs in Settings, Buttons.
 
 ## What ESP-KVM adds
 
-Things JetKVM's own firmware for the Mini does not have:
+JetKVM's own firmware for the Mini does not have these:
 
 - A VNC server. TigerVNC connects to it over TLS, next to the browser console.
 - Recordings, screenshots and a dashcam on the microSD card.
@@ -55,9 +55,9 @@ Things JetKVM's own firmware for the Mini does not have:
 
 ## Before you flash
 
-JetKVM's firmware only takes updates signed by JetKVM, so ESP-KVM goes on over USB:
+JetKVM's firmware only takes updates signed by JetKVM, so you install ESP-KVM over USB:
 
-1. In JetKVM's web interface, open Settings, Advanced and turn on USB Debugging, then restart the Mini. Without it JetKVM's firmware turns the flashing port off about two seconds after start.
+1. In JetKVM's web interface, open Settings, Advanced and turn on USB Debugging, then restart the Mini. Without it JetKVM's firmware turns the flashing port off about 2 seconds after start.
 2. Unplug the Mini from the target. Connect its EXT port (Power EXT, not Computer) to your computer with a USB-C cable that carries data. The Mini takes its power from that port too.
 3. Check the eFuses with `espefuse.py summary`. If Secure Boot or flash encryption is on, stop: the device will not run anything unsigned.
 4. Back up the whole flash: press Back up the flash on the [flasher](/flash/), or run `esptool.py read_flash 0 0x1000000 jetkvm-mini.bin`. Keep that file: it has your device's own settings and data.
@@ -89,6 +89,6 @@ Yes. Write your backup or JetKVM's recovery image to it, as described above.
 
 The two differ in the network. The Mini has 100M Ethernet. The [Mini W](/boards/jetkvm-mini-w/) has an ESP32-C5 for Wi-Fi 6 on 2.4 and 5 GHz in its place.
 
-The [comparison page](/compare/) puts ESP-KVM next to the JetKVM Mini and other KVMs.
+The [comparison page](/compare/) shows ESP-KVM next to the JetKVM Mini and other KVMs.
 
 ESP-KVM is a separate open-source project. It is not made, sold or supported by JetKVM.

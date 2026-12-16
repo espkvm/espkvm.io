@@ -50,14 +50,13 @@ output: index.html
           <span>Open source firmware. <b>What&rsquo;s new &rarr;</b></span>
         </a>
 
-        <h1>The machine, in a browser tab.</h1>
+        <h1>Control a computer from your browser, even in the BIOS</h1>
         <p class="tagline">
-          Like remote desktop, except it does not run on the machine. A small
-          board plugs into that machine&rsquo;s HDMI and a USB port and hands you
-          its screen, keyboard and mouse in a browser &mdash; so it still works
-          when the machine is stuck in the BIOS, or has no operating system at
-          all. That is an IP-KVM, and this one is built from an ESP32-P4 and a
-          TC358743 HDMI bridge &mdash; firmware, with <a href="#no-linux">no Linux inside</a>.
+          ESP-KVM is an open-source IP-KVM: a small board that plugs into the computer&rsquo;s HDMI and USB
+          ports and sends you its screen. You type and click in the browser. You
+          install nothing on the computer, so it works before any system boots.
+          To build one, buy an ESP32-P4 board and an HDMI capture board and flash
+          my free firmware. It runs <a href="#no-linux">without Linux</a>.
         </p>
 
         <ul class="hero-facts">
@@ -115,7 +114,7 @@ output: index.html
              Quiet and under the buttons: someone who knows what this is should
              not have to step over it. -->
         <p class="hero-note">
-          New to this? <a href="blog/what-an-ip-kvm-is/">What an IP-KVM is, and why you might want one &rarr;</a>
+          New to this? <a href="blog/what-an-ip-kvm-is/">Read what an IP-KVM is &rarr;</a>
         </p>
 
         <p class="hero-star">
@@ -134,11 +133,10 @@ output: index.html
           height="805"
           alt="The ESP-KVM console showing a target machine's desktop, a right-click menu open on it, with the status bar and the video settings panel."
         />
-          <span class="shot-demo-badge">&#9654; Try it live &mdash; the demo runs in your browser</span>
+          <span class="shot-demo-badge">&#9654; Try the demo in your browser</span>
         </a>
         <figcaption>
-          The console, driving a real machine: its desktop, its right-click
-          menu, and the live status bar &mdash; all in a browser tab.
+          The console in a browser tab, showing the desktop of a real machine.
         </figcaption>
       </figure>
 
@@ -148,13 +146,28 @@ output: index.html
       <!-- integrations -->
 
 
-      <section class="prose" style="border: 0">
+      <section class="prose" style="border: 0" id="expect">
+        <h2>What to expect from the picture</h2>
         <p>
-          A commercial KVM-over-IP does this too, for a great deal more money.
-          This one captures HDMI, presents itself over USB as a keyboard and
-          mouse, hands the target a disk image to boot from, and serves the whole
-          thing over HTTPS from a megabyte of firmware &mdash; the console inside
-          it is 44&nbsp;KB.
+          Use it for the BIOS, installing a system and admin work. A fast game or a film will not look smooth. The speed depends on the revision of the ESP32-P4
+          chip:
+        </p>
+        <ul>
+          <li>
+            <strong>Revision 3.x:</strong> 25&ndash;27&nbsp;fps in H.264 at 1080p. On the
+            Function&nbsp;EV board I measured about 60&nbsp;ms from mouse to picture at
+            1080p50, and 85&nbsp;ms at 1080p30.
+          </li>
+          <li>
+            <strong>Revision 1.x:</strong> 8&ndash;11&nbsp;fps in H.264 or 20&nbsp;fps in
+            MJPEG at 1080p. On the P4-ETH I
+            measured a delay of about 185&nbsp;ms at 720p, which you will notice.
+          </li>
+        </ul>
+        <p>
+          If you are buying a board now, ask the seller for revision 3.x.
+          <a href="#specs">All the measurements</a> &middot;
+          <a href="/compare/">How PiKVM, JetKVM and the others compare</a>
         </p>
       </section>
 
@@ -168,15 +181,14 @@ output: index.html
         </a>
         <div>
           <span class="term-promo-flag">New &middot; experimental</span>
-          <h2>The screen in your hand</h2>
+          <h2>A handheld screen for it</h2>
           <p>
-            ESP-KVM terminal is firmware for the M5Stack Tab5: the target's
-            screen on the Tab5, with touch, a keyboard and the power buttons.
-            The same ESP32-P4 as the KVM, on the other end of the link.
+            ESP-KVM terminal is firmware for the M5Stack Tab5. It shows the
+            computer's screen on the Tab5, and you control it by touch or with the
+            Tab5 keyboard.
           </p>
           <p>
-            It is an experiment: I do not know yet how useful it is outside my
-            desk. Try it and tell me.
+            I do not know yet how useful it is outside my desk. Try it and tell me.
           </p>
           <a class="btn btn-primary" href="/terminal/">See the terminal &rarr;</a>
           <a class="btn" href="https://youtu.be/fkVMvvYvx0U" rel="noopener">&#9654; Video, 26 s</a>
@@ -198,10 +210,8 @@ output: index.html
           loading="lazy"
         />
         <figcaption>
-          The whole build: two boards and the ribbon that comes with them. The
-          screen is optional, and so is the case. Nothing runs on the target
-          machine &mdash; which is the point, since it may not be running
-          anything at all.
+          The whole build: 2 boards and a ribbon cable. The small screen and
+          the case are optional.
         </figcaption>
       </figure>
 
@@ -210,74 +220,72 @@ output: index.html
            are a Linux computer, this is firmware. Each card is a way a KVM can
            fail that this one does not have. -->
       <section id="no-linux">
-        <h2>No Linux, fewer ways to fail</h2>
+        <h2>No Linux inside</h2>
         <p class="lead">
-          Almost every IP-KVM is a small Linux computer. This one is firmware on a
-          microcontroller, and a KVM is often the only way into a machine that is
-          already in trouble - so the fewer parts that can break, the better.
-          <a href="/compare/">How it compares with PiKVM, JetKVM and the others.</a>
+          PiKVM, NanoKVM and the first JetKVM are small Linux computers. ESP-KVM is
+          firmware on a microcontroller.
+          <a href="/compare/">See how they compare.</a>
         </p>
         <div class="grid">
           <div class="card">
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
             </span>
-            <h3>A power cut is harmless</h3>
+            <h3>Survives a power cut</h3>
             <p>
-              No filesystem holding an operating system to corrupt. Power comes
-              back and the device is ready in about 15 seconds.
+              It has no system disk to corrupt. When the power
+              comes back, the device is ready in about 15 seconds.
             </p>
           </div>
           <div class="card">
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
             </span>
-            <h3>An update undoes itself</h3>
+            <h3>Rolls back a bad update</h3>
             <p>
-              Two firmware slots. An image that fails to come up puts the device
-              back on the one that worked, with nobody on site. So does one that
-              boots but cuts you off with a broken Wi-Fi or VPN: the device waits
-              for your console to come back and keep it.
+              The device keeps 2 firmware versions. If the new
+              one does not start, or your console cannot reach it
+              within 10 minutes, the old one comes back.
             </p>
           </div>
           <div class="card">
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </span>
-            <h3>Less to attack</h3>
+            <h3>No shell, no SSH</h3>
             <p>
-              No shell, no SSH, no package manager. On the network it answers
-              with the web console, and with MQTT or a VPN only if you turn them on.
+              VNC, MQTT and the VPNs are off until you turn them
+              on.
             </p>
           </div>
           <div class="card">
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
             </span>
-            <h3>Nothing to maintain</h3>
+            <h3>One file to update</h3>
             <p>
-              No distribution, no packages, no kernel to patch. The whole device
-              is one firmware image, updated from the browser.
+              The whole device is one firmware file. You update it
+              from the browser.
             </p>
           </div>
           <div class="card">
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
             </span>
-            <h3>Small, cool and quiet</h3>
+            <h3>No fan</h3>
             <p>
-              A microcontroller board with no fan, on a 5 V USB supply or over
-              PoE, small enough to stay attached to a machine.
+              It runs from a 5&nbsp;V USB supply, or over PoE on
+              boards that have it.
             </p>
           </div>
           <div class="card">
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg>
             </span>
-            <h3>The same every time</h3>
+            <h3>No surprise updates</h3>
             <p>
-              Nothing updates itself in the background, so it behaves tomorrow
-              the way it did today.
+              The device installs a new version when you tell it
+              to.
             </p>
           </div>
         </div>
@@ -287,8 +295,8 @@ output: index.html
       <section id="features">
         <h2>What it does</h2>
         <p class="lead">
-          What the firmware ships with. Anything the hardware cannot support, the
-          device shows disabled with the reason &mdash; it does not pretend.
+          If your board lacks the hardware for a feature, the console shows it
+          switched off and tells you why.
           <a href="/features/">The full list</a>.
         </p>
 
@@ -297,10 +305,10 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="2"/><rect x="17" y="9" width="5" height="11" rx="1"/><path d="M6 18h6"/></svg>
             </span>
-            <h3>Any device you have to hand</h3>
+            <h3>Laptop, phone or tablet</h3>
             <p>
-              Laptop, phone or tablet. Nothing to install on either end, and
-              touch gets a trackpad and a keyboard of its own.
+              You need a browser and no app. On a touch screen you
+              get a trackpad and an on-screen keyboard.
             </p>
           </div>
 
@@ -308,10 +316,10 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
             </span>
-            <h3>Follows the target</h3>
+            <h3>Keeps up with resolution changes</h3>
             <p>
-              800&times;600 firmware screen to 1080p desktop, followed without
-              being told.
+              The picture follows the computer from an
+              800&times;600 BIOS screen to a 1080p desktop.
             </p>
           </div>
 
@@ -319,10 +327,11 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 16 2-7 7-2z"/></svg>
             </span>
-            <h3>Clicks land where aimed</h3>
+            <h3>Accurate clicks</h3>
             <p>
-              An absolute pointer: the target&rsquo;s mouse acceleration cannot
-              drift the cursor off the button you meant.
+              The mouse sends positions, so the pointer goes where
+              you click whatever mouse acceleration the computer
+              uses.
             </p>
           </div>
 
@@ -332,9 +341,10 @@ output: index.html
             </span>
             <h3>Copy text off a BIOS screen</h3>
             <p>
-              Select text on a BIOS, boot loader or console screen, or copy it
-              all. Not OCR: characters are read from the text grid, so a serial
-              number comes back exact or not at all.
+              Select text on a BIOS, boot loader or Linux console
+              screen and copy it. The device compares each
+              character with the font, so a serial number comes
+              back exact or not at all.
             </p>
           </div>
 
@@ -344,8 +354,8 @@ output: index.html
             </span>
             <h3>MJPEG or H.264</h3>
             <p>
-              Both encoded by hardware. H.264 costs a fraction of the bandwidth
-              on a screen that barely changes.
+              The chip encodes both in hardware. On a still screen
+              H.264 uses far less bandwidth.
             </p>
           </div>
 
@@ -355,10 +365,11 @@ output: index.html
             </span>
             <h3>Boot from a disk image</h3>
             <p>
-              A rescue or live image becomes a bootable USB drive for the
-              target: from a microSD card, the device&rsquo;s own flash, a web
-              server or your own computer, with nothing copied to the card.
-              <a href="#faq-netboot">netboot.xyz</a> in one click.
+              The computer sees your rescue or live image as a USB
+              drive. Keep the image on a microSD card, in the
+              board&rsquo;s flash, on a web server or on your own
+              computer. <a href="#faq-netboot">netboot.xyz</a>
+              takes one click.
             </p>
           </div>
 
@@ -366,11 +377,13 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M12 15h5"/></svg>
             </span>
-            <h3>A serial console</h3>
+            <h3>Serial console</h3>
             <p>
-              For a NAS, a router or a headless server: two wires to its serial
-              port give a terminal in the browser. Kernel logs can come over the
-              network too, with an alert on a panic. <a href="#faq-serial">How to wire it</a>.
+              Connect the serial port of a NAS, a router or a
+              headless server and open its terminal in the
+              browser. You can also collect kernel logs over the
+              network and get an alert on a panic. <a
+              href="#faq-serial">How to wire it</a>.
             </p>
           </div>
 
@@ -378,10 +391,10 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
             </span>
-            <h3>Updates itself</h3>
+            <h3>Updates from the browser</h3>
             <p>
-              Over-the-air updates with two slots and automatic rollback: an
-              image that fails to start goes back to the one that worked.
+              The console tells you about a new version and
+              installs it in one click, once you turn that on.
             </p>
           </div>
 
@@ -391,8 +404,9 @@ output: index.html
             </span>
             <h3>HTTPS and a login</h3>
             <p>
-              A certificate made on the device at first boot, a password the
-              board button can reset, and optional codes from an authenticator app.
+              The device makes its own certificate at first boot.
+              If you forget the password, reset it with the board
+              button. You can add codes from an authenticator app.
             </p>
           </div>
 
@@ -400,10 +414,10 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
             </span>
-            <h3>Lives in Home Assistant</h3>
+            <h3>Home Assistant</h3>
             <p>
-              Turn on MQTT and it arrives as one auto-discovered device, sensors
-              and buttons included.
+              Turn on MQTT and Home Assistant finds the device,
+              with its sensors and buttons.
             </p>
           </div>
 
@@ -411,11 +425,11 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
             </span>
-            <h3>Reach it over WireGuard or Tailscale</h3>
+            <h3>WireGuard or Tailscale</h3>
             <p>
-              Remote access without opening a port: WireGuard or AmneziaWG to
-              your own server, or Tailscale with no VPS or port forwarding. Off
-              by default.
+              Reach the device from outside without opening a
+              port. Use WireGuard or AmneziaWG with your own
+              server, or Tailscale without one.
             </p>
           </div>
 
@@ -423,12 +437,12 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
             </span>
-            <h3>WiFi, with a rescue hotspot</h3>
+            <h3>Wi-Fi, with a rescue hotspot</h3>
             <p>
-              Join a network or be the access point, on boards with an ESP32-C6.
-              WiFi can back up the cable, switching over and back by itself. Out
-              of range, a rescue hotspot with a captive portal opens the console
-              on your phone.
+              On boards with a Wi-Fi chip, the device joins your
+              network or makes its own. Wi-Fi can take over when
+              the cable fails. If neither works, connect your
+              phone to the rescue hotspot and the console opens.
             </p>
           </div>
 
@@ -436,12 +450,13 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
             </span>
-            <h3>A little status screen</h3>
+            <h3>Status screen</h3>
             <p>
-              A cheap OLED or a round colour LCD shows the IP, link, capture and
-              health with no browser open. The round one also shows a QR code
-              for the rescue hotspot. A 7-inch touch screen adds the target's
-              picture, power buttons and a keyboard.
+              Add a cheap OLED or a round LCD to see the IP
+              address, link and capture state without a browser.
+              The round one shows a QR code for the rescue
+              hotspot. A 7-inch touch screen also shows the
+              computer&rsquo;s picture and a keyboard.
             </p>
           </div>
 
@@ -449,10 +464,10 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
             </span>
-            <h3>Wake a machine that went to sleep</h3>
+            <h3>Wake a sleeping computer</h3>
             <p>
-              A key press wakes it, the way a real keyboard would. Failing that,
-              Wake-on-LAN or the power button.
+              Press a key, as you would on a USB keyboard. If that
+              fails, use Wake-on-LAN or the power button.
             </p>
           </div>
 
@@ -460,12 +475,13 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             </span>
-            <h3>Power and reset, held down for you</h3>
+            <h3>Power and reset buttons</h3>
             <p>
-              Two optocouplers on the front-panel (ATX) header put the power and
-              reset buttons in the browser. The power LED is read back. With a
-              KVM switch in front of several machines, the device picks the
-              machine too.
+              Wire 2 optocouplers to the front-panel (ATX)
+              header and press both buttons from the browser. The
+              device can also read the power LED. If you use a KVM
+              switch for several computers, it can select one for
+              you.
             </p>
           </div>
 
@@ -473,11 +489,12 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/></svg>
             </span>
-            <h3>Watches the screen while you do not</h3>
+            <h3>Screen alerts</h3>
             <p>
-              Give it phrases like <code>no boot device</code> or <code>kernel
-              panic</code>, or watch for a screen gone one flat colour. The alert
-              comes with a screenshot, to Telegram, ntfy, a webhook or your
+              Give it phrases such as <code>no boot device</code>
+              or <code>kernel panic</code>. When one appears, or
+              the screen turns one flat colour, you get a
+              screenshot in Telegram, ntfy, a webhook or your
               browser.
             </p>
           </div>
@@ -486,11 +503,12 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3z"/><circle cx="9" cy="12" r="3"/></svg>
             </span>
-            <h3>Records to its own card</h3>
+            <h3>Screen recording</h3>
             <p>
-              Record the screen to the microSD card as H.264. A dashcam keeps
-              the last minutes and saves an MP4 when a crash screen shows or the
-              power drops, keystrokes as subtitles. Plays back in the console.
+              Record the screen to the microSD card in H.264. The
+              dashcam saves the last minutes as an MP4 when a
+              crash screen appears or the power drops, with your
+              keystrokes as subtitles.
             </p>
           </div>
 
@@ -498,11 +516,14 @@ output: index.html
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"/></svg>
             </span>
-            <h3>Runbooks: a macro that can wait</h3>
+            <h3>Runbooks</h3>
             <p>
-              <code>wait Press F2</code>, <code>key f2</code>, <code>wait Boot</code>.
-              Run on the device, so the tab can close; a button each in Home
-              Assistant, or on a schedule. <a href="/scripts/">The language</a>.
+              Write a macro that waits for words on the screen:
+              <code>wait Press F2</code>, <code>key f2</code>,
+              <code>wait Boot</code>. It runs on the device, so
+              you can close the tab. Start it from Home Assistant
+              or on a schedule. <a href="/scripts/">The
+              language</a>.
             </p>
           </div>
         </div>
@@ -522,41 +543,44 @@ output: index.html
           </figure>
 
           <div class="beside-text">
-            <h3>What arrives in Home Assistant</h3>
+            <h3>What you get in Home Assistant</h3>
             <p>
-              One device, discovered automatically over MQTT. Off by default, TLS
-              optional.
+              Home Assistant finds one device over MQTT. It is off by default, and you
+              can use TLS.
             </p>
             <ul>
-              <li><strong>Sensors</strong> &mdash; frame rate, HDMI signal, resolution, codec, bitrate, viewers, chip temperature.</li>
-              <li><strong>The target</strong> &mdash; its power state, whether it sees the keyboard, and whether its USB port has power at all.</li>
-              <li><strong>Buttons</strong> &mdash; power, a hard off, reset, Wake-on-LAN, restart the KVM.</li>
-              <li><strong>A camera</strong> &mdash; a still of the target&rsquo;s screen, on demand or when the screen watch finds a phrase.</li>
-              <li><strong>The jiggler</strong> &mdash; a switch, with its interval beside it.</li>
-              <li><strong>An update entity</strong> &mdash; the version running, the version published, and the button that installs it.</li>
-              <li><strong>Diagnostics</strong> &mdash; free memory and the largest block in it, skipped frames, which firmware slot is running and why the device last booted.</li>
+              <li><strong>Sensors: </strong>frame rate, HDMI signal, resolution, codec, bitrate, viewers, chip temperature.</li>
+              <li><strong>The target: </strong>its power state, whether it sees the keyboard, and whether its USB port has power.</li>
+              <li><strong>Buttons: </strong>power, a hard off, reset, Wake-on-LAN, restart the KVM.</li>
+              <li><strong>A camera: </strong>a still of the target&rsquo;s screen, on demand or when the screen watch finds a phrase.</li>
+              <li><strong>The jiggler: </strong>a switch and its interval.</li>
+              <li><strong>An update entity: </strong>the current version, the latest one, and a button to install it.</li>
+              <li><strong>Diagnostics: </strong>free memory and the largest block in it, skipped frames, which firmware slot is running and why the device last booted.</li>
             </ul>
           </div>
         </div>
 
-        <p class="note" style="margin-top: 20px">
-          <strong>Virtual media, honestly.</strong> Images live on a microSD
-          card, FAT32 or exFAT (on exFAT an image can be over 4&nbsp;GB), and the console uploads them.
-          How fast the card runs depends on the board, and the device finds that
-          out per card. On the Function EV and the P4-ETH the card runs at
-          40&nbsp;MHz: it reads at about 8.5&nbsp;MB/s, and an upload over Ethernet
-          is about 3.5&nbsp;MB/s on the Function EV and 1.5&nbsp;MB/s on the older
-          P4-ETH chip. Pause the video while you upload: the encoder and the
-          Ethernet chip share a bus, and the upload is several times faster without
-          it. The other boards with a slot are wired the same way and start at
-          40&nbsp;MHz too; they have not been run on hardware yet. For the rescue case there is
-          another option that sidesteps the card entirely: a small image (iPXE,
-          memtest, a DOS floppy) kept in a 4&nbsp;MB flash partition, served from
-          memory and writable from the browser. The Media panel puts
-          <a href="#faq-netboot">netboot.xyz</a> there in one click, downloaded by
-          the device straight from its site. An image can also stay where it is:
-          the target reads it from a web server, about 4&nbsp;MB/s on the JetKVM
-          Mini, or from the computer the console is open on, about 1.6&nbsp;MB/s.
+        <p id="media" style="margin-top: 28px">
+          <strong>Where to keep disk images.</strong> You have 4 options:
+        </p>
+        <ul>
+          <li>
+            <strong>A microSD card</strong>, FAT32 or exFAT. On exFAT an image can be over
+            4&nbsp;GB. The Function&nbsp;EV and the P4-ETH read it at about 8.5&nbsp;MB/s.
+            Uploading over Ethernet runs at about 3.5&nbsp;MB/s on the Function&nbsp;EV and
+            1.5&nbsp;MB/s on the P4-ETH. Pause the video
+            while you upload, and the upload goes several times faster.
+          </li>
+          <li>
+            <strong>The board&rsquo;s own flash</strong>, for a small rescue image up to
+            4&nbsp;MB. The Media panel puts <a href="#faq-netboot">netboot.xyz</a> there in
+            one click.
+          </li>
+          <li><strong>A web server</strong>, at about 4&nbsp;MB/s on the JetKVM Mini.</li>
+          <li><strong>The computer you opened the console on</strong>, at about 1.6&nbsp;MB/s.</li>
+        </ul>
+        <p>
+          With the last two, you copy nothing to the card.
         </p>
       </section>
 
@@ -567,24 +591,17 @@ output: index.html
           <summary>How is this different from IPMI?</summary>
           <div class="prose">
             <p>
-              IPMI, the BMC chip built into server motherboards, manages a machine
-              from the inside: real power control, internal sensors, POST codes,
-              over a standard protocol. But it lives only on server-class hardware,
-              and the full remote console is often behind a license.
+              IPMI works through the BMC, a chip on server motherboards. It controls the
+              power, reads the internal sensors and gives you a remote console, which many
+              vendors sell as a separate license. If your server has a BMC, use that.
             </p>
             <p>
-              ESP-KVM is external. It clips onto <em>any</em> machine with an HDMI
-              output and a USB port, captures the physical video, and acts as its
-              keyboard and mouse &mdash; bringing the remote console, virtual media
-              and wake-on-LAN part of what a BMC does to hardware that has no BMC
-              and never will: a desktop, a laptop, a mini-PC, an SBC, for about
-              $40. It can press the machine&rsquo;s power and reset buttons and read
-              its power LED through optocouplers (ATX power control), though it does
-              not read the host&rsquo;s internal sensors the way a BMC does.
-              Think of it as closer to PiKVM than to IPMI: not a replacement for a
-              BMC on a server, but the useful slice of one for everything that
-              never had a BMC. How it compares with PiKVM, JetKVM, NanoKVM and
-              GL.iNet Comet, honestly: <a href="/compare/">the comparison</a>.
+              ESP-KVM is a separate board for computers without a BMC: a desktop, a laptop,
+              a mini-PC or an SBC. It needs an HDMI output and a USB port, and costs about
+              $40. You get the remote console, virtual media and Wake-on-LAN. With
+              optocouplers on the front-panel header you can press the power and reset
+              buttons and read the power LED. It cannot read the computer&rsquo;s internal
+              sensors.
             </p>
           </div>
         </details>
@@ -592,16 +609,18 @@ output: index.html
           <summary>How does it compare with PiKVM, JetKVM or NanoKVM?</summary>
           <div class="prose">
             <p>
-              They are Linux computers; this is firmware on a microcontroller. They
-              win on video - 1080p at 60 fps and more, where this does about 20. It
-              wins on having no operating system to maintain or break, VPN built
-              into the firmware, and running on 22 devices you can buy from
-              several makers. JetKVM Mini, announced in September 2026, uses the
-              same ESP32-P4 chip, and ESP-KVM runs on it as
+              Their video is better: 1080p at 60&nbsp;fps and more. ESP-KVM gives
+              25&ndash;27&nbsp;fps on a revision 3.x chip and 8&ndash;20 on revision 1.x.
+            </p>
+            <p>
+              They run Linux, and you keep that system up to date. ESP-KVM is one firmware
+              file, and you can choose a board from several makers. The JetKVM Mini uses the
+              same ESP32-P4 chip, so you can install ESP-KVM on it as
               <a href="/boards/jetkvm-mini/">custom firmware for the JetKVM Mini</a>.
-              The full side-by-side, with sources and the cases
-              where you should buy one of the others:
-              <a href="/compare/">ESP-KVM compared</a>.
+            </p>
+            <p>
+              The <a href="/compare/">comparison page</a> has the sources, and says when you
+              should buy one of the others.
             </p>
           </div>
         </details>
@@ -609,210 +628,156 @@ output: index.html
           <summary>Which chip revision does my board have?</summary>
           <div class="prose">
             <p>
-              The easiest: plug the board in and press <strong>Read the board</strong> on the
-              <a href="/tools/#board-check">tools page</a> (Chrome or Edge). Without a
-              browser that can, three ways to tell:
+              Plug the board in and press <strong>Read the board</strong> on the
+              <a href="/tools/#board-check">tools page</a>, in Chrome or Edge. Without those
+              browsers, use one of these:
             </p>
             <ul>
               <li>
-                <strong>The marking</strong> on the ESP32-P4 itself, or on the lid of
-                the module it sits in. <strong>ESP32-P4NRW32X</strong> &mdash; an
-                <strong>X</strong> at the end &mdash; is revision 3.x;
-                <strong>ESP32-P4NRW32</strong> without the X is revision 1.x. On the
-                chip itself the second character of the manufacturing code is the
-                revision: <strong>C</strong> for v1.0, <strong>E</strong> for v1.3,
-                <strong>F</strong>, <strong>G</strong>, <strong>H</strong> for v3.0,
-                v3.1, v3.2
+                <strong>The marking</strong> on the ESP32-P4, or on the lid of its module.
+                <strong>ESP32-P4NRW32X</strong>, with an <strong>X</strong> at the end, is
+                revision 3.x. <strong>ESP32-P4NRW32</strong> without the X is revision 1.x.
+                On the chip, the second character of the manufacturing code is the revision:
+                <strong>C</strong> for v1.0, <strong>E</strong> for v1.3,
+                <strong>F</strong>, <strong>G</strong>, <strong>H</strong> for v3.0, v3.1,
+                v3.2
                 (<a href="https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32p4/01-chip-identification/index.html" rel="noopener">Espressif&rsquo;s table</a>).
               </li>
               <li>
-                <strong>Ask the chip</strong> over USB with esptool:
+                <strong>esptool</strong> over USB:
                 <code>esptool --chip esp32p4 chip-id</code>. It prints
-                <code>Chip type: ESP32-P4 (revision v3.1)</code>, changes nothing on
-                the board and restarts it.
+                <code>Chip type: ESP32-P4 (revision v3.1)</code> and restarts the board. It
+                changes nothing on it.
               </li>
               <li>
-                <strong>The boot log</strong> of any ESP-IDF firmware says
-                <code>chip revision: v3.1</code> &mdash; the
-                <a href="/serial/">serial monitor</a> here shows it.
+                <strong>The boot log</strong> of any ESP-IDF firmware. Open it in the
+                <a href="/serial/">serial monitor</a> and look for
+                <code>chip revision: v3.1</code>.
               </li>
             </ul>
             <p>
-              The same board can come with either revision: the product code does
-              not tell, so check the chip, or ask the seller.
+              Makers sell the same board with either revision under one product code, so
+              check the chip or ask the seller.
             </p>
             <p>
-              The number in the part name is the PSRAM in megabytes. ESP-KVM is built
-              for 32; an <strong>NRW16</strong> or <strong>NRW16X</strong> chip has 16,
-              and nobody has tried the firmware on one.
+              You need the revision to pick an image: one built for 1.x does not start on
+              3.x, or the other way round. If you pick the wrong one, flash the other. It
+              does no damage. Revision 3.x is also much faster at H.264: about 25&nbsp;fps at
+              1080p against 8&ndash;11.
             </p>
             <p>
-              It matters for two reasons. An image built for one revision does not
-              start on the other, so the flasher asks which one you have (a wrong
-              pick damages nothing; flash the other one). And revision 3.x is much
-              faster at H.264: about 25&nbsp;fps at 1080p against 8-11, and about 60&nbsp;ms from mouse to picture.
+              The number in the part name is the PSRAM in megabytes. ESP-KVM needs 32. I have
+              not tried it on an <strong>NRW16</strong> or <strong>NRW16X</strong> chip, which
+              has 16.
             </p>
           </div>
         </details>
         <details class="faq-item">
-          <summary>What USB cable connects the device to the target (Waveshare ESP32-P4-ETH)?</summary>
+          <summary>Which USB cable do I need for the Waveshare ESP32-P4-ETH?</summary>
           <div class="prose">
             <p>
-              ESP-KVM presents the keyboard and mouse to the target over the
-              ESP32-P4&rsquo;s high-speed USB OTG (OTG_HS). It has to be a proper
-              USB <em>data</em> cable, not a charge-only one &mdash; the data
-              lines are what carry the keyboard and mouse.
-            </p>
-            <p>
-              <strong>On the Waveshare ESP32-P4-ETH specifically</strong>, OTG_HS
-              is not on a USB port at all &mdash; it is brought out on a small
-              <strong>MX1.25</strong> header (the board&rsquo;s single USB-C is the
-              CH343 flashing/console port). So you need an
-              <strong>MX1.25-to-USB</strong> cable ending in a <strong>male
-              Type-A</strong> plug &mdash; ESP-KVM is the USB <em>device</em>, so
-              it plugs into the target&rsquo;s USB port. A link to one that fits is
-              in
+              An <strong>MX1.25-to-USB</strong> cable with a <strong>male Type-A</strong>
+              plug. It goes from the small MX1.25 header on the board to a USB port of the
+              computer you want to control. I linked one that fits in
               <a href="https://github.com/orgs/espkvm/discussions/7">this discussion</a>.
             </p>
             <p>
-              On other ESP32-P4 boards the OTG_HS may be routed to a USB-C port
-              instead &mdash; check your board&rsquo;s pinout.
+              The USB-C port on this board is for flashing and the serial log. It does not
+              carry the keyboard and mouse. On other boards the keyboard and mouse may use a
+              USB-C port, so check your board&rsquo;s page in the
+              <a href="/boards/">catalog</a>. There, use a data cable. A charge-only one has
+              no data wires.
             </p>
           </div>
         </details>
         <details class="faq-item" id="faq-vga">
-          <summary>Does it work with a VGA or DVI target?</summary>
+          <summary>Does it work with a VGA or DVI computer?</summary>
           <div class="prose">
             <p>
-              Yes, through an adapter to HDMI. A passive DVI-to-HDMI adapter
-              is just another plug, and everything works as with HDMI.
+              Yes, through an adapter to HDMI. For DVI, a cheap passive adapter is enough.
             </p>
             <p>
-              An <strong>active VGA-to-HDMI converter</strong> works too, but
-              the target then reads the converter&rsquo;s EDID, not the
-              device&rsquo;s, and may pick a mode the capture cannot take. If
-              there is no picture or the console says &ldquo;too fast&rdquo;,
-              set the target to 1280x720 or 1024x768 at 60&nbsp;Hz, or 1080p
-              at 30&nbsp;Hz.
+              For VGA you need an <strong>active VGA-to-HDMI converter</strong>. The computer
+              then reads the list of modes (EDID) from the converter instead of the device,
+              and may pick one the capture cannot take. If you get no picture or the console
+              says &ldquo;too fast&rdquo;, set the computer to 1280x720 or 1024x768 at
+              60&nbsp;Hz, or 1080p at 30&nbsp;Hz.
               <a href="https://github.com/espkvm/espkvm/blob/main/docs/TROUBLESHOOTING.md#a-vga-dvi-or-displayport-target">More, with an xrandr example</a>.
             </p>
           </div>
         </details>
         <details class="faq-item" id="faq-dp">
-          <summary>Does it work with a DisplayPort or USB-C target?</summary>
+          <summary>Does it work with a DisplayPort or USB-C computer?</summary>
           <div class="prose">
+            <p>Yes, through an adapter to HDMI. The type of adapter depends on the port.</p>
             <p>
-              Yes, through an adapter to HDMI. DisplayPort is a different
-              signal, not just a different plug, so which adapter you need
-              depends on the target&rsquo;s port.
+              <strong>A full-size DisplayPort marked DP++</strong>, common on graphics cards
+              and desktop PCs, takes a cheap passive adapter. On a port without DP++ a
+              passive adapter gives no picture.
             </p>
             <p>
-              <strong>A full-size DisplayPort marked DP++</strong>, as on most
-              graphics cards and desktop PCs, takes a cheap passive adapter.
-              The graphics card then sends HDMI itself, and everything works
-              as with an HDMI cable. On a port without DP++ a passive adapter
-              gives no picture at all.
-            </p>
-            <p>
-              <strong>USB-C, Thunderbolt and many small PCs and docks</strong>
-              need an active adapter, with a chip that turns DisplayPort into
-              HDMI. Every USB-C-to-HDMI adapter is this kind. Most pass the
-              device&rsquo;s EDID through, so its modes and EDID profiles
-              still work. Some answer with an EDID of their own, or keep the
-              hotplug line up so a restart of the device does not make the
-              target pick a mode again. Then set the mode on the target
-              yourself, or unplug the adapter from the target and plug it
-              back in.
+              <strong>USB-C, Thunderbolt and many small PCs and docks</strong> need an active
+              adapter. USB-C-to-HDMI adapters are all active. Most let the computer see the
+              device&rsquo;s own list of modes (EDID). Some send their own list, or hide a
+              restart of the device from the computer. If the picture is wrong, set the mode
+              on the computer yourself, or unplug the adapter from it and plug it back in.
               <a href="https://github.com/espkvm/espkvm/blob/main/docs/TROUBLESHOOTING.md#a-vga-dvi-or-displayport-target">More in the docs</a>.
             </p>
           </div>
         </details>
         <details class="faq-item">
-          <summary>How do I send Esc, Alt+Tab or Ctrl+Alt+Del to the target?</summary>
+          <summary>How do I send Esc, Alt+Tab or Ctrl+Alt+Del?</summary>
           <div class="prose">
             <p>
-              <strong>Esc</strong> goes to the target. To give control back,
-              hold Esc for a moment: a note at the bottom of the picture shows
-              how long. In relative mouse mode a tap of Esc gives control back
-              instead, because the browser ends its mouse capture on Esc. There,
-              go full screen with the keyboard lock on (Chrome, Edge), or send it
-              from <strong>Input &rarr; Esc</strong>.
+              <strong>Esc:</strong> tap it. To give control back, hold Esc until the note at
+              the bottom of the picture runs out. In relative mouse mode the browser takes
+              Esc for itself, so a tap gives control back. There, use
+              <strong>Input &rarr; Esc</strong>, or turn on the keyboard lock and go full
+              screen.
             </p>
             <p>
-              <strong>Alt+Tab, the Windows key, Ctrl+W</strong> and the like are
-              kept by your browser and your own system. In Chrome and Edge, turn
-              on the keyboard lock (the keyboard with a padlock in the bottom
-              bar) and go full screen: then they reach the target. Firefox and
-              Safari cannot hand them to a page, so use <strong>Input</strong>.
+              <strong>Alt+Tab, the Windows key, Ctrl+W:</strong> in Chrome and Edge, turn on
+              the keyboard lock (the keyboard with a padlock in the bottom bar) and go full
+              screen. Firefox and Safari keep these keys, so send them from
+              <strong>Input</strong>.
             </p>
             <p>
-              <strong>Ctrl+Alt+Del</strong> is always taken by Windows on your
-              own computer. Send it from <strong>Input &rarr; Ctrl+Alt+Del</strong>.
+              <strong>Ctrl+Alt+Del:</strong> send it from
+              <strong>Input &rarr; Ctrl+Alt+Del</strong>. Windows on your own computer
+              catches the real keys.
             </p>
             <p>Press <strong>?</strong> in the console for the whole list.</p>
           </div>
         </details>
         <details class="faq-item">
-          <summary>The mouse pointer lands in the wrong place on the target &mdash; why?</summary>
+          <summary>The mouse pointer lands in the wrong place</summary>
           <div class="prose">
             <p>
-              Almost always because the target has <strong>more than one
-              display</strong>. ESP-KVM presents itself as an <em>absolute</em>
-              pointing device by default, the way a graphics tablet does: it sends
-              &ldquo;the pointer is at this position&rdquo; rather than &ldquo;move
-              this far&rdquo;. That is what lets the cursor land exactly where you
-              aim it, with nothing to capture and nothing to run away.
+              Check whether the computer has <strong>more than one display</strong>. ESP-KVM
+              sends the pointer&rsquo;s position as a point on the whole desktop, and it
+              captures one display. With 2 equally wide screens the pointer moves twice as
+              far as your mouse, and half of the picture aims at the display you cannot see.
             </p>
-            <p>
-              The catch is that an absolute device addresses the target&rsquo;s
-              <strong>whole desktop</strong>, not the one output you are watching.
-              With a second monitor attached, that desktop is wider than the screen
-              ESP-KVM captures, so your side of the picture is stretched across
-              both. With two equally wide screens the pointer travels twice as far
-              as the mouse, and half of the picture aims at the display you cannot
-              see &mdash; move into it and the cursor simply disappears onto the
-              other monitor.
-            </p>
-            <p>
-              Two ways out. Unplug or disable the target&rsquo;s second display
-              while you are working through ESP-KVM &mdash; then the desktop and the
-              captured screen are the same thing again. Or switch
-              <strong>Settings &rarr; Input &rarr; mouse mode</strong> to
-              <strong>relative</strong>, which sends movement instead of position
-              and so does not depend on the desktop&rsquo;s size or layout; click
-              the picture to take control, and use <em>Relative sensitivity</em> if
-              the speed does not suit you.
-            </p>
-            <p>
-              A pointer that drifts only near the <em>edges</em> while it is
-              accurate in the middle is a different thing entirely, and one that
-              affected macOS targets &mdash; that one is fixed.
-            </p>
+            <p>You can fix it in 2 ways:</p>
+            <ul>
+              <li>Unplug or disable the second display while you use ESP-KVM.</li>
+              <li>
+                Switch <strong>Settings &rarr; Input &rarr; mouse mode</strong> to
+                <strong>relative</strong> and click the picture to take control. If the speed
+                does not suit you, change <em>Relative sensitivity</em>.
+              </li>
+            </ul>
           </div>
         </details>
         <details class="faq-item">
-          <summary>Can I use a different ESP32 chip (S3, S31, &hellip;) instead of the P4?</summary>
+          <summary>Can I use another ESP32 chip, such as the S3 or S31?</summary>
           <div class="prose">
             <p>
-              No &mdash; this design needs two things that, across Espressif&rsquo;s
-              line-up, only the <strong>ESP32-P4</strong> has together: a
-              <strong>MIPI-CSI-2</strong> receiver and a <strong>hardware H.264
-              encoder</strong>.
-            </p>
-            <p>
-              The capture board (a Toshiba TC358743) outputs MIPI-CSI-2, so the host
-              chip needs a CSI-2 receiver to read it. The other ESP32 parts &mdash;
-              including the newer <strong>ESP32-S31</strong> &mdash; have a
-              <strong>DVP (parallel) camera interface</strong>, not CSI-2, so they
-              can&rsquo;t take the bridge at all. And moving 1080p leans on the P4&rsquo;s
-              hardware H.264 encoder; the S-series has a JPEG codec but no H.264, so
-              software encoding on the cores wouldn&rsquo;t keep up.
-            </p>
-            <p>
-              The S31 does have things the P4 lacks (WiFi&nbsp;6 on-die, no
-              co-processor), so if Espressif ever ships a P-series successor with the
-              radio built in, that would be the dream chip for this &mdash; but for now
-              the P4 is the one with the CSI-2 + H.264 combination it needs.
+              No. ESP-KVM needs a <strong>MIPI-CSI-2</strong> camera input, because that is
+              what the HDMI capture board sends, and a <strong>hardware H.264
+              encoder</strong>. In Espressif&rsquo;s line-up only the
+              <strong>ESP32-P4</strong> has both. The S3 and the S31 have a parallel (DVP)
+              camera interface and no H.264 encoder.
             </p>
           </div>
         </details>
@@ -820,73 +785,76 @@ output: index.html
           <summary>How do I update the firmware?</summary>
           <div class="prose">
             <p>
-              From the console, over the network. Turn on
-              <strong>Settings &rarr; System &rarr; Offer firmware updates</strong>
-              &mdash; it is off by default &mdash; and the console tells you when a
-              newer build is published and installs it in one click. Your browser
-              does the checking and the download; the device itself never reaches
-              the internet. An update that fails to start rolls back to the version
-              that worked. The same happens when the console cannot reach the
-              device within 10 minutes of the update. A change to the network
-              settings gets the same 10 minutes: if it cuts the device off, the old
-              settings come back by themselves.
+              Turn on <strong>Settings &rarr; System &rarr; Offer firmware updates</strong>.
+              The console then tells you about a new version and installs it in one click.
+              Your browser checks for it and downloads it, so the device needs no internet
+              access.
             </p>
             <p>
-              To go back to an older release, turn on <strong>Let the device fetch
-              releases itself</strong> in the same place; that one does let the
-              device talk to GitHub, which is why it is off too. Or download that
-              release&rsquo;s <code>-merged.bin</code> for your board from
-              <a href="https://github.com/espkvm/espkvm/releases">GitHub</a> and
-              flash it over USB: the <a href="/flash/">web flasher</a> takes a file
-              under &ldquo;Install a file: another version or a backup&rdquo;.
+              If the new version does not start, or the console cannot reach the device
+              within 10 minutes, the old version comes back. Network settings work the same
+              way: if a change cuts you off, the device restores the old ones after 10
+              minutes.
+            </p>
+            <p>
+              To install an older release, turn on <strong>Let the device fetch releases
+              itself</strong> in the same place. The device then downloads it from GitHub. Or
+              download the <code>-merged.bin</code> for your board from
+              <a href="https://github.com/espkvm/espkvm/releases">GitHub</a> and flash it over
+              USB with the <a href="/flash/">web flasher</a>, under &ldquo;Install a file:
+              another version or a backup&rdquo;.
             </p>
           </div>
         </details>
         <details class="faq-item" id="faq-netboot">
-          <summary>How do I install or rescue an OS with no USB stick?</summary>
+          <summary>How do I install or rescue a system without a USB stick?</summary>
           <div class="prose">
+            <p>The quickest way is netboot.xyz, and you need no card for it:</p>
+            <ol>
+              <li>
+                Open Media (the disc button on the left) and press <em>Download it to the
+                rescue slot</em>. The device stores
+                <a href="https://netboot.xyz" rel="noopener">netboot.xyz</a> in its own flash.
+              </li>
+              <li>Pick <em>Rescue image</em> and turn on <em>Expose virtual media</em>.</li>
+              <li>Boot the computer from the USB drive it now sees.</li>
+            </ol>
             <p>
-              Open Media (the disc button on the left) and press
-              <em>Download it to the rescue slot</em>. The device fetches
-              <a href="https://netboot.xyz" rel="noopener">netboot.xyz</a> from
-              its site into a 4&nbsp;MB partition in its own flash &mdash; no card
-              needed. Pick <em>Rescue image</em>, turn on
-              <em>Expose virtual media</em>, and boot the target from the USB drive
-              it now sees. netboot.xyz shows a menu of installers and rescue
-              systems (Debian, Ubuntu, Fedora, Clonezilla, memtest and more) and
-              loads the one you pick over the network, so the target needs
-              internet access, not the device.
+              You get a menu of installers and rescue systems, with Debian, Ubuntu, Fedora,
+              Clonezilla and memtest among them. The computer downloads the one you pick, so
+              it needs internet access.
             </p>
             <p>
-              For a full installer ISO, paste its link and press <em>Boot from URL</em>,
-              or press <em>Boot from this computer</em> and pick the file: the target
-              reads it from the web server or from the console tab, and nothing goes
-              onto the card. Or put it on a microSD card: upload the file from the
-              browser, or paste a link and the device downloads it itself. On exFAT
-              an image can be over 4&nbsp;GB.
+              To use your own ISO, paste its link and press <em>Boot from URL</em>, or press
+              <em>Boot from this computer</em> and pick the file. You can also upload it to a
+              microSD card. Format the card as exFAT for images over 4&nbsp;GB.
             </p>
           </div>
         </details>
 
         <details class="faq-item" id="faq-boot-menu">
-          <summary>The target's boot menu does not list the virtual drive</summary>
+          <summary>The boot menu does not list the virtual drive</summary>
           <div class="prose">
-            <p>
-              Check the BIOS first: USB boot has to be on, and UEFI mode is the
-              safer choice (most Linux installers want Secure Boot off). Pick the
-              image before you restart the target, since a boot menu lists only
-              what was there at power-on. If the device takes its power from the
-              target's own USB port, it restarts with the target and comes back
-              after the BIOS has looked, so give it its own supply.
-            </p>
-            <p>
-              A fast boot setting can skip USB devices while there is a system on
-              the disk to start (on a Dell it is <em>Fast Boot: Minimal</em>):
-              set it to the thorough option. If the drive still does not show,
-              set Settings, Virtual media, <em>Media type</em> to <em>Disk</em>.
-              An <code>.iso</code> is offered as a CD-ROM by default, and most
-              Linux ISOs boot as a disk too.
-            </p>
+            <p>Try these in order:</p>
+            <ul>
+              <li>Turn on USB boot in the BIOS, and use UEFI mode.</li>
+              <li>Turn Secure Boot off. Most Linux installers want that.</li>
+              <li>Pick the image first, then restart the computer.</li>
+              <li>
+                Give the device its own power supply. If it takes power from the
+                computer&rsquo;s USB port, it restarts with the computer and comes back too
+                late for the BIOS to see it.
+              </li>
+              <li>
+                Set fast boot to the thorough option. On a Dell, change it from <em>Fast Boot:
+                Minimal</em>.
+              </li>
+              <li>
+                Set Settings, Virtual media, <em>Media type</em> to <em>Disk</em>. The device
+                offers an <code>.iso</code> as a CD-ROM by default, and most Linux ISOs also
+                boot as a disk.
+              </li>
+            </ul>
           </div>
         </details>
 
@@ -894,10 +862,10 @@ output: index.html
           <summary>Windows has no driver for &ldquo;ESP-KVM Network&rdquo;</summary>
           <div class="prose">
             <p>
-              That is the network card of the
+              This is the network card of the
               <a href="/blog/0-96-0-network-over-the-usb-cable/">USB network</a>.
-              Its driver comes with Windows 10 1903 and later. To pick it by
-              hand, open Device Manager, right-click
+              Windows 10 1903 and later have the driver. To pick it by hand, open
+              Device Manager, right-click
               <strong>ESP-KVM Network</strong> and choose
               <strong>Update driver &rarr; Browse my computer &rarr; Let me pick
               &rarr; Network adapters &rarr; Microsoft &rarr; UsbNcm Host
@@ -906,117 +874,91 @@ output: index.html
           </div>
         </details>
         <details class="faq-item" id="faq-serial">
-          <summary>How do I connect the target's serial console?</summary>
+          <summary>How do I connect a serial console?</summary>
           <div class="prose">
             <p>
-              Three wires: the target's TX to the device's RX, the target's RX to
-              the device's TX, and ground to ground. Then turn it on in Settings
-              &rarr; Power &rarr; Serial console, pick the two pins and the speed
-              (115200 for Linux, often 9600 or 115200 for a PC BIOS), and open it
-              with the terminal button at the bottom left. Any two free GPIOs work;
-              avoid 37 and 38, which many boards wire to their own USB-to-serial
-              chip. On the Function EV board GPIO 5 and GPIO 4 are free.
+              Connect 3 wires: the computer&rsquo;s TX to the device&rsquo;s RX, its RX to
+              the device&rsquo;s TX, and ground to ground. Use any 2 free GPIOs except 37 and
+              38, which many boards wire to their own USB-to-serial chip. On the Function EV
+              board, GPIO 5 and GPIO 4 are free.
             </p>
+            <p>
+              Then open Settings &rarr; Power &rarr; Serial console, turn it on, and pick the
+              pins and the speed: 115200 for Linux, 9600 or 115200 for most PC BIOSes. The
+              terminal button is at the bottom left.
+            </p>
+            <p>Check the voltage before you wire anything:</p>
             <ul>
               <li>
-                <strong>3.3 V logic</strong> &mdash; a Raspberry Pi (GPIO 14 and 15,
-                with <code>enable_uart=1</code> in <code>config.txt</code>), a
-                router's 4-pin header, most single-board computers: wire it straight in.
+                <strong>3.3 V:</strong> a Raspberry Pi (GPIO 14 and 15, with
+                <code>enable_uart=1</code> in <code>config.txt</code>), the 4-pin header of a
+                router, most single-board computers. Connect the wires directly.
               </li>
               <li>
-                <strong>RS-232</strong> &mdash; the 9-pin COM port of a PC or a
-                server: &plusmn;12&nbsp;V, which destroys a 3.3&nbsp;V pin. Put a
+                <strong>RS-232:</strong> the 9-pin COM port of a PC or a server. It uses
+                &plusmn;12&nbsp;V, which destroys a 3.3&nbsp;V pin, so put a
                 <a href="/modules/max3232-db9/">MAX3232 module</a> in between.
               </li>
               <li>
-                <strong>5 V TTL</strong> &mdash; a level shifter, or at least a
-                divider on the device's RX.
+                <strong>5 V TTL:</strong> use a level shifter, or at least a divider on the
+                device&rsquo;s RX.
               </li>
             </ul>
             <p>
-              Nothing comes through? Swap TX and RX first, then check the speed.
-              To test the device alone, join its TX and RX pins with one wire:
-              whatever you type comes straight back.
+              If nothing comes through, swap TX and RX first, then check the speed. To test
+              the device alone, join its TX and RX with one wire. You should see what you
+              type.
             </p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Which ESP32-P4 boards do <em>not</em> work?</summary>
+          <summary>Will my ESP32-P4 board work?</summary>
           <div class="prose">
             <p>
-              Being an ESP32-P4 board is not enough. Five things decide it, and a
-              board that misses any one of them cannot run ESP-KVM as it is:
+              <a href="/tools/#board-check">Check it in the browser</a> first: you see the
+              chip revision, the flash size and the PSRAM. A board needs all 5 of these:
             </p>
             <ul>
               <li>
-                <strong>32 MB of PSRAM.</strong> The frame buffers are allocated
-                once, for the largest mode the bridge can deliver:
-                <strong>12.5 MB</strong> at 1080p on rev&nbsp;3.x silicon
-                (three buffers of 1920&times;1088 YUV422), 11.9 MB on rev&nbsp;&lt;&nbsp;3.0
-                (two of 1920&times;1080 RGB888) &mdash; before the H.264 encoder asks
-                for its reference frame. An 8 MB part cannot hold even the first of
-                those, and video shuts itself off with an explanation.
+                <strong>32 MB of PSRAM.</strong> The frame buffers alone take about 12&nbsp;MB
+                at 1080p. With 8&nbsp;MB, video does not start.
               </li>
               <li>
-                <strong>16 MB of flash.</strong> Two OTA slots and the rescue image
-                do not fit in 4 or 8 MB.
+                <strong>16 MB of flash</strong>, for 2 firmware versions and the rescue
+                image.
               </li>
               <li>
-                <strong>A camera connector the bridge can reach.</strong> Two CSI-2
-                data lanes, and 3.3 V and I2C on the same connector or somewhere you
-                can wire them from. Some boards bring only 1.8 / 2.8 V sensor rails
-                to the FPC and level-shift the I2C down with it &mdash; then a
-                ribbon alone is not enough.
+                <strong>A camera connector that fits.</strong> It needs 2 CSI-2 data lanes,
+                3.3&nbsp;V and 3.3&nbsp;V I2C. Some boards bring out 1.8&nbsp;V and 2.8&nbsp;V
+                only, and a ribbon cable is not enough there.
               </li>
               <li>
-                <strong>USB OTG-HS on something you can plug into the target.</strong>
-                A USB port or a header. A board that only exposes D+/D&minus; on an
-                edge connector needs a carrier board first.
+                <strong>High-speed USB (OTG-HS)</strong> on a port or a header you can plug
+                into the computer.
               </li>
               <li>
-                <strong>A way onto the network</strong> &mdash; an Ethernet PHY on
-                the board, or an onboard ESP32-C6.
+                <strong>A network:</strong> Ethernet on the board, or an ESP32-C6 or
+                ESP32-C5 for Wi-Fi.
               </li>
             </ul>
             <p>
-              Not sure about a board you already have? Plug it in and
-              <a href="/tools/#board-check">read it in the browser</a>: it shows the
-              chip revision, the flash size and the PSRAM.
+              The <strong>LILYGO T-Halow P4</strong> shows how a board can miss. It has
+              8&nbsp;MB of PSRAM, its high-speed USB is on the M.2 edge connector, and its
+              camera connector has no 3.3&nbsp;V.
             </p>
             <p>
-              A worked example: the <strong>LILYGO T-Halow P4</strong> is an
-              ESP32-P4 with a camera FPC, an ESP32-C6 and Wi-Fi HaLow, and it fails
-              on four of the five. It has 8 MB of PSRAM; its Ethernet RMII and its
-              USB OTG D+/D&minus; are brought out only on the M.2 edge connector, so
-              there is no PHY and nothing to plug the target into; and its 24-pin
-              camera FPC carries no 3.3 V and a 1.8 V I2C. The C6 is wired exactly as
-              on the Function EV board and would work &mdash; but the rest is a
-              carrier board and a custom ribbon away, and the PSRAM still rules out
-              1080p.
+              Look at the camera connector in the schematic. The 15-pin, 1.0&nbsp;mm one is
+              the Raspberry&nbsp;Pi 4 type. The 22-pin, 0.5&nbsp;mm one is the Pi&nbsp;5 type,
+              used on the P4-ETH. The C790 capture board has both and comes with a ribbon for
+              each. If your capture board has the 15-pin one and your P4 board the 22-pin one,
+              you need an adapter ribbon.
             </p>
             <p>
-              One thing worth checking with the schematic rather than a product
-              photo: <strong>which</strong> camera connector. The 15-pin, 1.0&nbsp;mm
-              one is the Raspberry&nbsp;Pi 4 camera connector; the 22-pin, 0.5&nbsp;mm
-              one (on the P4-ETH, for one) is the Pi&nbsp;5 kind and carries the same
-              signals. The C790 has both and comes with a ribbon for each; a capture
-              board with only the 15-pin one needs an adapter ribbon for a 22-pin
-              board. And on either,
-              3.3&nbsp;V and a 3.3&nbsp;V I2C have to be on the connector.
-            </p>
-            <p>
-              About a dozen ESP32-P4 boards have been read through this list, the
-              ones that fail included &mdash; mostly on USB, not on memory. They
-              are written up in
-              <a href="https://github.com/espkvm/espkvm/blob/main/docs/PORTING.md" rel="noopener">docs/PORTING.md</a>.
-              If yours is not there, open an issue with a link to its schematic.
-            </p>
-            <p>
-              Wi-Fi HaLow, for what it is worth, is not a way around any of that:
-              the modules on those boards use a vendor driver ESP-IDF does not
-              carry, and 802.11ah&rsquo;s narrow channels cannot hold a video stream
-              anyway.
+              I have read the schematics of many P4 boards and wrote down the results in
+              <a href="https://github.com/espkvm/espkvm/blob/main/docs/PORTING.md" rel="noopener">docs/PORTING.md</a>
+              and <a href="/boards/all/">the full list</a>. If yours is missing, open an issue
+              with a link to its schematic.
             </p>
           </div>
         </details>
@@ -1024,10 +966,10 @@ output: index.html
 
       <!-- numbers -->
       <section id="specs">
-        <h2>Measured, not estimated</h2>
+        <h2>Measurements</h2>
         <p class="lead">
-          Every number here came off the hardware, at 1080p. The ones that
-          contradicted the documentation are written down in
+          I measured all of this on real boards, at 1080p unless the row says
+          720p. The details are in
           <a href="https://github.com/espkvm/espkvm/blob/main/docs/HARDWARE-NOTES.md">the hardware notes</a>.
         </p>
 
@@ -1042,32 +984,32 @@ output: index.html
             </thead>
             <tbody>
               <tr>
-                <td>Frame rate &mdash; <a href="/boards/p4-eth/">Waveshare ESP32-P4-ETH</a> (rev&nbsp;v1.3)</td>
+                <td>Frame rate, <a href="/boards/p4-eth/">Waveshare ESP32-P4-ETH</a> (rev&nbsp;v1.3)</td>
                 <td class="num">20 fps</td>
                 <td class="num">8-11 fps</td>
               </tr>
               <tr>
-                <td>Frame rate &mdash; <a href="/boards/funcev/">Function EV</a> (rev&nbsp;v3.2)</td>
+                <td>Frame rate, <a href="/boards/funcev/">Function EV</a> (rev&nbsp;v3.2)</td>
                 <td class="num">23 fps</td>
                 <td class="num">27 fps (25 at 1080p50)</td>
               </tr>
               <tr>
-                <td>Mouse moved to picture shown &mdash; <a href="/boards/funcev/">Function EV</a></td>
+                <td>Delay from mouse to picture, <a href="/boards/funcev/">Function EV</a></td>
                 <td class="num">~160 ms</td>
                 <td class="num">~60 ms at 1080p50, ~85 ms at 1080p30</td>
               </tr>
               <tr>
-                <td>Mouse moved to picture shown &mdash; <a href="/boards/funcev/">Function EV</a>, 720p</td>
+                <td>Delay from mouse to picture, <a href="/boards/funcev/">Function EV</a>, 720p</td>
                 <td class="num">&mdash;</td>
                 <td class="num">~40 ms</td>
               </tr>
               <tr>
-                <td>Mouse moved to picture shown &mdash; <a href="/boards/p4-eth/">Waveshare ESP32-P4-ETH</a>, 720p</td>
+                <td>Delay from mouse to picture, <a href="/boards/p4-eth/">Waveshare ESP32-P4-ETH</a>, 720p</td>
                 <td class="num">&mdash;</td>
                 <td class="num">~185 ms</td>
               </tr>
               <tr>
-                <td>Mouse moved to picture shown &mdash; <a href="/boards/m5-poe-p4/">M5Stack Unit PoE-P4</a>, 720p</td>
+                <td>Delay from mouse to picture, <a href="/boards/m5-poe-p4/">M5Stack Unit PoE-P4</a>, 720p</td>
                 <td class="num">&mdash;</td>
                 <td class="num">~185 ms</td>
               </tr>
@@ -1082,11 +1024,11 @@ output: index.html
                 <td class="num">~500 kbit/s</td>
               </tr>
               <tr>
-                <td>Chip temperature, full load &mdash; rev&nbsp;v1.3</td>
+                <td>Chip temperature, full load, rev&nbsp;v1.3</td>
                 <td class="num" colspan="2">46 &deg;C in open air</td>
               </tr>
               <tr>
-                <td>Chip temperature, full load &mdash; rev&nbsp;v3.2</td>
+                <td>Chip temperature, full load, rev&nbsp;v3.2</td>
                 <td class="num" colspan="2">34 &deg;C in open air</td>
               </tr>
             </tbody>
@@ -1095,39 +1037,27 @@ output: index.html
 
         <div class="prose">
           <p style="margin-top: 18px">
-            H.264 costs a fraction of MJPEG&rsquo;s bandwidth either way &mdash; an
-            idle screen is 170&nbsp;kbit/s against MJPEG&rsquo;s 8.5&nbsp;Mbit/s in
-            motion &mdash; and browsers decode it through WebCodecs, which they only
-            offer on secure pages (one reason the device serves HTTPS). What differs
-            between the two boards is the frame rate.
+            With the screen in motion, H.264 needs about 500&nbsp;kbit/s and MJPEG
+            8.5&nbsp;Mbit/s. Browsers decode H.264 on secure pages only, so open the
+            console over HTTPS.
           </p>
           <p>
-            The delay is the whole way round: the pointer moved on the target until
-            the browser shows it, through USB, the target's own screen, capture,
-            the encoder, the network and the decoder. The console measures it
-            itself - the Video readout has a &ldquo;Measure the delay&rdquo; button.
+            The delay covers the whole trip: USB, the computer&rsquo;s own screen,
+            capture, encoder, network and browser. Press &ldquo;Measure the
+            delay&rdquo; in the Video readout to measure yours.
           </p>
 
-          <h3>The revision-3.x win we predicted actually landed</h3>
+          <h3>Why revision 3.x is faster</h3>
           <p>
-            The Waveshare figures come from an ESP32-P4 revision v1.3, and the
-            biggest cost in its H.264 path is something that revision forces on us.
-            Below silicon revision 3.0 the CSI receiver cannot hand over YUV420 and
-            the encoder will not accept RGB, so every frame takes a detour through
-            the pixel accelerator to change colour space &mdash; measured at
-            ~104&nbsp;ms of the ~150&nbsp;ms a 1080p frame costs.
+            The H.264 encoder does not accept RGB. A chip older than revision 3.0 has
+            to convert each frame first, which takes about 104&nbsp;ms of the
+            150&nbsp;ms a 1080p frame costs.
           </p>
           <p>
-            On the Espressif Function EV board (revision v3.2) that detour is gone:
-            the capture feeds YUV422 straight into the encoder, no conversion pass.
-            H.264 goes from 8&ndash;11&nbsp;fps to <strong>25&ndash;27&nbsp;fps</strong> at
-            1080p (and 59&nbsp;fps at 720p) &mdash; faster than MJPEG (23&nbsp;fps), and
-            at a fraction of the bandwidth &mdash; and the chip runs
-            <strong>cooler</strong> doing it,
-            34&nbsp;&deg;C against 46&nbsp;&deg;C. The revision test was in
-            Espressif&rsquo;s own driver, quoted in
-            <a href="https://github.com/espkvm/espkvm/blob/main/docs/HARDWARE-NOTES.md">the hardware notes</a>;
-            the prediction held.
+            Revision 3.x skips the conversion: the captured picture goes into the encoder as it is. H.264 goes from 8&ndash;11&nbsp;fps to
+            <strong>25&ndash;27&nbsp;fps</strong> at 1080p, and to 59&nbsp;fps at 720p.
+            The chip also runs cooler, 34&nbsp;&deg;C against 46&nbsp;&deg;C. More in
+            <a href="https://github.com/espkvm/espkvm/blob/main/docs/HARDWARE-NOTES.md">the hardware notes</a>.
           </p>
         </div>
       </section>
@@ -1135,7 +1065,7 @@ output: index.html
       <!-- where it stands -->
       <section id="roadmap">
         <h2>Where it stands</h2>
-        <p class="lead">What arrived when, and what comes next. The dates are releases; the plan is a guide, not a promise.</p>
+        <p class="lead">The months show when I released each feature. The plan at the end may change.</p>
 
         <ol class="timeline">
           <li class="tl-month">
@@ -1154,7 +1084,7 @@ output: index.html
               <li>Native Tailscale, and a console that installs as an app</li>
               <li>Wi-Fi, with a rescue hotspot</li>
               <li>IPv6, a status screen on the device</li>
-              <li>Reading the screen as text, and watching it when nobody is</li>
+              <li>Reading the screen as text, and alerts on what it shows</li>
               <li>Going back to any earlier release</li>
               <li>More boards: PoE, Wi-Fi 6, rev 3.x chips</li>
             </ul>
@@ -1252,7 +1182,7 @@ output: index.html
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>A dashcam &mdash; the last minutes saved when a stop screen shows, a phrase appears or the power drops</td>
+                <td>A dashcam: the last minutes saved when a stop screen shows, a phrase appears or the power drops</td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
@@ -1264,11 +1194,11 @@ output: index.html
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>Virtual media &mdash; boot the target from a disk image <span class="tnote">(on a card, in flash, on a web server or on your computer)</span></td>
+                <td>Virtual media: boot the target from a disk image <span class="tnote">(on a card, in flash, on a web server or on your computer)</span></td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>Download an image from a link onto the device &mdash; netboot.xyz in one click</td>
+                <td>Download an image from a link onto the device, netboot.xyz in one click</td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
@@ -1284,11 +1214,11 @@ output: index.html
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>User macros &mdash; replayable key sequences <span class="tnote"><a href="/scripts/">the language</a></span></td>
+                <td>User macros: replayable key sequences <span class="tnote"><a href="/scripts/">the language</a></span></td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>Runbooks &mdash; a macro that waits for words on the screen, run on the device <span class="tnote">(text screens only)</span></td>
+                <td>Runbooks: a macro that waits for words on the screen, run on the device <span class="tnote">(text screens only)</span></td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
@@ -1296,11 +1226,11 @@ output: index.html
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>A gamepad for a console &mdash; a HORI pad for a Switch, an original Xbox pad, an Xbox 360 pad for Windows and a Steam Deck; buttons in a window or over the picture</td>
+                <td>A gamepad for a console: a HORI pad for a Switch, an original Xbox pad, an Xbox 360 pad for Windows and a Steam Deck; buttons in a window or over the picture</td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>HDMI-CEC &mdash; see the source, send it remote keys, standby and wake <span class="tnote">(with a TC358743 capture chip; media boxes and consoles, not PCs)</span></td>
+                <td>HDMI-CEC: see the source, send it remote keys, standby and wake <span class="tnote">(with a TC358743 capture chip; media boxes and consoles, not PCs)</span></td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
@@ -1316,11 +1246,11 @@ output: index.html
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>WiFi &mdash; station or access point, with a rescue hotspot and captive portal <span class="tnote">(boards with an ESP32-C6)</span></td>
+                <td>Wi-Fi: station or access point, with a rescue hotspot and captive portal <span class="tnote">(boards with a Wi-Fi chip)</span></td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>Ethernet with WiFi as the backup, switching both ways on its own <span class="tnote">(boards with both)</span></td>
+                <td>Ethernet with Wi-Fi as the backup, switching both ways on its own <span class="tnote">(boards with both)</span></td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
@@ -1332,7 +1262,7 @@ output: index.html
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>VPN &mdash; WireGuard, AmneziaWG or native Tailscale <span class="tnote">(pick one; Tailscale needs no gateway or port-forward)</span></td>
+                <td>VPN: WireGuard, AmneziaWG or native Tailscale <span class="tnote">(pick one; Tailscale needs no gateway or port-forward)</span></td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
@@ -1340,7 +1270,7 @@ output: index.html
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>HDMI audio <span class="tnote">(TC358743 boards; three wires to the P4)</span></td>
+                <td>HDMI audio <span class="tnote">(TC358743 boards; 3 wires to the P4)</span></td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
@@ -1353,13 +1283,11 @@ output: index.html
         </details>
 
         <p class="note" style="margin-top: 18px">
-          <strong>Not for the public internet.</strong> There is a login and
-          there is TLS, and the code has been through a security review of my
-          own &mdash; but not an external audit, and a device holding a keyboard
-          on someone else&rsquo;s machine is worth more to an attacker than most
-          things on a network. Secure boot and signed update images are still on
-          the list. Keep it on a network you trust, or reach it over the built-in
-          WireGuard client or native Tailscale.
+          <strong>Do not open it to the public internet.</strong> Whoever gets into
+          it controls your computer&rsquo;s keyboard. It has a login and TLS, and I
+          have reviewed the code for security myself. No outside auditor has. I
+          have not added secure boot or signed updates yet. Keep it on a network
+          you trust, or reach it over WireGuard or Tailscale.
         </p>
       </section>
 
@@ -1367,13 +1295,12 @@ output: index.html
       <section id="hardware">
         <h2>What you need</h2>
         <p class="lead">
-          Two boards and three cables, plus optional modules &mdash; power control,
-          a little status display and a clock. Everything is off-the-shelf; any equivalent
-          works, these are the ones this project is built and tested on.
+          2 boards and 3 cables. The modules below them are optional. You can
+          buy all of it ready-made.
         </p>
 
         <h3 class="hw-head" id="boards">The board</h3>
-        <p class="hw-lead">Any board in the catalog does the whole job. They are rated for a KVM out of five and sorted best first. Have one already? <a href="/tools/#board-check">Read it in the browser</a> to see which one it matches.</p>
+        <p class="hw-lead">I rate the boards out of 5 and put the best first. Have one already? <a href="/tools/#board-check">Read it in the browser</a> to see which one it matches.</p>
         <div class="cmp-cta">
           <p><strong>Not sure which one?</strong> Put them side by side: the rating, chip, memory, Ethernet, PoE, Wi-Fi, microSD and the measured frame rate, with the best marked.</p>
           <div class="cmp-cta-btns"><a class="btn btn-primary" href="/boards/compare/">Compare boards</a></div>
@@ -1387,13 +1314,13 @@ output: index.html
         <p class="cat-note">Have another ESP32-P4 board? <a href="/boards/all/">Every P4 board I have looked at</a> says whether it can work, and why not.</p>
 
         <h3 class="hw-head">The capture board</h3>
-        <p class="hw-lead">Turns the target's HDMI into a camera stream the ESP32-P4 reads. The C790 has both camera connectors, 15-pin and 22-pin, and fits every board above; Waveshare's adapter has only the 15-pin one, so the P4-ETH (22-pin) needs an adapter ribbon for it. M5Stack's module fits only its own PoE-P4 units.</p>
+        <p class="hw-lead">Turns the target's HDMI into a camera stream the ESP32-P4 reads. The C790 has both camera connectors, 15-pin and 22-pin, and fits every board above. Waveshare's adapter has the 15-pin one, so the P4-ETH (22-pin) needs an adapter ribbon for it. M5Stack's module fits only its own PoE-P4 units.</p>
         <div class="cat-grid">
 <!-- catalog:capture -->
         </div>
 
         <h3 class="hw-head">Power control (optional)</h3>
-        <p class="hw-lead">Two wires to the machine's front-panel header let the console press its power and reset buttons. A relay module does the same job - the firmware only pulses a pin, and which way round it triggers is a setting. Reading the power LED back is the one part a relay cannot do: that input wants an optocoupler. The M5Stack units plug in on a Grove cable, and one of them is a button for the box itself.</p>
+        <p class="hw-lead">2 wires to the machine's front-panel header let the console press its power and reset buttons. A relay module works too. Set which level triggers it in the settings. To read the power LED you need an optocoupler. The M5Stack units plug in on a Grove cable, and one of them is a button for the box itself.</p>
         <div class="cat-grid">
 <!-- catalog:control -->
         </div>
@@ -1411,7 +1338,7 @@ output: index.html
         </div>
 
         <h3 class="hw-head" id="serial">Serial adapter (optional)</h3>
-        <p class="hw-lead">For the serial console. A 3.3&nbsp;V console, like a Raspberry Pi's or a router's header, wires straight to two free pins. A PC's 9-pin COM port is RS-232 at &plusmn;12&nbsp;V and needs a MAX3232 module in between. No supported board has RS-232 on it.</p>
+        <p class="hw-lead">For the serial console. A 3.3&nbsp;V console, like a Raspberry Pi's or a router's header, wires straight to 2 free pins. A PC's 9-pin COM port is RS-232 at &plusmn;12&nbsp;V and needs a MAX3232 module in between. No supported board has RS-232 on it.</p>
         <div class="cat-grid">
 <!-- catalog:serial -->
         </div>
@@ -1423,7 +1350,7 @@ output: index.html
         </div>
 
         <h3 class="hw-head" id="cases">A case (optional)</h3>
-        <p class="hw-lead">Printed by people who built one. All of them are published.</p>
+        <p class="hw-lead">People who built one designed these. You can print them.</p>
         <div class="cat-grid">
 <!-- catalog:cases -->
         </div>
@@ -1431,21 +1358,18 @@ output: index.html
 
       <!-- credit -->
       <section>
-        <h2>Built on someone else&rsquo;s work</h2>
+        <h2>Thanks to Jonathan Rowny</h2>
         <div class="prose">
           <p>
-            This project exists because of <strong>Jonathan Rowny</strong> and
-            his <a href="https://github.com/jrowny/p4kvm">p4kvm</a> proof of
-            concept. He was the one who got an ESP32-P4 to pull frames off a
-            TC358743 at all, and put it in the open with a working
-            <a href="https://youtu.be/f21f6RnW5Yc">demonstration</a> for anyone
-            to build on &mdash; this is that thing built on. Two pieces of his
-            work are reverse engineering no datasheet would have handed us: the
-            TC358743 bring-up sequence, and the direct programming of the
-            ESP32-P4&rsquo;s <code>MIPI_CSI_BRIDGE</code> registers, which the
-            camera API does not expose. Both still carry this firmware; the
-            layers above them were rewritten. Thank you, Jonathan, for
-            publishing it.
+            I built ESP-KVM on
+            <a href="https://github.com/jrowny/p4kvm">p4kvm</a>, a proof of concept by
+            <strong>Jonathan Rowny</strong>. He got an ESP32-P4 to read frames from a
+            TC358743 and published the code with a
+            <a href="https://youtu.be/f21f6RnW5Yc">demonstration</a>. This firmware
+            still uses 2 things he worked out by reverse engineering: how to start
+            the TC358743, and how to program the ESP32-P4&rsquo;s
+            <code>MIPI_CSI_BRIDGE</code> registers, which the camera API does not
+            expose. I rewrote the layers above them. Thank you, Jonathan.
           </p>
         </div>
       </section>
@@ -1455,45 +1379,39 @@ output: index.html
         <div class="prose">
           <p>Independent coverage of ESP-KVM:</p>
           <ul>
-            <li><a href="https://hackaday.com/2026/07/30/a-capable-kvm-built-with-the-esp32/" rel="noopener">Hackaday</a> &mdash; &ldquo;A Capable KVM Built With The ESP32&rdquo;</li>
-            <li><a href="https://www.cnx-software.com/2026/07/30/esp-kvm-an-open-source-ip-kvm-solution-based-on-esp32-p4-risc-v-mcu/" rel="noopener">CNX Software</a> &mdash; &ldquo;ESP-KVM &ndash; An open-source IP KVM solution based on ESP32-P4 RISC-V MCU&rdquo;</li>
-            <li><a href="https://www.linkedin.com/pulse/week-risc-v-july-31-2026-risc-v-international-zzxze" rel="noopener">RISC-V International</a> &mdash; &ldquo;This Week in RISC-V&rdquo; (July 31, 2026)</li>
-            <li><a href="https://blog.circuit.rocks/esp-kvm-turns-an-esp32-p4-into-a-45-open-source-ip-kvm" rel="noopener">Circuit Rocks</a> &mdash; &ldquo;ESP-KVM Turns an ESP32-P4 Into a $45 Open-Source IP KVM&rdquo;</li>
-            <li><a href="https://1612.it/posts/esp-kvm-ip-kvm-esp32-p4/" rel="noopener">LAB1612</a> &mdash; &ldquo;ESP-KVM: un IP-KVM open source con un solo ESP32-P4, alternativa economica a PiKVM e JetKVM&rdquo; (in Italian)</li>
-            <li><a href="https://post.smzdm.com/p/a70dq2ql/" rel="noopener">SMZDM</a> &mdash; &ldquo;一周两条GBA满帧视频、一块59元新板：ESP32-P4终于&ldquo;能玩了&rdquo;，但上手前先看这三个问题&rdquo; (in Chinese)</li>
-            <li><a href="https://www.opensourceforu.com/2026/07/microcontroller-enables-remote-device-access/" rel="noopener">Open Source For You</a> &mdash; &ldquo;Microcontroller Enables Remote Device Access&rdquo;</li>
-            <li><a href="https://ssbytes.org/p/a-raspberry-pi-that-boots-straight-into-ai-an-esp32-p4-kvm-and-more" rel="noopener">Solid State Bytes</a> &mdash; &ldquo;A Raspberry Pi That Boots Straight Into AI, an ESP32-P4 KVM, and More&rdquo;</li>
-            <li><a href="https://learningbot.tech/newsletter/every-ai-output-in-europe-needs-a-receipt-starting-today/" rel="noopener">LearningBot</a> &mdash; &ldquo;Build of the Week&rdquo;</li>
-            <li><a href="http://edige.xyz/news/esp32-p4-hdmi-ip-kvm" rel="noopener">EdigE</a> &mdash; &ldquo;An ESP32-P4 turned into a real IP-KVM with HDMI, H.264, USB HID and boot images&rdquo; (in Russian)</li>
-            <li><a href="https://youtu.be/nw-8a1GmJLE?t=342" rel="noopener">Wels</a> &mdash; &ldquo;5 Minutos de Miercoles #22&rdquo;, from 5:42 (on video, in Spanish)</li>
-            <li><a href="https://jinbel.cn/post/1487.html" rel="noopener">私人定制 Blog</a> &mdash; &ldquo;GitHub 开源 ESP-KVM：$45 把 ESP32-P4 变成 IP 远程控制卡——HDMI 采集 + 浏览器键鼠 + 虚拟光驱，替代 $300 商业方案&rdquo; (in Chinese)</li>
-            <li><a href="https://log8.kr/library/esp32-ip-kvm-out-of-band-recovery-2026/" rel="noopener">log8.kr</a> &mdash; &ldquo;ESP32 IP-KVM 홈랩 원격 복구 설계&rdquo;, a recovery-and-security checklist built around the device (in Korean)</li>
-            <li><a href="https://bearblogtech.ca/espkvm.html" rel="noopener">BearBlogtech</a> &mdash; &ldquo;ESPKVM an Open Source Kvm with IP and an ESp32&rdquo;, a build log written after the author&rsquo;s $800 datacentre KVM died</li>
-            <li><a href="https://blog.wiki4what.com/e7u9umv0nmm/" rel="noopener">Wiki4What</a> &mdash; &ldquo;ESP-KVM: Give Your AI a Spare Keyboard&rdquo;, a field guide to letting an AI agent watch a spare computer through it, and what to keep it from doing (also <a href="https://www.youtube.com/watch?v=E7U9UMV0NmM" rel="noopener">on video</a>)</li>
-            <li><a href="https://mcuatlas.com/projects/espkvm/" rel="noopener">MCU Atlas</a> &mdash; &ldquo;ESPKVM: an open-source IP-KVM on the ESP32-P4&rdquo;, a project directory entry with a parts list and an editor&rsquo;s read for newcomers</li>
+            <li><a href="https://hackaday.com/2026/07/30/a-capable-kvm-built-with-the-esp32/" rel="noopener">Hackaday</a>: &ldquo;A Capable KVM Built With The ESP32&rdquo;</li>
+            <li><a href="https://www.cnx-software.com/2026/07/30/esp-kvm-an-open-source-ip-kvm-solution-based-on-esp32-p4-risc-v-mcu/" rel="noopener">CNX Software</a>: &ldquo;ESP-KVM &ndash; An open-source IP KVM solution based on ESP32-P4 RISC-V MCU&rdquo;</li>
+            <li><a href="https://www.linkedin.com/pulse/week-risc-v-july-31-2026-risc-v-international-zzxze" rel="noopener">RISC-V International</a>: &ldquo;This Week in RISC-V&rdquo; (July 31, 2026)</li>
+            <li><a href="https://blog.circuit.rocks/esp-kvm-turns-an-esp32-p4-into-a-45-open-source-ip-kvm" rel="noopener">Circuit Rocks</a>: &ldquo;ESP-KVM Turns an ESP32-P4 Into a $45 Open-Source IP KVM&rdquo;</li>
+            <li><a href="https://1612.it/posts/esp-kvm-ip-kvm-esp32-p4/" rel="noopener">LAB1612</a>: &ldquo;ESP-KVM: un IP-KVM open source con un solo ESP32-P4, alternativa economica a PiKVM e JetKVM&rdquo; (in Italian)</li>
+            <li><a href="https://post.smzdm.com/p/a70dq2ql/" rel="noopener">SMZDM</a>: &ldquo;一周两条GBA满帧视频、一块59元新板：ESP32-P4终于&ldquo;能玩了&rdquo;，但上手前先看这三个问题&rdquo; (in Chinese)</li>
+            <li><a href="https://www.opensourceforu.com/2026/07/microcontroller-enables-remote-device-access/" rel="noopener">Open Source For You</a>: &ldquo;Microcontroller Enables Remote Device Access&rdquo;</li>
+            <li><a href="https://ssbytes.org/p/a-raspberry-pi-that-boots-straight-into-ai-an-esp32-p4-kvm-and-more" rel="noopener">Solid State Bytes</a>: &ldquo;A Raspberry Pi That Boots Straight Into AI, an ESP32-P4 KVM, and More&rdquo;</li>
+            <li><a href="https://learningbot.tech/newsletter/every-ai-output-in-europe-needs-a-receipt-starting-today/" rel="noopener">LearningBot</a>: &ldquo;Build of the Week&rdquo;</li>
+            <li><a href="http://edige.xyz/news/esp32-p4-hdmi-ip-kvm" rel="noopener">EdigE</a>: &ldquo;An ESP32-P4 turned into a real IP-KVM with HDMI, H.264, USB HID and boot images&rdquo; (in Russian)</li>
+            <li><a href="https://youtu.be/nw-8a1GmJLE?t=342" rel="noopener">Wels</a>: &ldquo;5 Minutos de Miercoles #22&rdquo;, from 5:42 (on video, in Spanish)</li>
+            <li><a href="https://jinbel.cn/post/1487.html" rel="noopener">私人定制 Blog</a>: &ldquo;GitHub 开源 ESP-KVM：$45 把 ESP32-P4 变成 IP 远程控制卡——HDMI 采集 + 浏览器键鼠 + 虚拟光驱，替代 $300 商业方案&rdquo; (in Chinese)</li>
+            <li><a href="https://log8.kr/library/esp32-ip-kvm-out-of-band-recovery-2026/" rel="noopener">log8.kr</a>: &ldquo;ESP32 IP-KVM 홈랩 원격 복구 설계&rdquo;, a recovery-and-security checklist built around the device (in Korean)</li>
+            <li><a href="https://bearblogtech.ca/espkvm.html" rel="noopener">BearBlogtech</a>: &ldquo;ESPKVM an Open Source Kvm with IP and an ESp32&rdquo;, a build log written after the author&rsquo;s $800 datacentre KVM died</li>
+            <li><a href="https://blog.wiki4what.com/e7u9umv0nmm/" rel="noopener">Wiki4What</a>: &ldquo;ESP-KVM: Give Your AI a Spare Keyboard&rdquo;, a field guide to letting an AI agent watch a spare computer through it, and what to keep it from doing (also <a href="https://www.youtube.com/watch?v=E7U9UMV0NmM" rel="noopener">on video</a>)</li>
+            <li><a href="https://mcuatlas.com/projects/espkvm/" rel="noopener">MCU Atlas</a>: &ldquo;ESPKVM: an open-source IP-KVM on the ESP32-P4&rdquo;, a project directory entry with a parts list and an editor&rsquo;s read for newcomers</li>
           </ul>
           <p>
-            Also picked up and translated internationally &mdash; French, Greek,
-            Spanish, Russian, Chinese, Japanese, Thai and German.
+            Other sites have written about it in French, Greek, Spanish, Russian,
+            Chinese, Japanese, Thai and German.
           </p>
           <p>
-            It has started turning up as a reference point when other devices in
-            the category are written about, rather than only as a story of its
-            own &mdash;
             <a href="https://www.pcdemano.com/sc/internet/44120/" rel="noopener">PC de Mano</a>
-            names it alongside the Sipeed NanoKVM in a review of the
-            USBridge-KVM 2.0 (in Spanish).
+            mentions it next to the Sipeed NanoKVM in a review of the USBridge-KVM 2.0
+            (in Spanish).
           </p>
           <p>
             Waveshare, the maker of the capture adapter, links ESP-KVM from its
             <a href="https://www.waveshare.com/wiki/HDMI_to_CSI_Adapter" rel="noopener">HDMI to CSI adapter wiki</a>.
           </p>
           <p class="invite">
-            <strong>Writing about it?</strong> There is a page with everything
-            you would otherwise have to ask me for: descriptions of three
-            lengths to paste, the whole feature list, the facts, the limits I
-            would rather you printed than guessed, photographs, the two clips
-            and the logo &mdash; <a href="/press/">ESP-KVM for writers</a>.
+            <strong>Writing about it?</strong> Take the descriptions, facts, limits,
+            photos and the logo from <a href="/press/">ESP-KVM for writers</a>.
           </p>
         </div>
       </section>
@@ -1502,10 +1420,8 @@ output: index.html
         <h2>Support and community</h2>
         <div class="prose">
           <p>
-            ESP-KVM is free and open source. If it saved you a trip to a dead
-            machine you can buy me a coffee &mdash; entirely optional. And if you
-            would rather help build it, issues, ideas and pull requests are just
-            as welcome.
+            ESP-KVM is free and open source. If it saved you a trip to a dead machine,
+            you can buy me a coffee. I also welcome issues, ideas and pull requests.
           </p>
           <p>
             <a href="https://buymeacoffee.com/dexif" rel="noopener"><img
@@ -1513,9 +1429,8 @@ output: index.html
               width="197" height="42" alt="Buy me a coffee"></a>
           </p>
           <p>
-            To reach me, write in the Telegram group. Release notes, work in
-            progress and the occasional picture of a board go out there and on X,
-            and the clips live on YouTube:
+            Write to me in the Telegram group. I post release notes and work in
+            progress there and on X, and videos on YouTube:
           </p>
           <p class="community">
             <a class="btn btn-sm" href="https://t.me/espkvm" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" /></svg> Telegram</a>
@@ -1528,9 +1443,8 @@ output: index.html
             <a class="btn btn-sm" href="https://github.com/espkvm/espkvm">Contribute on GitHub</a>
           </p>
           <p>
-            One person builds this, with no budget for ads, so most people who
-            could use it never hear of it. If it was useful to you, telling
-            somebody helps more than anything else:
+            I build this alone and have no budget for ads. If it helped you, tell
+            somebody:
           </p>
           <!-- share -->
           <div class="contributors" id="contributors" hidden>

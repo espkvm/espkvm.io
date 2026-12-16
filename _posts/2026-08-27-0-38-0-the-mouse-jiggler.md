@@ -1,27 +1,17 @@
 ---
 title: 0.38.0 - a mouse jiggler
-description: A machine left alone locks its screen, and then what you were watching is behind a password. One pixel, there and back, as often as you like.
+description: A computer left alone locks its screen and asks for a password. The device can now nudge the mouse one pixel and back, as often as you like.
 tags: input, console
 date: 2026-08-27
 image:
 ---
 
-You leave a machine running something long, come back, and the screen is locked,
-so the thing you wanted to look at is behind a password you have to type over a
-KVM.
+You leave a computer running something long, come back, and the screen is locked. To see what you were watching, you have to type a password over a KVM.
 
-Set an interval in Settings and the device nudges the pointer one pixel and puts
-it straight back that often. Nothing moves on screen, and the target counts it as
-somebody being there.
+Set an interval in Settings and the device nudges the pointer one pixel and puts it straight back that often. You see nothing move on the screen, and the computer counts it as somebody being there.
 
-It runs on the device, not in the browser, on purpose: it exists for a machine
-nobody is sitting in front of, and a jiggler in a browser tab goes away with the
-tab. It stands aside while you are using the mouse yourself, and does nothing
-when no target is attached. Off by default.
+The jiggler runs on the device, because it is for a computer nobody is sitting in front of. In a browser tab it would stop when you close the tab. It pauses while you are using the mouse yourself, and does nothing when no computer is attached. It is off by default.
 
-The rest of the release is the update popup: it no longer sits lit up behind the
-full-screen restart panel with its own progress bar visibly filling through the
-frosting, and long version names no longer push it wide enough to scroll
-sideways.
+I also fixed the update popup. It used to stay lit up behind the full-screen restart panel, with its own progress bar visible through the frosted background. Long version names also made it wide enough to scroll sideways. Both are gone.
 
 [Release v.0.38.0 on GitHub](https://github.com/espkvm/espkvm/releases/tag/v.0.38.0)

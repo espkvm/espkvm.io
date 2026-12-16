@@ -23,7 +23,7 @@ photo: board.webp
 photo_style: product
 ---
 
-SparkFun publish the whole design in KiCad, so every pin here is read off the schematic. The camera connector is wired in the Pi 5 order, so a C790 plugs in with its 22-pin ribbon.
+SparkFun publish the whole design in KiCad, so I read every pin here off the schematic. The camera connector is wired in the Pi 5 order, so a C790 plugs in with its 22-pin ribbon.
 
 ## Wiring
 
@@ -33,4 +33,4 @@ SparkFun publish the whole design in KiCad, so every pin here is read off the sc
 - The capture chip's I2C is on the Qwiic port's pins, SDA 26 and SCL 27. A Qwiic sensor can share it.
 - The BOOT button is also an Ethernet line, as on the Waveshare boards. Don't press it while the network is up.
 
-Built from the schematic, not yet run on one.
+I built the image from the schematic and have not run it on this board yet.

@@ -1,7 +1,7 @@
 ---
 title: KVM case for ESP32-P4-ETH and C790
 author: Fabrion365
-summary: A second box for the same pair of boards, vented along one side, with the ports at the ends.
+summary: Another box for the ESP32-P4-ETH and the C790, vented along one side, with the ports at the ends.
 description: A 3D-printed KVM case for the Waveshare ESP32-P4-ETH and the C790, vented along one side, with the ports at the ends. By Fabrion365, on MakerWorld.
 boards: p4-eth
 photo_credit: Photo by the author.
@@ -10,4 +10,4 @@ photo: case.webp
 photo_style: photo
 ---
 
-Adapted for this project by Fabrion365 after a user asked.
+Fabrion365 adapted it for this project after a user asked.

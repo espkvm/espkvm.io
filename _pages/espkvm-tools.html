@@ -1,6 +1,6 @@
 ---
 title: ESP-KVM Tools
-description: ESP-KVM Tools gives the KVM the target's name and addresses, the clipboard both ways and a clean shutdown over the USB cable. For Linux, Windows and macOS.
+description: ESP-KVM Tools tells the KVM the target's name and addresses, copies text both ways and shuts the machine down cleanly over the USB cable. For Linux, Windows and macOS.
 canonical: https://espkvm.io/espkvm-tools/
 og_type: article
 output: espkvm-tools/index.html
@@ -42,9 +42,9 @@ redirect_from: /agent/
     <h1>ESP-KVM Tools</h1>
     <p class="tagline">
       A small program for the machine ESP-KVM is plugged into. It talks to the
-      device over the same USB cable as the keyboard and mouse, with no network
-      in between. The console then shows what the machine is, moves text to and
-      from its clipboard and can shut it down cleanly.
+      device over the same USB cable as the keyboard and mouse, so it needs no
+      network. In the console you then see the machine&rsquo;s details, copy text to
+      and from its clipboard and can shut it down cleanly.
     </p>
     <p>
       <a class="btn btn-primary" href="https://github.com/espkvm/tools/releases">Download</a>
@@ -71,8 +71,8 @@ redirect_from: /agent/
   <section class="doc">
     <h2>Turn it on in ESP-KVM</h2>
     <p>
-      Settings, Power, "Serial port over USB": set it to <strong>ESP-KVM Tools</strong>
-      and restart the device. The machine then sees a serial port next to the
+      Open Settings, Power, set "Serial port over USB" to <strong>ESP-KVM
+      Tools</strong> and restart the device. The machine then sees a serial port next to the
       keyboard and mouse. Linux, Windows 10 and 11 and macOS all have the driver
       built in. The program finds the port by its USB IDs (303A:4013, or
       303A:4033 with Sound over USB on), so the port name does not matter.
@@ -110,7 +110,7 @@ redirect_from: /agent/
     <h3>macOS</h3>
     <pre><code>xattr -d com.apple.quarantine espkvm-tools-darwin-arm64
 ./espkvm-tools-darwin-arm64 install</code></pre>
-    <p>The file is not signed yet, hence the first line. It starts at every login.</p>
+    <p>You need the first line because the file is not signed yet. The program starts at every login.</p>
 
     <h3>Without installing</h3>
     <div class="table-scroll">
@@ -118,7 +118,7 @@ redirect_from: /agent/
         <tr><td><code>espkvm-tools run</code></td><td>answer the device until Ctrl+C</td></tr>
         <tr><td><code>espkvm-tools find</code></td><td>print which port is ESP-KVM's</td></tr>
         <tr><td><code>espkvm-tools info</code></td><td>print what it would tell the device</td></tr>
-        <tr><td><code>espkvm-tools uninstall</code></td><td>take it all out again (with sudo on Linux)</td></tr>
+        <tr><td><code>espkvm-tools uninstall</code></td><td>remove the program (with sudo on Linux)</td></tr>
       </table>
     </div>
   </section>
@@ -126,8 +126,8 @@ redirect_from: /agent/
   <section class="doc">
     <h2>What the device may do</h2>
     <p>
-      Two switches give the device more. They go to <code>install</code> or
-      <code>run</code> on the machine. The device can't turn them on by itself.
+      2 options give the device more rights. You add them to <code>install</code>
+      or <code>run</code> on the machine. The device can't turn them on by itself.
     </p>
     <div class="table-scroll">
       <table>
@@ -137,16 +137,16 @@ redirect_from: /agent/
     </div>
     <p>
       Whoever controls ESP-KVM already has this machine's keyboard and mouse,
-      so the program adds little they could not get by typing. The exception is a
-      locked screen: typing gets nowhere there, and the clipboard may still hold
-      a password copied a minute ago. That is why reading it is off by default
-      and stops while the screen is locked. Linux checks logind's lock flag,
+      so the program adds little they could not get by typing. A locked screen is
+      the exception. Typing does not help there without the password, but the clipboard may still
+      hold a password copied a minute ago. For this reason reading it is off by
+      default and stops while the screen is locked. Linux checks logind's lock flag,
       which GNOME, KDE and most lock screens set. Windows checks the input
       desktop, macOS the I/O registry.
     </p>
     <p>
       On Linux the system service also runs without capabilities, with most of
-      the system read-only, so a bug in the program does not hand out root.
+      the system read-only, so a bug in the program does not give anyone root.
     </p>
   </section>
 
@@ -154,7 +154,7 @@ redirect_from: /agent/
     <h2>When something does not work</h2>
     <div class="table-scroll">
       <table>
-        <tr><td>"ESP-KVM Tools is not on the machine yet"</td><td>is the setting on "ESP-KVM Tools" and was the device restarted? Does <code>espkvm-tools find</code> see the port? On Linux, is it running: <code>systemctl status espkvm-tools</code>, or <code>systemctl --user status espkvm-tools</code> for the desktop one</td></tr>
+        <tr><td>"ESP-KVM Tools is not on the machine yet"</td><td>check that the setting is on "ESP-KVM Tools" and that you restarted the device. Check that <code>espkvm-tools find</code> sees the port. On Linux, check that it is running: <code>systemctl status espkvm-tools</code>, or <code>systemctl --user status espkvm-tools</code> for the desktop one</td></tr>
         <tr><td>"runs as a system service, which has no clipboard"</td><td>install it with <code>--desktop</code></td></tr>
         <tr><td>"Reading the clipboard is off"</td><td>install it again with <code>--allow-clipboard-read</code></td></tr>
         <tr><td>"The machine's screen is locked"</td><td>unlock it, or send text with Send, which works either way</td></tr>
@@ -165,7 +165,7 @@ redirect_from: /agent/
 
   <section class="doc">
     <h2>For scripts</h2>
-    <p>The device passes it all on over its REST API:</p>
+    <p>You can get the same things over the device's REST API:</p>
     <pre><code>GET  /api/v1/tools             is the program there, its version and OS
 GET  /api/v1/tools/info        the machine
 GET  /api/v1/tools/clipboard   {"text": "..."}

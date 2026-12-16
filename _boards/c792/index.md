@@ -22,12 +22,12 @@ photo: board.webp
 photo_style: product
 ---
 
-For a target that should keep its own monitor. The splitter sends the HDMI picture to the TC358743 and to the VIDEO-OUT port at the same time, so the screen on the desk shows the same thing the console does. The firmware talks to the TC358743, so it needs nothing new for this board.
+Use this board if the target should keep its own monitor. The splitter sends the HDMI picture to the TC358743 and to the VIDEO-OUT port at the same time, so the monitor on the desk shows the same picture as the console. The firmware talks to the TC358743, so it needs no changes for this board.
 
 ## Good to know
 
-- **The monitor changes the EDID.** I have not tried this part yet; it is what the splitter's design says. With a monitor on VIDEO-OUT, the source reads that monitor's EDID instead of the one ESP-KVM offers, and may pick 1080p60. Two CSI lanes cannot carry that: there is no picture, and the console says the mode is too fast. Set the source to 1080p30 or 720p60, or unplug the monitor and let the source read the EDID from ESP-KVM.
-- **4K becomes 1080p, not slower.** A 4K60 source arrives as 1080p60, which is again too fast. 4K30 arrives as 1080p30 and works.
+- **The monitor changes the EDID.** I have not tried this part yet. It is what the splitter's design says. With a monitor on VIDEO-OUT, the source reads that monitor's EDID instead of the one ESP-KVM offers, and may pick 1080p60. 2 CSI lanes cannot carry that, so you get no picture and the console says the mode is too fast. Set the source to 1080p30 or 720p60, or unplug the monitor and let the source read the EDID from ESP-KVM.
+- **4K becomes 1080p at the same refresh rate.** A 4K60 source arrives as 1080p60, which is also too fast. 4K30 arrives as 1080p30 and works.
 - **Power it from its own 5 V input.** Geekworm asks for it for stable operation.
 - **Use the connector that fits the board,** as with the C790: the 22-pin ribbon for the P4-ETH, the 15-pin one for most other boards.
-- The I2S audio comes out on its own connector, as on the C790. Wired the same way it should work; not tried on this board yet.
+- The I2S audio comes out on its own connector, as on the C790. Wired the same way it should work, but I have not tried it on this board yet.

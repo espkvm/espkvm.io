@@ -29,6 +29,6 @@ photo_style: product
 
 The WT32P4C5-43S is a 4.3" touch screen in a plastic case. The board behind the screen is the ZX4D30CE40S-V13. It carries the WT0132P4-A1-N16R32X module, which is an ESP32-P4 rev 3.x with 32 MB of PSRAM, and an ESP32-C5 module for dual-band Wi-Fi.
 
-What ESP-KVM needs is there. The camera connector J2 is a 15-pin 1.0 mm one in Raspberry Pi order. The high-speed USB goes to its own USB-C socket J5, which has the 5.1k CC resistors of a USB device port. The second USB-C socket, J10, is the full-speed port on GPIO 24 and 25. There is a microSD slot.
+The board has what ESP-KVM needs. The camera connector J2 is a 15-pin 1.0 mm one in Raspberry Pi order. The high-speed USB goes to its own USB-C socket J5, which has the 5.1k CC resistors of a USB device port. The second USB-C socket, J10, is the full-speed port on GPIO 24 and 25. There is a microSD slot.
 
 A port would need the Wi-Fi pins and the camera pins. The C5 talks SDIO on GPIO 28 to 34, with its enable on GPIO 28. The camera's I2C is shared with the touch panel on GPIO 14 (SDA) and GPIO 15 (SCL). The camera enable line has a 10k pull-up, and the schematic does not show it on a GPIO. ESP-KVM would not use the screen at first. There is no Ethernet.

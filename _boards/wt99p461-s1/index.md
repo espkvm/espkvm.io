@@ -29,6 +29,6 @@ photo_style: product
 
 The WT99P461-S1 is a large development board built on the WT01P461-S1 module, an ESP32-P4 rev 3.2 with 32 MB of PSRAM and an ESP32-C61. It has 100M Ethernet through an IP101, RS-485, CAN, audio and a microSD slot.
 
-The camera connector J15 is a 15-pin 1.0 mm one, and the schematic shows the Raspberry Pi order: lanes and clock on pins 2 to 9, CAM_IO0 and CAM_IO1 on 11 and 12, I2C on 13 and 14, 3.3 V on 15. Ethernet gives the network, so the C61 is not needed. It talks SPI, which ESP-KVM does not support yet.
+The camera connector J15 is a 15-pin 1.0 mm one, and the schematic shows the Raspberry Pi order: lanes and clock on pins 2 to 9, CAM_IO0 and CAM_IO1 on 11 and 12, I2C on 13 and 14, 3.3 V on 15. The board can use Ethernet for the network, so ESP-KVM does not need the C61. That chip talks SPI, which ESP-KVM does not support yet.
 
-The high-speed USB goes to the USB-A socket J4. A load switch always drives 5 V onto its VBUS, as on the Waveshare NANO. So the lead to the target would be an A-to-A cable with the 5 V wire cut. The USB-C socket J3 is only full speed, and J1 is a USB-UART bridge for flashing. The microSD slot sits on SDMMC slot 1 behind an analog switch on GPIO 33. A port would need the Ethernet PHY pins, the camera I2C pins and that switch.
+The high-speed USB goes to the USB-A socket J4. A load switch always puts 5 V onto its VBUS, as on the Waveshare NANO, so you would connect the target with an A-to-A cable with the 5 V wire cut. The USB-C socket J3 is only full speed, and J1 is a USB-UART bridge for flashing. The microSD slot sits on SDMMC slot 1 behind an analog switch on GPIO 33. A port would need the Ethernet PHY pins, the camera I2C pins and that switch.

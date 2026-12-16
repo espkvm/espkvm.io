@@ -23,13 +23,13 @@ photo: board.webp
 photo_style: product
 ---
 
-The same board as the [PoE model](/boards/sparkfun-p4-poe/), with an ESP32-C5 module for Wi-Fi and no Ethernet. Every pin is read off SparkFun's KiCad files, and the C790 plugs in with its 22-pin ribbon.
+This is the same board as the [PoE model](/boards/sparkfun-p4-poe/), with an ESP32-C5 module for Wi-Fi and no Ethernet. I read every pin off SparkFun's KiCad files, and the C790 plugs in with its 22-pin ribbon.
 
 ## Wiring
 
 - The Type-C marked Serial/JTAG is power, flashing and the log.
 - The Type-C marked OTG is the high-speed USB that goes to the target.
 - The first start opens the setup hotspot, as on any Wi-Fi-only board.
-- The C5 has its own RESET and BOOT buttons. Leave them alone, the device resets the C5 itself.
+- The C5 has its own RESET and BOOT buttons. Leave them alone, because the device resets the C5 itself.
 
-Built from the schematic, not yet run on one.
+I built the image from the schematic and have not run it on this board yet.

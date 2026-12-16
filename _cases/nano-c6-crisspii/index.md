@@ -9,10 +9,7 @@ photo: case.webp
 photo_style: photo
 ---
 
-By [Crisspii](https://github.com/Crisspii), who also sent the NANO fix in 0.48.0.
-Ethernet, USB and HDMI come out of one end, the sides are vented, and there is
-room for a 10 x 10 x 7 mm heatsink. Five M2 x 8 mm pointed screws close it; the
-assembly notes are with the model.
+By [Crisspii](https://github.com/Crisspii), who also sent the NANO fix in 0.48.0. Ethernet, USB and HDMI come out of one end. The sides have vents, and there is room for a 10 x 10 x 7 mm heatsink. 5 M2 x 8 mm pointed screws close the case, and the assembly notes are with the model.
 
-- a version with a status OLED fits the plain case's top, so a printed case can be upgraded;
-- a [10-inch rack mount](/cases/nano-rack-crisspii/) holds one or two of them.
+- A version with a status OLED fits the plain case's top, so you can upgrade a case you have already printed.
+- A [10-inch rack mount](/cases/nano-rack-crisspii/) holds one or two of them.

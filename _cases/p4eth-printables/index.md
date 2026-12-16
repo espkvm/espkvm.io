@@ -9,5 +9,4 @@ photo: case.webp
 photo_style: photo
 ---
 
-It keeps the two boards and the OTG cable to the target tidy. The P4 board is
-held tightly, so take care when you take it out again.
+It holds the 2 boards and the OTG cable to the target. The P4 board sits tightly, so take care when you take it out again.

@@ -20,17 +20,15 @@ photo: board.webp
 photo_style: product
 ---
 
-Both schematics are published, carrier and module, so every pin - even the
-C6's SDIO lines - was read rather than guessed, and all of them land on the
-firmware's defaults.
+VIEWE publishes the schematics of both the carrier and the module, so I could read every pin, even the C6's SDIO lines. All of them match the firmware's defaults.
 
 ## Wiring
 
 - The Type-C marked UART is power, flashing and the log.
-- The other Type-C is the OTG-HS that goes to the target, so that lead is C to A.
-- The Type-A socket is a host port the KVM does not use. VIEWE's README puts the high-speed USB on the Type-A; their own schematic has it on the USB-C, and so does the firmware.
-- PoE is only half wired: the magjack's centre taps reach a 4-pin header, but the module's 5 V has to go back in through the expansion header.
+- The other Type-C is the OTG-HS that goes to the target, so you need a C-to-A cable.
+- The Type-A socket is a host port the KVM does not use. VIEWE's README puts the high-speed USB on the Type-A, but their own schematic has it on the USB-C. The firmware follows the schematic.
+- PoE is only half wired. The Ethernet jack's centre taps reach a 4-pin header, but the module's 5 V has to go back in through the expansion header.
 
-Built from the schematic, not yet run on one.
+I built the image from the schematic and have not run it on this board yet.
 
-Its 40-pin header has the Raspberry Pi layout, with the capture chip's I2C bus on pins 3 and 5, so a "DS3231 for Pi" clock module should plug straight onto pins 1-9 (read from the vendor pinout, not tried on this board).
+Its 40-pin header has the Raspberry Pi layout, with the capture chip's I2C bus on pins 3 and 5, so a "DS3231 for Pi" clock module should plug straight onto pins 1-9. I read this from the vendor pinout and have not tried it on this board.

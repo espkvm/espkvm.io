@@ -1,6 +1,6 @@
 ---
 title: Tools for ESP-KVM
-description: Read a firmware image, decode a panic dump against a release's symbols, and inspect an EDID - in the browser, with nothing uploaded anywhere.
+description: Read a firmware image, decode a panic dump with a release's symbols, check which chip a board has and inspect an EDID. It all runs in your browser.
 canonical: https://espkvm.io/tools/
 og_type: website
 output: tools/index.html
@@ -273,9 +273,8 @@ output: tools/index.html
   <header class="hero">
     <h1>Tools</h1>
     <p class="tagline">
-      The things this project&rsquo;s bug reports keep needing. Everything runs
-      in the browser &mdash; the files you drop are read in the page and are
-      never uploaded anywhere.
+      Tools I often need for ESP-KVM bug reports. Everything runs in your browser.
+      The page reads the files you drop on it and never uploads them.
     </p>
   </header>
 
@@ -288,9 +287,9 @@ output: tools/index.html
       <h2><a href="/serial/">Serial monitor</a></h2>
     </div>
     <p>
-      Read a board&rsquo;s log over USB with no terminal installed, and save it to
-      a file worth attaching to an issue. It only listens, so it cannot disturb
-      the board it is watching, and it takes a pasted log too.
+      Read a board&rsquo;s log over USB without installing a terminal, and save it
+      to a file you can attach to an issue. It only listens and sends nothing to the
+      board. You can also paste a log.
     </p>
     <p>
       <a class="btn btn-sm" href="/serial/">Open the serial monitor</a>
@@ -306,10 +305,11 @@ output: tools/index.html
       <h2>Which chip is on my board?</h2>
     </div>
     <p>
-      Connect the board over USB and press the button: the page asks the chip for its
-      revision, reads the flash chip's size and names the USB bridge, then says which
-      image fits. It is a hint, not a verdict - the marking on the chip is the last
-      word. The board restarts when the reading is done. Chrome or Edge on a desktop.
+      Connect the board over USB and press the button. The page reads the chip
+      revision, the size of the flash chip and the type of USB bridge, then tells
+      you which image fits. Treat the answer as a hint. If the marking on the chip
+      says something else, trust the marking. The board restarts when the reading is
+      done. You need Chrome or Edge on a desktop.
     </p>
     <p><button type="button" class="btn btn-sm" id="bc-btn">Read the board</button></p>
     <div id="bc-out"></div>
@@ -324,11 +324,10 @@ output: tools/index.html
       <h2>What is in this firmware image?</h2>
     </div>
     <p>
-      Drop an <code>espkvm-*.bin</code> &mdash; the plain image or the merged one
-      &mdash; and it will tell you the version it really is, when it was built,
-      and <strong>which silicon it will boot on</strong>. The two ESP32-P4
-      families refuse each other&rsquo;s images, so that last line is usually the
-      answer to &ldquo;why does this board sit in the loader&rdquo;.
+      Drop an <code>espkvm-*.bin</code>, plain or merged, to see its version, when
+      it was built and <strong>which chip revisions it will boot on</strong>. An
+      image for one ESP32-P4 family does not start on the other, so if your board
+      sits in the loader, check this line first.
     </p>
     <label class="drop" id="img-drop">
       <svg class="drop-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -336,7 +335,7 @@ output: tools/index.html
         <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" stroke-linecap="round" />
       </svg>
       <strong>Drop a firmware image here</strong><br />
-      or click to choose one - <code>espkvm-*.bin</code>, plain or merged
+      or click to choose one: <code>espkvm-*.bin</code>, plain or merged
       <input type="file" id="img-file" accept=".bin,application/octet-stream" />
     </label>
     <div id="img-out"></div>
@@ -351,10 +350,10 @@ output: tools/index.html
       <h2>Decode a panic</h2>
     </div>
     <p>
-      Paste a <code>Guru Meditation</code> dump - registers, the stack, whatever
-      the board printed - and give it the symbols for the firmware that was
-      running. Every address that lands in a known function is named, so a reboot
-      becomes a stack.
+      Paste a <code>Guru Meditation</code> dump with everything the board printed,
+      registers and stack included, and load the symbols for the firmware that was
+      running. The page finds the function name for each address it knows, so you
+      can see where the firmware crashed.
     </p>
     <p class="hint">
       Symbols come from the release the board was running:
@@ -394,11 +393,11 @@ output: tools/index.html
       <h2>Read an EDID</h2>
     </div>
     <p>
-      Drop an EDID blob (128 or 256 bytes) or paste it as hex. It lists the modes
-      the block advertises with the pixel clock of each, and marks anything the
-      capture path cannot carry: two MIPI lanes at 972 Mbit/s carrying RGB888
-      stop at about <strong>81 Mpixel/s</strong>, and a mode above that gives a
-      black screen rather than a slower one.
+      An EDID is the list of video modes a monitor offers to a computer. Drop an
+      EDID file (128 or 256 bytes) or paste it as hex. The page lists the modes with
+      the pixel clock of each, and marks those the capture board cannot carry. 2
+      MIPI lanes at 972 Mbit/s with RGB888 stop at about <strong>81
+      Mpixel/s</strong>, and a mode above that gives a black screen.
     </p>
     <label class="drop" id="edid-drop">
       <svg class="drop-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -406,7 +405,7 @@ output: tools/index.html
         <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" stroke-linecap="round" />
       </svg>
       <strong>Drop an EDID here</strong><br />
-      or click to choose a file - 128 or 256 bytes
+      or click to choose a file of 128 or 256 bytes
       <input type="file" id="edid-file" accept=".bin,.edid,application/octet-stream" />
     </label>
     <textarea id="edid-hex" placeholder="...or paste hex: 00 FF FF FF FF FF FF 00 ..."></textarea>
@@ -969,8 +968,8 @@ output: tools/index.html
       note.className = "out hint";
       note.textContent =
         "The build date is the compile time of the app descriptor, which an " +
-        "incremental build does not always refresh. The ELF SHA is the honest " +
-        "identity: it matches the boot banner line by line.";
+        "incremental build does not always refresh. To identify the image, use " +
+        "the ELF SHA: it matches the one in the boot banner.";
       out.appendChild(note);
     });
 

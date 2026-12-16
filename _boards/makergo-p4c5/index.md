@@ -25,8 +25,14 @@ photo: board.webp
 photo_style: product
 ---
 
-Osprey Optoelectronics (brand osptek) makes this base board for two plug-in core boards: one with an ESP32-C6 and one with a dual-band ESP32-C5. Board revision 1.3 takes either. The ESP32-P4 has 32 MB of PSRAM in the package, with 16 MB of flash next to it. The photo shows the C6 version, the base board is the same. It is also sold as the Maker Go ESP32P4C5 core board.
+Osprey Optoelectronics (brand osptek) makes this base board for 2 plug-in core boards: one with an ESP32-C6 and one with a dual-band ESP32-C5. Board revision 1.3 takes either. The ESP32-P4 has 32 MB of PSRAM in the package, with 16 MB of flash next to it. The photo shows the C6 version, which has the same base board. It is also sold as the Maker Go ESP32P4C5 core board.
 
-What fits ESP-KVM: the maker's datasheet says the 15-pin 1.0 mm camera connector on the back is compatible with the Raspberry Pi interface, so the capture board's ribbon should fit. The high-speed USB goes through a TS3USB221 switch to either the USB-C socket or the USB-A socket. The USB-C socket would be the lead to the target, as long as the switch is set to it. The second USB-C socket is a CH343 serial port for flashing.
+From the datasheet, the camera connector and the USB should fit ESP-KVM. The maker's datasheet says the 15-pin 1.0 mm camera connector on the back is compatible with the Raspberry Pi interface, so the capture board's ribbon should fit. The high-speed USB goes through a TS3USB221 switch to either the USB-C socket or the USB-A socket. The USB-C socket would connect to the target, as long as the switch is set to it. The second USB-C socket is a CH343 serial port for flashing.
 
-What is not known: the chip revision of the C5 core board (the C6 core board in the datasheet photo is marked NRW32, rev 1.x), how the C5 is wired to the P4 (SDIO is the usual way, but the datasheet does not say), and which GPIO drives the USB switch. The datasheet names a schematic but the copy I found does not include it. A port needs those pins first.
+I do not know 3 things yet:
+
+- the chip revision of the C5 core board (the C6 core board in the datasheet photo is marked NRW32, rev 1.x)
+- how the C5 is wired to the P4 (SDIO is the usual way, but the datasheet does not say)
+- which GPIO drives the USB switch
+
+The datasheet names a schematic but the copy I found does not include it. I would need those pins before I can make a port.

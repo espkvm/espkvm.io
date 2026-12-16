@@ -23,15 +23,15 @@ photo: board.webp
 photo_style: product
 ---
 
-A 7" 1024x600 touch display board in Waveshare's ESP32-P4-WIFI6-Touch-LCD line. It carries Waveshare's ESP32-P4-Core module (with 32 MB of flash), an ESP32-C6-MINI-1 on SDIO and a microSD slot. The 7B-C is the same board sold with an OV5647 camera.
+This is a 7" 1024x600 touch display board in Waveshare's ESP32-P4-WIFI6-Touch-LCD line. It carries Waveshare's ESP32-P4-Core module (with 32 MB of flash), an ESP32-C6-MINI-1 on SDIO and a microSD slot. The 7B-C is the same board sold with an OV5647 camera.
 
-For ESP-KVM it is the [ESP32-P4-WIFI6](/boards/p4-wifi6/) with a screen: the C6, the card and the capture I2C sit on the same pins, so the image is the WIFI6's with its own name. I made it from the published schematic, and nobody has run it on this board yet. The screen stays dark for now.
+For ESP-KVM it is the [ESP32-P4-WIFI6](/boards/p4-wifi6/) with a screen. The C6, the card and the capture I2C sit on the same pins, so it gets the WIFI6's image under its own name. I made it from the published schematic, and nobody has run it on this board yet. The screen stays dark for now.
 
 ## Wiring
 
 
 - The Type-C marked UART is power, flashing and the log.
-- The P4's high-speed USB is the Type-A socket marked USB-OTG. The board puts 5 V on that socket through a load switch, so the lead to the target is an A-to-A cable with the 5 V wire cut, as on the NANO.
+- The P4's high-speed USB is the Type-A socket marked USB-OTG. The board puts 5 V on that socket through a load switch, so connect the target with an A-to-A cable with the 5 V wire cut, as on the NANO.
 - The camera connector is the 15-pin 1.0 mm one, in the Raspberry Pi order, so the C790's 15-pin ribbon or Waveshare's HDMI to CSI adapter plugs straight in.
 - There is no Ethernet, so the first boot opens the setup hotspot.
 

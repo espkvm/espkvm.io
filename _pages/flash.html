@@ -538,18 +538,19 @@ output: flash/index.html
 
     <div class="wrap">
       <header class="hero">
-        <h1>Flash it from here</h1>
+        <h1>Flash ESP-KVM from the browser</h1>
         <p class="tagline">
           Connect the board over USB and install the firmware from this page.
-          No toolchain, no download, nothing uploaded anywhere &mdash; the image
-          goes from the project&rsquo;s release page straight to your board.
+          You need no toolchain and no download. The image goes from the
+          project&rsquo;s release page straight to your board, and the page uploads
+          nothing.
         </p>
       </header>
 
       <div class="install">
         <div class="no-serial" id="no-serial" hidden>
           <p>
-            <strong>This browser cannot flash a board.</strong> It takes Chrome or Edge
+            <strong>This browser cannot flash a board.</strong> Use Chrome or Edge
             on a computer, with the board on a USB cable. Firefox, Safari and every
             phone or tablet browser cannot reach USB serial devices.
           </p>
@@ -559,7 +560,7 @@ output: flash/index.html
         <div class="step">
           <h2>1. Connect the board</h2>
           <p class="step-text">
-            Use a USB cable that carries data, because some only charge. If the board has two
+            Use a USB cable that carries data, because some only charge. If the board has 2
             USB sockets, take the serial one (often marked UART or Serial/JTAG), not the
             OTG one that goes to the target. Close Arduino IDE, serial monitors and anything
             else that may hold the port.
@@ -575,10 +576,10 @@ output: flash/index.html
             Read the marking on the ESP32-P4 (or on its module&rsquo;s lid): the part
             number ends in <strong>X</strong> on rev 3.x (<strong>ESP32-P4NRW32X</strong>)
             and not on rev 1.x (<strong>ESP32-P4NRW32</strong>). On the chip itself the
-            second character of the manufacturing code says it exactly:
+            second character of the manufacturing code gives the exact revision:
             <strong>E</strong> is rev 1.3. <strong>F</strong>, <strong>G</strong> or
-            <strong>H</strong> is rev 3.0, 3.1 or 3.2. Or press
-            <strong>Check my board</strong> and let the chip say it.
+            <strong>H</strong> is rev 3.0, 3.1 or 3.2. You can also press
+            <strong>Check my board</strong> to read it from the chip.
           </p>
           <div
             class="rev-row"
@@ -598,8 +599,9 @@ output: flash/index.html
           <div class="detect">
             <button type="button" class="btn btn-sm btn-quiet" id="detect-btn">Check my board</button>
             <span class="detect-note">
-              Not sure which one it is? This reads the chip revision and the flash size over
-              USB and marks the boards that do not fit. The board restarts afterwards.
+              Press this if you are not sure which board you have. It reads the chip
+              revision and the flash size over USB and marks the boards that do not
+              fit. The board restarts afterwards.
             </span>
             <div class="detect-out" id="detect-out" hidden></div>
           </div>
@@ -614,8 +616,8 @@ output: flash/index.html
               <button type="button" class="btn btn-sm btn-quiet" id="backup-btn">Back up the flash</button>
               <span class="detect-note">
                 Saves everything on the device's flash to a file on this computer, so you can
-                go back to the firmware it came with. Worth it on a device with signed
-                firmware, like the JetKVM Mini. Takes a few minutes.
+                go back to the firmware it came with. Do it on a device with signed
+                firmware, like the JetKVM Mini. It takes a few minutes.
               </span>
               <div class="detect-out" id="backup-out" hidden></div>
               <progress class="backup-bar" id="backup-bar" max="1" value="0" hidden></progress>
@@ -648,23 +650,23 @@ output: flash/index.html
             or your own build, download the board&rsquo;s
             <code>espkvm-&lt;version&gt;-&lt;board&gt;-merged.bin</code> from
             <a href="https://github.com/espkvm/espkvm/releases" rel="noopener">GitHub releases</a>
-            and pick it here. It has to be the <code>-merged</code> one: the plain
+            and pick it here. Take the <code>-merged</code> file. The plain
             <code>.bin</code> is the over-the-network update and does not start on
             its own.
           </p>
           <p>
-            A backup from Back up the flash goes here too. Writing it back puts the
-            device as it was when you saved it, settings included. That is also the
-            way back to the firmware a device came with, such as JetKVM&rsquo;s on a
-            JetKVM Mini.
+            You can also pick a backup you made with Back up the flash. Writing it
+            back returns the device to the state it was in when you saved it,
+            settings included. Use it to go back to the firmware a device came with,
+            such as JetKVM&rsquo;s on a JetKVM Mini.
           </p>
           <input type="file" id="file-pick" accept=".bin,application/octet-stream" />
           <p class="file-verdict" id="file-verdict" hidden></p>
           <esp-web-install-button id="file-install-btn" hidden>
             <button slot="activate" class="btn">Install this file</button>
             <span slot="unsupported" class="unsupported">
-              This browser cannot talk to serial devices. Chrome or Edge on a
-              desktop can.
+              This browser cannot talk to serial devices. Use Chrome or Edge on a
+              computer.
             </span>
             <span slot="not-allowed" class="unsupported">
               Serial access needs a secure page. Open this over https.
@@ -687,9 +689,9 @@ output: flash/index.html
             <code>/dev/ttyACM0</code>, on Windows a <code>COM</code> port.
           </li>
           <li>
-            Wait about a minute. The whole flash is written &mdash; bootloader,
-            partition table and firmware &mdash; so this also works on a board
-            that has never run anything.
+            Wait about a minute. The page writes the bootloader, the partition table
+            and the firmware, so this also works on a board that has never run
+            anything.
           </li>
           <li>
             Plug in Ethernet and open <code>https://espkvm.local/</code>. Accept
@@ -699,9 +701,8 @@ output: flash/index.html
           <li>
             Optional: turn on <strong>Settings &rarr; System &rarr; Offer firmware
             updates</strong>. It is off by default. With it on, the console tells
-            you when a newer build is out and installs it in one click &mdash; your
-            browser checks, the device itself never goes online. You will not need
-            this cable again unless something goes badly wrong.
+            you when a newer build is out and installs it in one click. Your browser checks and downloads, so the device needs no internet access. You will not
+            need this cable again unless something goes badly wrong.
           </li>
         </ol>
 
@@ -722,29 +723,29 @@ output: flash/index.html
 
         <div class="note">
           <strong>If your board is already running ESP-KVM,</strong> you do not
-          need this page or a cable. In the console, Settings &rarr; System
-          either checks for a newer build and installs it in one click, or takes
-          a <code>.bin</code> you downloaded from the
+          need this page or a cable. Open Settings &rarr; System in the console.
+          There you can check for a newer build and install it in one click, or
+          upload a <code>.bin</code> you downloaded from the
           <a href="https://github.com/espkvm/espkvm/releases">releases page</a>.
-          Either way it writes a spare slot and rolls back if the new image fails
-          to start.
+          Either way the device writes the new image to its spare slot and goes back
+          to the old one if the new one fails to start.
         </div>
 
         <div class="note">
           <strong>A full flash from this page erases everything,</strong>
           including any rescue image you put in the device&rsquo;s flash. That is
-          fine for a first install. On a board you are only updating, the console
-          route above keeps the rescue image (and your settings). Re-upload the
-          rescue image afterwards if you use this page instead.
+          fine for a first install. To update a board and keep the rescue image and
+          your settings, use the console as described above. If you use this page
+          instead, upload the rescue image again afterwards.
         </div>
       </section>
 
       <section>
-        <h2>If the browser will not do it</h2>
+        <h2>Flash from a terminal</h2>
         <p>
-          Web Serial exists in Chrome and Edge on desktop, and nowhere else.
-          On any other browser, or when the page cannot reach the board, esptool
-          does the same from a terminal. It is Espressif&rsquo;s own flashing tool.
+          Only Chrome and Edge on desktop have Web Serial. If you use another
+          browser, or the page cannot reach the board, flash it from a terminal with
+          esptool, Espressif&rsquo;s own flashing tool.
         </p>
         <p>
           First download the file for your board from the
@@ -778,7 +779,7 @@ output: flash/index.html
             <pre tabindex="0"><code>pipx install esptool</code></pre>
             <p>Connect the board and write the file:</p>
             <pre tabindex="0"><code>esptool --chip esp32p4 -b 921600 write-flash 0x0 espkvm-&lt;version&gt;-&lt;board&gt;-merged.bin</code></pre>
-            <p>It needs Python 3.10 or newer. No pipx on Debian or Ubuntu? Run <code>sudo apt install pipx</code>, then <code>pipx ensurepath</code>, and open a new terminal. With several serial devices connected, add the port before <code>write-flash</code>: <code>-p /dev/ttyACM0</code>.</p>
+            <p>It needs Python 3.10 or newer. If Debian or Ubuntu has no pipx, run <code>sudo apt install pipx</code>, then <code>pipx ensurepath</code>, and open a new terminal. With several serial devices connected, add the port before <code>write-flash</code>: <code>-p /dev/ttyACM0</code>.</p>
           </div>
         </div>
         <p>
@@ -788,7 +789,7 @@ output: flash/index.html
         <p class="board-note">
           The installer on this page is
           <a href="https://github.com/esphome/esp-web-tools" rel="noopener">esp-web-tools</a>,
-          bundled here rather than loaded from anywhere.
+          bundled with the page and not loaded from another site.
         </p>
       </section>
     </div>
@@ -855,9 +856,9 @@ output: flash/index.html
       ];
 
       const UNTESTED_NOTE =
-        "Nobody has run this firmware on this board. It was configured from the vendor's schematic: the pins should be right, the image builds and boots in theory, and that is all anyone can promise. It cannot damage the board. At worst the image does not start, and a reflash undoes that. Tell me how it goes either way.";
+        "Nobody has run this firmware on this board. I configured it from the vendor's schematic, so the pins should be right and the image builds and should boot, but I cannot promise more. It cannot damage the board. At worst the image does not start, and you can fix that with a reflash. Tell me how it goes either way.";
       const REV_NOTE =
-        "Cannot read the marking? Pick rev 1.x. A board flashed with the wrong image stays dark until the other one is installed. Nothing is damaged.";
+        "If you cannot read the marking, pick rev 1.x. A board flashed with the wrong image stays dark until the other one is installed. Nothing is damaged.";
 
       // Flash and PSRAM per board from the same catalog, for the hints below.
       const MEMORY = /* catalog:memory */ {};
@@ -1452,7 +1453,7 @@ output: flash/index.html
           if (d.flashMB) fit.push("a board with " + d.flashMB + " MB flash");
           detectOut.textContent =
             mod.describe(d) + ". Suggested: " + (fit.join(", ") || "nothing to go on") +
-            ". Boards that differ are marked. These are hints - if they look wrong, choose by hand.";
+            ". Boards that differ are marked. These are hints. If they look wrong, choose by hand.";
           markCards();
           if (board) {
             rev = d.revFamily || rev;

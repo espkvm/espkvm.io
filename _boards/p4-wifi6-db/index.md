@@ -23,15 +23,12 @@ photo: board.webp
 photo_style: product
 ---
 
-The ESP32-P4-WIFI6 with an ESP32-C5 in place of the C6. Waveshare's pin table
-matches the WIFI6 apart from the co-processor, so the image is the WIFI6's with
-the C5 and the chip revision changed.
+This is the ESP32-P4-WIFI6 with an ESP32-C5 in place of the C6. Waveshare's pin table matches the WIFI6 apart from the co-processor, so the image is the WIFI6's with the C5 and the chip revision changed.
 
 ## Wiring
 
 - USB OTG is on a **4-pin header**, like on the WIFI6, so the target needs a cable from that header to USB-A.
 - The Type-C is power, flashing and the log, through a CH343P.
-- The camera connector is the 22-pin 0.5 mm kind, not the WIFI6's 15-pin. The C790 and C792 have a 22-pin connector on the back and the cable for it in the box.
+- The camera connector is the 22-pin 0.5 mm kind, while the WIFI6 has a 15-pin one. The C790 and C792 have a 22-pin connector on the back and the cable for it in the box.
 
-It has no Ethernet: Wi-Fi is the only way in, and the first boot opens the setup
-hotspot. Tested on one: flashed from the browser, Wi-Fi through the C5, a 1080p30 picture from a C792, keyboard and mouse on the target. Mine is the version with the external FPC antenna.
+It has no Ethernet, so you reach it only over Wi-Fi, and the first boot opens the setup hotspot. I tested one, the version with the external FPC antenna. I flashed it from the browser and used Wi-Fi through the C5, a 1080p30 picture from a C792, and keyboard and mouse on the target.

@@ -4,8 +4,8 @@ family: Waveshare
 kind: device
 status: tested
 order: 60
-role: The device - wireless only
-summary: The PoE board without the wired port. Capture and USB confirmed; Wi-Fi is the only way in.
+role: The device, wireless only
+summary: The PoE board without the wired port, so you reach it only over Wi-Fi. Capture and USB are confirmed.
 description: A narrow ESP32-P4 board with Wi-Fi 6 and no Ethernet. HDMI capture, USB keyboard and mouse work on it with ESP-KVM.
 flasher: p4-wifi6
 capture: c790, c792, waveshare-19137
@@ -22,9 +22,7 @@ photo: board.webp
 photo_style: product
 ---
 
-Contributed by [@nwomn](https://github.com/nwomn), who has one: capture through
-the C790 and the USB keyboard and mouse both work, and the expansion header is
-checked against the board.
+[@nwomn](https://github.com/nwomn) contributed this board and has one. Capture through the C790 and the USB keyboard and mouse work, and the expansion header is checked against the board.
 
 The ESP32-P4-WIFI6-M is the same board with the 2 x 20 pin headers soldered on. Waveshare lists it on the same product page with the same features, so the same image should run on it. Nobody has told me about one yet.
 
@@ -34,8 +32,4 @@ The ESP32-P4-WIFI6-M is the same board with the 2 x 20 pin headers soldered on. 
 
 ## Wi-Fi
 
-Wi-Fi is the only link it has, and it used to stall: the board pulls its SDIO
-lines up through 51k where Espressif ask for 10k, which lost the co-processor's
-data-ready interrupt. Since 0.41.1 the chip's own pull-ups are on for this board,
-and it holds. That is one board and one tester -
-[#27](https://github.com/espkvm/espkvm/issues/27) if yours differs.
+Wi-Fi is the only link it has, and it used to stall. The board pulls its SDIO lines up through 51k where Espressif ask for 10k, and because of that the co-processor's data-ready interrupt got lost. Since 0.41.1 the firmware turns on the chip's own pull-ups for this board, and Wi-Fi holds. One tester has checked this on one board. If yours behaves differently, write in [#27](https://github.com/espkvm/espkvm/issues/27).

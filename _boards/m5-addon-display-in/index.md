@@ -4,8 +4,8 @@ family: M5Stack
 kind: capture
 status: tested
 order: 30
-role: The capture - M5Stack units only
-summary: A Lontium LT6911D and a microSD slot, on a 24-pin flat cable. Fits the Unit PoE-P4 and nothing else.
+role: The capture, M5Stack units only
+summary: A Lontium LT6911D and a microSD slot, on a 24-pin flat cable. It fits only M5Stack's Unit PoE-P4.
 bridge: LT6911D
 spec.Bridge: Lontium LT6911D
 spec.Input: HDMI
@@ -24,19 +24,10 @@ photo: board.webp
 photo_style: product
 ---
 
-Not a TC358743. It plugs onto the 24-pin flat cable on M5Stack's Unit PoE-P4
-and PoE-P4X - not the 15-pin camera cable every other board here uses, so it
-fits none of them and none of them drives it.
+This is not a TC358743 board. It plugs onto the 24-pin flat cable on M5Stack's Unit PoE-P4 and PoE-P4X. The other boards here use a 15-pin or a 22-pin camera cable, so it does not fit them and they cannot drive it.
 
-Give it 720p, or 1080p at 30 Hz: the bridge writes every frame it receives into
-memory, and on the PoE-P4 1080p at 60 Hz leaves little for the encoder. See
-[the PoE-P4 page](/boards/m5-poe-p4/) for the numbers.
+Give it 720p, or 1080p at 30 Hz. The bridge writes every frame it receives into memory, and on the PoE-P4 1080p at 60 Hz leaves little for the encoder. The numbers are on [the PoE-P4 page](/boards/m5-poe-p4/).
 
-The LT6911D cannot tell whether the source is switched on, so after a long "No
-signal" the console offers a Reconnect HDMI button with a countdown.
+The LT6911D cannot tell whether the source is switched on, so after a long "No signal" the console offers a Reconnect HDMI button with a countdown.
 
-No HDMI audio, either, and it cannot be switched on. M5Stack's
-[schematic](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/SCH_UnitPoEP4_display_in_V0.3_SCH_PDF_20260326_2026_03_26_16_04_18.pdf)
-marks every audio pin of the LT6911D as not connected, and a probe of every line
-the add-on reaches the board on found them all still with a laptop playing a
-video into the HDMI input.
+It has no HDMI audio, and you cannot switch it on. M5Stack's [schematic](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1265/SCH_UnitPoEP4_display_in_V0.3_SCH_PDF_20260326_2026_03_26_16_04_18.pdf) marks every audio pin of the LT6911D as not connected. I also probed every line between the add-on and the board while a laptop played a video into the HDMI input, and found no signal on any of them.

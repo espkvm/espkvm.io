@@ -3,7 +3,7 @@ title: Geekworm C790
 kind: capture
 status: tested
 order: 10
-role: The capture - the one this project is built on
+role: The capture board I built ESP-KVM with
 summary: A TC358743 HDMI to camera bridge with both camera connectors, 15-pin and 22-pin, and a ribbon for each. Fits every TC358743 board here.
 bridge: TC358743
 spec.Bridge: Toshiba TC358743
@@ -22,15 +22,13 @@ photo: board.webp
 photo_style: product
 ---
 
-Turns the target's HDMI into a camera stream the ESP32-P4 can read. Any other
-TC358743 capture board should do just as well - the firmware talks to that
-chip, not to the board around it.
+This board turns the target's HDMI into a camera stream that the ESP32-P4 can read. Any other TC358743 capture board should do as well, because the firmware only talks to that chip.
 
 ## Good to know
 
-- **Two connectors.** The wide 15-pin one on the front is the Raspberry Pi 4 kind; the narrow 22-pin one on the back is the Pi 5 / Zero kind. Use the one that matches the board: the P4-ETH takes the 22-pin ribbon, most other boards here the 15-pin one.
+- **2 connectors.** The wide 15-pin one on the front is the Raspberry Pi 4 kind. The narrow 22-pin one on the back is the Pi 5 / Zero kind. Use the one that matches the board: the P4-ETH takes the 22-pin ribbon, most other boards here the 15-pin one.
 
-- **No 1080p60.** Two CSI lanes carrying RGB cannot take more than about 81 megapixels a second, so the EDID offers 1080p at 30 Hz or lower, never a mode that would give a black screen.
-- **HDMI-CEC works.** The board wires the CEC line through to the TC358743, so the console's remote can drive a source that speaks CEC. Tried with a Steam Deck in its dock, a Nintendo Switch and an Android TV box.
-- The HDMI audio comes out as I2S on a separate 5-pin connector by the HDMI socket, not on the ribbon. Geekworm puts a cable in the box. Wire SCK, SD, WFS and GND to the P4 and pick the three pins in Settings -> Audio. Tried on the Function EV.
-- The [C792](/boards/c792/) is the same bridge with a splitter in front, for a target that keeps its own monitor.
+- **No 1080p60.** 2 CSI lanes carrying RGB cannot take more than about 81 megapixels a second. The EDID therefore offers 1080p at 30 Hz or lower, and never a mode that would give a black screen.
+- **HDMI-CEC works.** The board connects the CEC line to the TC358743, so you can use the console's remote to control a source that speaks CEC. I tried it with a Steam Deck in its dock, a Nintendo Switch and an Android TV box.
+- The HDMI audio comes out as I2S on a separate 5-pin connector by the HDMI socket and does not use the ribbon. Geekworm puts a cable in the box. Wire SCK, SD, WFS and GND to the P4 and pick the 3 pins in Settings -> Audio. I tried it on the Function EV.
+- The [C792](/boards/c792/) is the same bridge with a splitter in front. Take it if the target keeps its own monitor.

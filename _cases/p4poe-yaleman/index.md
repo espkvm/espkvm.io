@@ -10,4 +10,4 @@ photo: case.webp
 photo_style: product
 ---
 
-By yaleman. Both boards sit on standoffs on a base plate with the port cutouts in its end wall, and a cover slides over them. It takes heat-set inserts: 2 mm for the HDMI to CSI adapter, 3 mm for the P4 board, and 4 mm for the screws that hold the cover on. The author says inserts up to about 7-8 mm long fit.
+By yaleman. Both boards sit on standoffs on a base plate with the port cutouts in its end wall, and a cover slides over them. You need heat-set inserts: 2 mm for the HDMI to CSI adapter, 3 mm for the P4 board, and 4 mm for the screws that hold the cover on. The author says inserts up to about 7-8 mm long fit.

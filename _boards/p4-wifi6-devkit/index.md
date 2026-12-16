@@ -4,7 +4,7 @@ family: Waveshare
 kind: device
 status: tested
 order: 65
-role: The device - community-tested, PoE
+role: The device, community-tested, PoE
 summary: Ethernet with PoE and Wi-Fi 6 on one board. H.264 at about 23 fps on the v1.2 board with a rev 3.1 chip.
 flasher: p4-wifi6-devkit
 capture: c790, c792, waveshare-19137
@@ -23,17 +23,13 @@ photo: board.webp
 photo_style: product
 ---
 
-A 100M magjack that takes PoE with an add-on module, plus the ESP32-C6. Same pins as the other
-Waveshare boards, so the build is almost the stock one.
+It has a 100M Ethernet jack that takes PoE with an add-on module, plus the ESP32-C6. The pins are the same as on the other Waveshare boards, so the build is almost the stock one.
 
-Confirmed by [@brooklyn5w4g](https://github.com/brooklyn5w4g) on a v1.2 board
-with a rev 3.1 chip, using the rev 3.x image: H.264 at about 23 fps.
+[@brooklyn5w4g](https://github.com/brooklyn5w4g) confirmed it on a v1.2 board with a rev 3.1 chip, using the rev 3.x image: H.264 at about 23 fps.
 
 ## Wiring
 
-A jumper switches the P4's USB between USB-A **port 1**, wired straight to the
-chip, and a hub on ports 2-4. The target goes on port 1, with an A-to-A cable. The board drives 5 V on every USB-A socket, so that cable needs its **5 V wire cut**.
-Waveshare swapped the jumper's labels between board versions:
+A jumper switches the P4's USB between USB-A **port 1**, wired straight to the chip, and a hub on ports 2-4. The target goes on port 1, with an A-to-A cable. The board supplies 5 V on every USB-A socket, so that cable needs its **5 V wire cut**. Waveshare swapped the jumper's labels between board versions:
 
 | Board version | Jumper for port 1 |
 |---|---|
@@ -42,5 +38,5 @@ Waveshare swapped the jumper's labels between board versions:
 
 ## Good to know
 
-- Check the chip revision before flashing: a v1.2 board wants the rev 3.x image.
-- The one report so far could not connect with the browser flasher. If it fails for you too, hold BOOT while clicking Install, and tell me which USB port you used.
+- Check the chip revision before flashing. A v1.2 board needs the rev 3.x image.
+- The one person who reported so far could not connect with the browser flasher. If it fails for you too, hold BOOT while clicking Install, and tell me which USB port you used.

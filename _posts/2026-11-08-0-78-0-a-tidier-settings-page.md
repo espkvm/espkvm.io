@@ -6,7 +6,7 @@ date: 2026-11-08 18:00
 image: /assets/blog/0-78-0-a-tidier-settings-page/hero.webp
 ---
 
-The settings page had grown to 167 settings, and it looked like it. This release changes how they are shown, nothing else. Your saved settings stay as they were.
+The settings page had grown to 167 settings and looked crowded. This release only changes how the page shows them. Your saved settings stay as they were.
 
 ## One line per setting
 
@@ -16,13 +16,13 @@ On a wide window the control now sits to the right of the name, and the first se
 
 ## Fields that do not apply are hidden
 
-A setting that only matters while another one is on stays hidden until it is. The static address hides while DHCP is on, the ATX pins while ATX is off. The same goes for the MQTT, dashcam, notification, netconsole and serial fields.
+If a setting only matters while another one is on, the page hides it until you turn that one on. The static address hides while DHCP is on, and the ATX pins hide while ATX is off. The same goes for the MQTT, dashcam, notification, netconsole and serial fields.
 
 ![ATX off: one line.](/assets/blog/0-78-0-a-tidier-settings-page/atx-off.webp)
 
 ![ATX on: the pins appear.](/assets/blog/0-78-0-a-tidier-settings-page/atx-on.webp)
 
-The device follows the same rule when it checks the pins. A pin that belongs to a switched-off feature does not block another one. When the feature is switched back on, its pins are checked again, so two things still cannot end up on one GPIO.
+The device follows the same rule when it checks the pins. A pin that belongs to a switched-off feature does not block another one. When you switch the feature back on, the device checks its pins again, so 2 things still cannot end up on one GPIO.
 
 A group the board cannot have at all, such as Wi-Fi on a board without it, says so in one line and folds up.
 
@@ -42,7 +42,7 @@ The search box is at the top of the section list, and `/` or Ctrl+F jumps to it.
 
 ![Searching for "gpio".](/assets/blog/0-78-0-a-tidier-settings-page/search.webp)
 
-Changed is a section of its own now, with a count. It lists every setting that differs from the factory value, from all sections. The arrow next to one puts it back.
+Changed is a section of its own now, with a count. It lists every setting that differs from the factory value, from all sections. The arrow next to a setting puts the factory value back.
 
 ![Changed: every setting that is not at its factory value.](/assets/blog/0-78-0-a-tidier-settings-page/changed.webp)
 
