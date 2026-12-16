@@ -36,4 +36,6 @@ H.264 at 23 fps ([#51](https://github.com/espkvm/espkvm/issues/51)).
 
 Waveshare sells it with either chip, and both images are in use: `p4-poe-rev3` on rev 3.x boards and `p4-poe` on rev 1.3 ones.
 
+Not to be mixed up with the [ESP32-P4-WIFI6-DB-POE-ETH](/boards/p4-poe-db/): the same board with an ESP32-C5 and its own image, `p4-poe-db`. That one has `DB` in the name on the silkscreen and a narrow 22-pin camera connector.
+
 Its 40-pin header has the Raspberry Pi layout, with the capture chip's I2C bus on pins 3 and 5, so a "DS3231 for Pi" clock module should plug straight onto pins 1-9 (read from the vendor pinout, not tried on this board).

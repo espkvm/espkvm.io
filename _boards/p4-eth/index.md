@@ -41,7 +41,14 @@ MJPEG at quality 70, rev 1.3 chip:
 | 1280x720 | 45.5 | 16.8 Mbit/s |
 | 1024x768 | 56 | 17.6 Mbit/s |
 
-A still screen costs nothing, since the device skips unchanged frames. H.264 on this chip runs at about 8 fps at 1080p, up to 11 when most of the screen stands still (from 0.91.2), and 17 fps at 720p. An idle desktop takes 170 kbit/s in H.264 against 8.5 Mbit/s in MJPEG, so use H.264 on a slow link and MJPEG for a smoother picture. A rev 3.x chip does 25-27 fps at 1080p.
+A still screen costs nothing, since the device skips unchanged frames. H.264 on this chip runs at 8 fps at 1080p when most of the screen moves and about 12 on a still desktop (0.99.4). At 720p it is 12 and 23. An idle desktop takes 170 kbit/s in H.264 against 8.5 Mbit/s in MJPEG, so use H.264 on a slow link and MJPEG for a smoother picture. A rev 3.x chip does 25-27 fps at 1080p.
+
+The delay from mouse to picture (0.99.3, 2026-12-16):
+
+| Mode | MJPEG | H.264 |
+|---|---|---|
+| 1920x1080 | about 180 ms | about 300 ms |
+| 1280x720 | about 115 ms | about 160 ms |
 
 ## Good to know
 

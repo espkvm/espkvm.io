@@ -154,14 +154,11 @@ output: index.html
         </p>
         <ul>
           <li>
-            <strong>Revision 3.x:</strong> 25&ndash;27&nbsp;fps in H.264 at 1080p. On the
-            Function&nbsp;EV board I measured about 60&nbsp;ms from mouse to picture at
-            1080p50, and 85&nbsp;ms at 1080p30.
+            <strong>Revision 3.x:</strong> 25&ndash;27&nbsp;fps in H.264 at 1080p. The delay from mouse to picture is about 60&nbsp;ms at 1080p50 and 85&nbsp;ms at 1080p30.
           </li>
           <li>
-            <strong>Revision 1.x:</strong> 8&ndash;11&nbsp;fps in H.264 or 20&nbsp;fps in
-            MJPEG at 1080p. On the P4-ETH I
-            measured a delay of about 185&nbsp;ms at 720p, which you will notice.
+            <strong>Revision 1.x:</strong> 20&nbsp;fps in MJPEG or 8&ndash;12&nbsp;fps in H.264
+            at 1080p. The delay in MJPEG is about 180&nbsp;ms at 1080p and 115&nbsp;ms at 720p, which you will notice.
           </li>
         </ul>
         <p>
@@ -624,7 +621,7 @@ output: index.html
             </p>
           </div>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" id="faq-rev">
           <summary>Which chip revision does my board have?</summary>
           <div class="prose">
             <p>
@@ -663,7 +660,7 @@ output: index.html
               You need the revision to pick an image: one built for 1.x does not start on
               3.x, or the other way round. If you pick the wrong one, flash the other. It
               does no damage. Revision 3.x is also much faster at H.264: about 25&nbsp;fps at
-              1080p against 8&ndash;11.
+              1080p against 8&ndash;12.
             </p>
             <p>
               The number in the part name is the PSRAM in megabytes. ESP-KVM needs 32. I have
@@ -968,8 +965,10 @@ output: index.html
       <section id="specs">
         <h2>Measurements</h2>
         <p class="lead">
-          I measured all of this on real boards, at 1080p unless the row says
-          720p. The details are in
+          The speed depends on the revision of the ESP32-P4 chip. I measured revision 3.x on the
+          <a href="/boards/funcev/">Function EV</a> and revision 1.x on the
+          <a href="/boards/p4-eth/">Waveshare ESP32-P4-ETH</a>.
+          <a href="#faq-rev" onclick="document.getElementById('faq-rev').open = true">How to tell which one you have</a>. The details are in
           <a href="https://github.com/espkvm/espkvm/blob/main/docs/HARDWARE-NOTES.md">the hardware notes</a>.
         </p>
 
@@ -978,58 +977,39 @@ output: index.html
             <thead>
               <tr>
                 <th></th>
-                <th>MJPEG</th>
-                <th>H.264</th>
+                <th>Chip revision 3.x</th>
+                <th>Chip revision 1.x</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Frame rate, <a href="/boards/p4-eth/">Waveshare ESP32-P4-ETH</a> (rev&nbsp;v1.3)</td>
-                <td class="num">20 fps</td>
-                <td class="num">8-11 fps</td>
+                <td>Frame rate, 1080p</td>
+                <td class="num">25&ndash;27 fps in H.264</td>
+                <td class="num">20 fps in MJPEG, 8&ndash;12 in H.264</td>
               </tr>
               <tr>
-                <td>Frame rate, <a href="/boards/funcev/">Function EV</a> (rev&nbsp;v3.2)</td>
-                <td class="num">23 fps</td>
-                <td class="num">27 fps (25 at 1080p50)</td>
+                <td>Frame rate, 720p</td>
+                <td class="num">59 fps in H.264</td>
+                <td class="num">37&ndash;45 fps in MJPEG, 12&ndash;23 in H.264</td>
               </tr>
               <tr>
-                <td>Delay from mouse to picture, <a href="/boards/funcev/">Function EV</a></td>
-                <td class="num">~160 ms</td>
-                <td class="num">~60 ms at 1080p50, ~85 ms at 1080p30</td>
+                <td>Delay from mouse to picture, 1080p</td>
+                <td class="num">~60 ms in H.264 (~85 ms at 30 Hz)</td>
+                <td class="num">~180 ms in MJPEG, ~300 in H.264</td>
               </tr>
               <tr>
-                <td>Delay from mouse to picture, <a href="/boards/funcev/">Function EV</a>, 720p</td>
-                <td class="num">&mdash;</td>
-                <td class="num">~40 ms</td>
+                <td>Delay from mouse to picture, 720p</td>
+                <td class="num">~40 ms in H.264</td>
+                <td class="num">~115 ms in MJPEG, ~160 in H.264</td>
               </tr>
               <tr>
-                <td>Delay from mouse to picture, <a href="/boards/p4-eth/">Waveshare ESP32-P4-ETH</a>, 720p</td>
-                <td class="num">&mdash;</td>
-                <td class="num">~185 ms</td>
+                <td>Chip temperature, full load, open air</td>
+                <td class="num">34 &deg;C</td>
+                <td class="num">46 &deg;C</td>
               </tr>
               <tr>
-                <td>Delay from mouse to picture, <a href="/boards/m5-poe-p4/">M5Stack Unit PoE-P4</a>, 720p</td>
-                <td class="num">&mdash;</td>
-                <td class="num">~185 ms</td>
-              </tr>
-              <tr>
-                <td>Idle screen</td>
-                <td class="num">0 kbit/s</td>
-                <td class="num">170 kbit/s</td>
-              </tr>
-              <tr>
-                <td>Screen in motion</td>
-                <td class="num">8.5 Mbit/s</td>
-                <td class="num">~500 kbit/s</td>
-              </tr>
-              <tr>
-                <td>Chip temperature, full load, rev&nbsp;v1.3</td>
-                <td class="num" colspan="2">46 &deg;C in open air</td>
-              </tr>
-              <tr>
-                <td>Chip temperature, full load, rev&nbsp;v3.2</td>
-                <td class="num" colspan="2">34 &deg;C in open air</td>
+                <td>Bandwidth in motion</td>
+                <td class="num" colspan="2">0.5&ndash;2 Mbit/s in H.264, 8.5&ndash;20 in MJPEG</td>
               </tr>
             </tbody>
           </table>
@@ -1037,9 +1017,13 @@ output: index.html
 
         <div class="prose">
           <p style="margin-top: 18px">
-            With the screen in motion, H.264 needs about 500&nbsp;kbit/s and MJPEG
-            8.5&nbsp;Mbit/s. Browsers decode H.264 on secure pages only, so open the
-            console over HTTPS.
+            On revision 3.x use H.264. On revision 1.x MJPEG is smoother and has less
+            delay, and H.264 needs far less bandwidth, so pick H.264 for a slow link. Browsers decode
+            H.264 on secure pages only, so open the console over HTTPS.
+          </p>
+          <p>
+            Where revision 1.x has 2 numbers, the lower one is a video playing on most of
+            the screen and the higher one is a mostly still screen.
           </p>
           <p>
             The delay covers the whole trip: USB, the computer&rsquo;s own screen,
@@ -1047,18 +1031,39 @@ output: index.html
             delay&rdquo; in the Video readout to measure yours.
           </p>
 
-          <h3>Why revision 3.x is faster</h3>
-          <p>
-            The H.264 encoder does not accept RGB. A chip older than revision 3.0 has
-            to convert each frame first, which takes about 104&nbsp;ms of the
-            150&nbsp;ms a 1080p frame costs.
-          </p>
-          <p>
-            Revision 3.x skips the conversion: the captured picture goes into the encoder as it is. H.264 goes from 8&ndash;11&nbsp;fps to
-            <strong>25&ndash;27&nbsp;fps</strong> at 1080p, and to 59&nbsp;fps at 720p.
-            The chip also runs cooler, 34&nbsp;&deg;C against 46&nbsp;&deg;C. More in
-            <a href="https://github.com/espkvm/espkvm/blob/main/docs/HARDWARE-NOTES.md">the hardware notes</a>.
-          </p>
+          <div class="why-rev" id="why-rev3">
+            <h3>Why revision 3.x is faster</h3>
+            <p>
+              <strong>It skips a step.</strong> The H.264 encoder does not accept the
+              RGB picture that revision 1.x captures, so that chip has to convert
+              it first. Revision 3.x captures a format the encoder takes as it is.
+            </p>
+            <div class="why-bars">
+              <div class="why-row">
+                <span class="why-name">Revision 1.x</span>
+                <span class="why-track">
+                  <span class="why-bar why-conv" style="width: 71%">convert 121 ms</span>
+                  <span class="why-bar why-enc" style="width: 29%">encode 49 ms</span>
+                </span>
+              </div>
+              <div class="why-row">
+                <span class="why-name">Revision 3.x</span>
+                <span class="why-track">
+                  <span class="why-bar why-enc" style="width: 21%">36 ms</span>
+                </span>
+              </div>
+            </div>
+            <p class="why-note">
+              Time for 1 frame at 1080p in H.264. For revision 1.x most of the picture was
+              moving (0.99.4). It converts only the parts that changed, so on a still desktop
+              the first step takes about 85 ms.
+            </p>
+            <p>
+              The result at 1080p is 25&ndash;27&nbsp;fps against 8&ndash;12, and the chip
+              runs cooler. More in
+              <a href="https://github.com/espkvm/espkvm/blob/main/docs/HARDWARE-NOTES.md">the hardware notes</a>.
+            </p>
+          </div>
         </div>
       </section>
 
