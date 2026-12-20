@@ -15,6 +15,7 @@ spec.Ports: USB-A (keyboard and mouse), USB-C
 spec.Firmware: ESP-KVM terminal, separate from the KVM's own
 link.ESP-KVM terminal: /terminal/
 link.M5Stack docs: https://docs.m5stack.com/en/core/Tab5
+link.AliExpress: https://s.click.aliexpress.com/e/_c3aErlAz
 photo: module.webp
 photo_style: product
 ---

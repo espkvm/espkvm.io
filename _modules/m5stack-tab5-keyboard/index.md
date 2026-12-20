@@ -14,6 +14,7 @@ spec.Connection: the Tab5's expansion connector, I2C at 0x6D
 spec.Setting: none, found by itself
 link.ESP-KVM terminal: /terminal/
 link.M5Stack product page: https://shop.m5stack.com/products/keyboard-for-tab5
+link.AliExpress: https://s.click.aliexpress.com/e/_c4UH2MZP
 photo: module.webp
 photo_style: product
 ---
