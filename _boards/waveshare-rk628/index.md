@@ -17,6 +17,7 @@ spec.ESP32-P4: rev 3.x; rev 1.x with MJPEG only from 0.91.1 (the chip sends only
 spec.HDMI audio: I2S, wired to the P4 like the C790's; never tried
 spec.HDMI-CEC: through the chip's own controller, if the board wires the pin; never tried
 link.Waveshare product page: https://www.waveshare.com/hdmi-to-csi-adapter-b.htm
+link.AliExpress: https://s.click.aliexpress.com/e/_c3HfCJtq
 photo: board.webp
 photo_style: product
 ---

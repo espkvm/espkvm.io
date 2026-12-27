@@ -18,6 +18,7 @@ spec.Size: 45 x 30 mm
 spec.Measured: 1080p50 H.264 at 25 fps on the Function EV, 1080p MJPEG at 20 fps on the P4-ETH; my own figures on this site are all with this board
 link.Geekworm product page: https://geekworm.com/products/c790
 link.Geekworm wiki page: https://wiki.geekworm.com/C790
+link.AliExpress: https://s.click.aliexpress.com/e/_c3LwKTYc
 photo: board.webp
 photo_style: product
 ---

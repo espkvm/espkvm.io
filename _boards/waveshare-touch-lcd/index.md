@@ -17,6 +17,7 @@ spec.Capture connector: 15-pin 1.0 mm camera connector, Raspberry Pi order
 spec.microSD: yes
 spec.Size: 164 x 97 mm
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-wifi6-touch-lcd-7b.htm
+link.AliExpress: https://s.click.aliexpress.com/e/_c2JZ0PO0
 link.Waveshare docs: https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-7B
 link.Schematic: https://files.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-7B/ESP32-P4-WIFI6-Touch-LCD-7B.pdf
 photo: board.webp

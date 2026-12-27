@@ -18,6 +18,7 @@ spec.Flashing port: USB-C
 spec.Capture connector: 22-pin 0.5 mm camera connector (Pi 5 kind)
 spec.microSD: yes
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-wifi6-db.htm
+link.AliExpress: https://s.click.aliexpress.com/e/_c40coRCU
 link.Waveshare docs: https://docs.waveshare.com/ESP32-P4-WIFI6-DB
 photo: board.webp
 photo_style: product

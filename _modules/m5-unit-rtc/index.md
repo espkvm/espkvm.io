@@ -16,6 +16,7 @@ spec.Battery: built in
 spec.Setting: found by itself, also on the display's Grove bus
 spec.Firmware: 0.61.0 or newer to be found by itself
 link.M5Stack docs: https://docs.m5stack.com/en/unit/Unit_RTC
+link.AliExpress: https://s.click.aliexpress.com/e/_c45Wq4tS
 photo: module.jpg
 photo_style: product
 ---

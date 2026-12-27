@@ -18,6 +18,7 @@ spec.Capture connector: 15-pin Raspberry Pi camera connector
 spec.Measured: about 9 fps of 1080p MJPEG over Wi-Fi (0.56.2)
 link.DFRobot product page: https://www.dfrobot.com/product-2915.html
 link.Kit with an expansion board: https://www.dfrobot.com/product-2950.html
+link.AliExpress: https://s.click.aliexpress.com/e/_c3IIVCvE
 photo: board.webp
 photo_style: product
 ---

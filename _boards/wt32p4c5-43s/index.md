@@ -23,6 +23,7 @@ spec.microSD: yes
 spec.Screen: 4.3" 800x480 RGB, touch
 link.Wireless-Tag product page: https://shop.wireless-tag.com/products/4-3-inch-dual-chip-esp32-p4-and-esp-32-c5-wi-fi6-touch-lcd-screen-wt32p4c5-43s-800x480-resolution-dual-band-esp32-display
 link.Schematic: https://github.com/smartpanle/ZX4D30CE40S_V13/blob/master/doc/ZX4D30CE40S-V13.pdf
+link.AliExpress: https://s.click.aliexpress.com/e/_c2yaafjE
 photo: board.webp
 photo_style: product
 ---

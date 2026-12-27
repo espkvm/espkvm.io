@@ -18,6 +18,7 @@ spec.Size: 56 x 56 mm
 spec.Measured: 1080p30 picture on the ESP32-P4-WIFI6-DB, with no monitor on VIDEO-OUT
 link.Geekworm product page: https://geekworm.com/products/c792
 link.Geekworm wiki page: https://wiki.geekworm.com/C792
+link.AliExpress: https://s.click.aliexpress.com/e/_c420qzBw
 photo: board.webp
 photo_style: product
 ---

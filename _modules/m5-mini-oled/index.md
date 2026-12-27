@@ -11,6 +11,7 @@ boards: m5-poe-p4
 spec.Controller: SSD1315, 72x40
 spec.Connector: Grove (HY2.0-4P), cable in the box
 spec.Setting: Settings → Display
+link.AliExpress: https://s.click.aliexpress.com/e/_c2xfUAtK
 photo: module.webp
 photo_style: product
 ---

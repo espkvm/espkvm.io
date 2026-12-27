@@ -17,6 +17,7 @@ spec.To the target: USB-A (A-to-A cable, 5 V wire cut)
 spec.Flashing port: USB-C
 spec.Capture connector: 15-pin Raspberry Pi camera connector
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-nano.htm
+link.AliExpress: https://s.click.aliexpress.com/e/_c4p5F1UM
 photo: board.jpg
 photo_style: product
 ---

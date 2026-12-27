@@ -15,6 +15,7 @@ spec.Connector: two Grove (HY2.0-4P), linked, so the bus passes on
 spec.Setting: Settings → Display → "SSD1309 128x64"
 spec.Firmware: 0.61.0 or newer
 link.M5Stack docs: https://docs.m5stack.com/en/unit/Glass2%20Unit
+link.AliExpress: https://s.click.aliexpress.com/e/_c2wvSerW
 photo: module.webp
 photo_style: product
 ---

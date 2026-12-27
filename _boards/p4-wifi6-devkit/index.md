@@ -18,6 +18,7 @@ spec.Capture connector: 15-pin Raspberry Pi camera connector
 spec.microSD: yes
 spec.Measured: H.264 at about 23 fps (rev 3.1)
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-wifi6-dev-kit.htm
+link.AliExpress: https://s.click.aliexpress.com/e/_c4njobsU
 link.Waveshare FAQ: https://docs.waveshare.com/ESP32-P4-WIFI6-DEV-KIT/FAQ
 photo: board.webp
 photo_style: product

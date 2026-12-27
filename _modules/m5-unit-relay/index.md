@@ -13,6 +13,7 @@ spec.Contacts: COM, NO, NC; 3 A at 30 V DC
 spec.Wiring: the yellow Grove wire to a free GPIO; COM and NO across the switch pins
 spec.Setting: Settings → Power → ATX wiring
 link.M5Stack docs: https://docs.m5stack.com/en/unit/relay
+link.AliExpress: https://s.click.aliexpress.com/e/_c3wFPJRw
 photo: module.webp
 photo_style: product
 ---

@@ -17,6 +17,7 @@ spec.Flashing port: USB-C
 spec.Capture connector: 22-pin 0.5 mm camera connector (the Pi 5 / Zero kind)
 spec.microSD: yes
 link.Waveshare product page: https://www.waveshare.com/esp32-p4-eth.htm
+link.AliExpress: https://s.click.aliexpress.com/e/_c4NuC4rA
 spec.Measured: 1080p MJPEG 20 fps; 720p 45 fps
 photo: board.webp
 photo_style: product

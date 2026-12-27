@@ -17,6 +17,7 @@ spec.Size: 45 x 30 mm
 spec.HDMI-CEC: same chip as the C790; not tried on this board
 spec.Measured: 1080p H.264 at 23 fps on the WIFI6-POE-ETH
 link.Waveshare product page: https://www.waveshare.com/hdmi-to-csi-adapter.htm
+link.AliExpress: https://s.click.aliexpress.com/e/_c4TkXX1m
 link.Waveshare wiki page: https://www.waveshare.com/wiki/HDMI_to_CSI_Adapter
 photo: board.webp
 photo_style: product

@@ -14,6 +14,7 @@ spec.Wiring: the yellow Grove wire to a free GPIO; pressed reads low
 spec.Setting: Settings → Power → Button on the box
 spec.Firmware: 0.61.0 or newer
 link.M5Stack docs: https://docs.m5stack.com/en/unit/button
+link.AliExpress: https://s.click.aliexpress.com/e/_c3NiWPfS
 photo: module.webp
 photo_style: product
 ---
