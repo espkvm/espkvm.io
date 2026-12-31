@@ -12,7 +12,7 @@ output: index.html
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "ESP-KVM",
-        "description": "An open-source IP-KVM built from an ESP32-P4 and a TC358743 HDMI bridge. It captures a target machine's HDMI, presents itself to that machine as a USB keyboard and mouse, and serves both to a browser over HTTPS - enough to reach a machine with no working OS.",
+        "description": "An open-source IP-KVM built from an ESP32-P4 and an HDMI capture bridge. It captures a target machine's HDMI, presents itself to that machine as a USB keyboard and mouse, and serves both to a browser over HTTPS. That is enough to reach a machine with no working OS.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "ESP32-P4 firmware; browser-based console",
         "url": "https://espkvm.io/",
@@ -1129,7 +1129,7 @@ output: index.html
           </li>
           <li class="tl-now">
             <span class="tl-when">Now</span>
-            <p>About 155 releases since July, 22 devices, 14 of them tested. <a href="https://github.com/espkvm/espkvm/blob/main/CHANGELOG.md">Every change</a>.</p>
+            <p>166 releases since July, 24 devices, 14 of them tested. <a href="https://github.com/espkvm/espkvm/blob/main/CHANGELOG.md">Every change</a>.</p>
           </li>
           <li class="tl-next">
             <span class="tl-when">Next</span>
@@ -1175,7 +1175,7 @@ output: index.html
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
-                <td>Firmware updates over the network, with rollback</td>
+                <td>Firmware updates over the network, signed, with rollback</td>
                 <td class="yes"><span class="st st-ok">Works</span></td>
               </tr>
               <tr>
@@ -1290,8 +1290,9 @@ output: index.html
         <p class="note" style="margin-top: 18px">
           <strong>Do not open it to the public internet.</strong> Whoever gets into
           it controls your computer&rsquo;s keyboard. It has a login and TLS, and I
-          have reviewed the code for security myself. No outside auditor has. I
-          have not added secure boot or signed updates yet. Keep it on a network
+          have reviewed the code for security myself. No outside auditor has. The
+          device checks the signature of every release it installs, but secure
+          boot is off. Keep it on a network
           you trust, or reach it over WireGuard or Tailscale.
         </p>
       </section>

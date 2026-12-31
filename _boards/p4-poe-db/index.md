@@ -24,7 +24,7 @@ The [ESP32-P4-WIFI6-POE-ETH](/boards/p4-poe/) with an ESP32-C5 in place of the C
 
 ## Which board do I have?
 
-The two look almost the same, and each needs its own image:
+The 2 boards look almost the same, and each needs its own image:
 
 - **This board** says `ESP32-P4-WIFI6-DB-POE-ETH` on the silkscreen. Its camera connector is the narrow 22-pin one. Image: `p4-poe-db`.
 - **The [PoE board](/boards/p4-poe/)** says `ESP32-P4-WIFI6-POE-ETH`, with no `DB`. Its camera connector is the wide 15-pin one. Image: `p4-poe` or `p4-poe-rev3`.

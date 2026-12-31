@@ -252,12 +252,13 @@ output: features/index.html
         <tr><td>Your own certificate</td><td>Use one from an internal CA or any other. Add it in Settings or with <code>PUT /api/v1/tls/cert</code> from a renewal hook.</td></tr>
         <tr><td>Login and two-factor sign-in</td><td>You sign in with a password, and you can add a TOTP app with 8 recovery codes.</td></tr>
         <tr><td>Your own USB and monitor names <span class="tag tag-new">new</span></td><td>The target can see a plain USB device and a plain monitor instead of ESP-KVM, or the names and IDs you type in.</td></tr>
+        <tr><td>Signed updates <span class="tag tag-new">new</span></td><td>Before it installs a release, the device checks the project's signature with a key built into it, and refuses an image that does not match. Your own builds still install from a file or over USB.</td></tr>
         <tr><td>Password reset by hand</td><td>Hold the board button after a reset to clear a lost password and the second factor. You do not need to reflash.</td></tr>
       </table>
     </div>
     <p>
-      Do not put it on the public internet, because secure boot and signed updates
-      are not on. Reach it over a VPN.
+      Do not put it on the public internet, because secure boot is not on. Reach
+      it over a VPN.
     </p>
   </section>
 
@@ -272,7 +273,7 @@ output: features/index.html
         <tr><td>A clock that survives a restart</td><td>Optional: a DS3231 or a similar chip on the capture board's I2C bus. The device finds it by itself.</td></tr>
         <tr><td>A status display</td><td>Optional: an I2C OLED or a round GC9A01 that shows the address, the link and the capture.</td></tr>
         <tr><td>A 7-inch touch screen <span class="tag tag-new">new</span></td><td>Optional, on the DSI connector. It shows the device's state and the target's picture, which works as a touchpad. It also has an on-screen keyboard and buttons for power, reset and the KVM switch.</td></tr>
-        <tr><td>The console in your language <span class="tag tag-new">new</span></td><td>Each browser picks its own language, and the device can keep one for all of them, sign-in page included. Belarusian and Lithuanian so far. You can add another in the demo, see <a href="/translations/">translations</a>.</td></tr>
+        <tr><td>The console in your language <span class="tag tag-new">new</span></td><td>Each browser picks its own language, and the device can keep one for all of them, sign-in page included. Belarusian, Chinese (Simplified and Traditional), Lithuanian and Russian so far. You can add another in the demo, see <a href="/translations/">translations</a>.</td></tr>
         <tr><td>Diagnostics and a live log</td><td>See memory, temperatures, the network, the capture and the device's own log live.</td></tr>
       </table>
     </div>

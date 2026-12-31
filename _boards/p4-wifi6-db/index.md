@@ -11,7 +11,7 @@ capture: c790, c792, waveshare-19137
 spec.Chip: ESP32-P4NRW32X, rev 3.x
 spec.Memory: 32 MB PSRAM, 32 MB flash
 spec.Size: 70 x 21 mm, 76 mm with the PCB antenna
-spec.Antenna: two versions, a PCB antenna on the board or an external FPC one on a cable; tested with the FPC one
+spec.Antenna: 2 versions, a PCB antenna on the board or an external FPC one on a cable; tested with the FPC one
 spec.Network: dual-band Wi-Fi 6 (ESP32-C5) only
 spec.To the target: USB OTG on a 4-pin header
 spec.Flashing port: USB-C

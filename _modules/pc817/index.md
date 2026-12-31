@@ -3,7 +3,7 @@ title: PC817 optocoupler module
 tile_maker: PC817
 tile_model: Two-channel optocoupler
 kind: control
-status: untested
+status: tested
 order: 5
 role: Power control (optional)
 chip: Optocoupler
@@ -32,4 +32,3 @@ The case's power button is a switch across 2 pins of the motherboard's front-pan
 
 - The LED side gets only the motherboard's LED current. With the stock input resistor (about 1 kohm) it can read weakly. If the power state jumps around, change that resistor to 220-330 ohm.
 - You can leave this out. Everything else still works, and the console hides the power buttons.
-- I have not tried this on the bench yet. The wiring is from the parts' datasheets.

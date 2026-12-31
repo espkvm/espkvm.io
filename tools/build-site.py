@@ -1403,7 +1403,7 @@ def fill_catalog(body, catalog):
     # A module the page imports carries a hash of its content, so a browser that
     # cached the old one takes the new one after a change.
     import hashlib
-    for js in ("board-check.js",):
+    for js in ("board-check.js", "flashbackup.js"):
         with open(os.path.join(ROOT, "assets", "js", js), "rb") as fh:
             tag = hashlib.sha256(fh.read()).hexdigest()[:10]
         body = body.replace('"/assets/js/%s"' % js, '"/assets/js/%s?v=%s"' % (js, tag))

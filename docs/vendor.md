@@ -27,28 +27,32 @@ npx esbuild entry.js --bundle --format=esm --minify --target=es2020 --outfile=fl
 ```
 
 `assets/js/chipinfo.js` is [esptool-js](https://github.com/espressif/esptool-js)
-0.7.0, Apache-2.0, copyright Espressif Systems, bundled with one small entry of
+0.8.1, Apache-2.0, copyright Espressif Systems, bundled with one small entry of
 ours that reads the chip revision, the flash ID and a few eFuse fields
 (`identify(port)`). The flasher stubs are left out: reading needs only the ROM
-loader, and without them the file is 160 KB instead of 300. It is loaded only
+loader, and without them the file is 170 KB instead of 300. It is loaded only
 when someone presses "Check my board" on the flasher or "Read the board" on the
-tools page; `assets/js/board-check.js` (ours) wraps it. Rebuild it with:
+tools page. `assets/js/board-check.js` (ours) wraps it. Do not go below
+0.8.0 here or in `flashbackup.js`: older versions never restart the board after. Rebuild it with:
 
 ```sh
-npm init -y && npm i esptool-js@0.7.0 esbuild
+npm init -y && npm i esptool-js@0.8.1 esbuild
 # entry.js and build.mjs are in tools/chipinfo/
-node build.mjs   # esbuild with a plugin that swaps stub_flasher/*.json for {}
+node build.mjs   # esbuild with a plugin that swaps esp-flasher-stub/*.json for {}
 ```
 
 
-`assets/js/flashbackup.js` is the same esptool-js 0.7.0 with one entry of ours
-(`backupFlash(port)`, in `tools/flashbackup/`) that reads the whole flash to a
-file. It needs esptool-js's flasher stub, so the ESP32-P4 stubs are kept and
-every other chip's is left out. It is loaded only when someone presses "Back up
-the flash" on the flasher. Rebuild it with:
+`assets/js/flashbackup.js` is the same esptool-js 0.8.1 with an entry of ours in
+`tools/flashbackup/`: `backupFlash(port)` reads the whole flash to a file, and
+`updateApp(port, getApp)` writes a new app to the spare slot and points otadata
+at it, keeping the settings (the layout logic is in `ota.js`, tested with
+`node --test tools/flashbackup/test/ota.test.mjs`). Both need esptool-js's
+flasher stub, so the ESP32-P4 stubs are kept and every other chip's is left out.
+It is loaded only when someone presses "Back up the flash" or "Update, keep
+settings" on the flasher. Rebuild it with:
 
 ```sh
-npm init -y && npm i esptool-js@0.7.0 esbuild
+npm init -y && npm i esptool-js@0.8.1 esbuild
 # entry.js and build.mjs are in tools/flashbackup/
 node build.mjs
 ```

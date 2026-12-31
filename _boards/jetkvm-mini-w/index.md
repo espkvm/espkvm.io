@@ -40,7 +40,7 @@ JetKVM's own firmware for the Mini W does not have these:
 - Recordings, screenshots and a dashcam on the microSD card.
 - Runbooks: steps that type, wait for text on the screen and press keys, by hand or on a schedule.
 - Reading the text off a BIOS or console screen, for runbooks and alerts.
-- Alerts to Telegram, ntfy, Discord, email or a browser push.
+- Alerts to Telegram, ntfy, a webhook or a browser push.
 - WireGuard next to Tailscale.
 - Two-factor sign-in with an authenticator app.
 

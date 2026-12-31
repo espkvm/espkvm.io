@@ -12,7 +12,7 @@ link.How notifications work: https://github.com/espkvm/espkvm/blob/main/docs/NOT
 link.Try the console: https://demo.espkvm.io/
 ---
 
-A webhook is the channel for everything that is not Telegram or a browser. The device sends a `POST` with a short JSON body to the URL you give it, and whatever answers there decides what to do next. Notifications are off by default.
+A webhook is the channel for everything that is not Telegram, ntfy or a browser. The device sends a `POST` with a short JSON body to the URL you give it, and whatever answers there decides what to do next. Notifications are off by default.
 
 ## What it sends
 

@@ -49,7 +49,7 @@ JetKVM's own firmware for the Mini does not have these:
 - Recordings, screenshots and a dashcam on the microSD card.
 - Runbooks: steps that type, wait for text on the screen and press keys, by hand or on a schedule.
 - Reading the text off a BIOS or console screen, for runbooks and alerts.
-- Alerts to Telegram, ntfy, Discord, email or a browser push.
+- Alerts to Telegram, ntfy, a webhook or a browser push.
 - WireGuard next to Tailscale.
 - Two-factor sign-in with an authenticator app.
 
@@ -87,7 +87,7 @@ Yes. Write your backup or JetKVM's recovery image to it, as described above.
 
 ## Mini and Mini W
 
-The two differ in the network. The Mini has 100M Ethernet. The [Mini W](/boards/jetkvm-mini-w/) has an ESP32-C5 for Wi-Fi 6 on 2.4 and 5 GHz in its place.
+The 2 models differ only in the network. The Mini has 100M Ethernet. The [Mini W](/boards/jetkvm-mini-w/) has an ESP32-C5 for Wi-Fi 6 on 2.4 and 5 GHz in its place.
 
 The [comparison page](/compare/) shows ESP-KVM next to the JetKVM Mini and other KVMs.
 

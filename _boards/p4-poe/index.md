@@ -23,13 +23,9 @@ photo: board.jpg
 photo_style: product
 ---
 
-One cable to a KVM in a rack instead of two. The same IP101 Ethernet, microSD
-wiring and ESP32-C6 as the other Waveshare boards, and a full-size USB-A port
-for the target.
+One cable to a KVM in a rack instead of 2. It has the same IP101 Ethernet, microSD wiring and ESP32-C6 as the other Waveshare boards, and a full-size USB-A port for the target.
 
-Confirmed by [@deltorek112](https://github.com/deltorek112) on rev 3.x silicon
-with the `p4-poe-rev3` image, through Waveshare's HDMI to CSI adapter: 1080p over
-H.264 at 23 fps ([#51](https://github.com/espkvm/espkvm/issues/51)).
+Confirmed by [@deltorek112](https://github.com/deltorek112) on rev 3.x silicon with the `p4-poe-rev3` image, through Waveshare's HDMI to CSI adapter: 1080p over H.264 at 23 fps ([#51](https://github.com/espkvm/espkvm/issues/51)).
 
 [@dangamboa](https://github.com/dangamboa) runs one too, with the same image and adapter ([#54](https://github.com/orgs/espkvm/discussions/54)). The browser flasher could not connect to that board, and espconnect flashed it.
 

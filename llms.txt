@@ -9,13 +9,13 @@
 Key facts:
 
 - Hardware: an ESP32-P4 plus a TC358743 HDMI-to-MIPI-CSI-2 bridge. Reference build
-  is a Waveshare ESP32-P4-ETH with a Geekworm C790; fourteen other P4 boards have
+  is a Waveshare ESP32-P4-ETH with a Geekworm C790. 23 other boards have
   their own images, among them the Espressif ESP32-P4 Function EV Board. The one
   exception to the bridge is the M5Stack Unit PoE-P4, whose Add-on Display In
   carries a Lontium LT6911D instead - that add-on fits M5Stack's own units and
   nothing else.
 - Video: follows the target's resolution automatically (a 640x480 BIOS through a
-  1080p desktop); MJPEG or hardware H.264.
+  1080p desktop). MJPEG or hardware H.264.
 - Input: a composite USB HID device - keyboard, absolute and relative pointer,
   media keys.
 - Text screens can be read back as characters: a BIOS, a boot loader or a console
@@ -27,17 +27,17 @@ Key facts:
   (`no boot device`, `kernel panic`) and it raises an alert, in its log and in
   Home Assistant, when one appears. Off by default.
 - Runbooks: a script of keys to send and phrases to wait for (`wait Press F2`,
-  `key f2`), run on the device itself so it carries on with the browser closed;
-  each one is a button in Home Assistant. Macros are the same language without
+  `key f2`), run on the device itself so it carries on with the browser closed.
+  Each one is a button in Home Assistant. Macros are the same language without
   the waits, played by the console. The language: https://espkvm.io/scripts/
 - ESP-KVM Tools (espkvm-tools), an optional program for the target (Linux, Windows, macOS),
   talks to the device over the USB cable: the machine's name and addresses,
   the clipboard both ways, a clean shutdown. Reading the clipboard and power
   are allowed only by flags on the target. https://espkvm.io/espkvm-tools/
-- A scheduler: five-field cron lines that fire an action on the device on a
+- A scheduler: 5-field cron lines that fire an action on the device on a
   timetable - Wake-on-LAN, an ATX button, a runbook, or a restart, and recording
   or a timelapse. The device sets its clock over SNTP (a LAN time server works
-  with no internet) or takes the browser's time when you sign in; the time zone
+  with no internet) or takes the browser's time when you sign in. The time zone
   is picked from a list of cities in Settings.
 - A KVM switch in front of several machines: one GPIO to the switch's select
   button (the device counts the presses), or a TESmart switch over the network
@@ -48,7 +48,7 @@ Key facts:
   version, on or in standby) and gives a remote for it - arrows, OK, Back,
   volume, playback keys, standby and wake. Also in the API, in runbooks
   (`hdmi standby`, `hdmi key up`) and in Home Assistant. TV boxes, consoles
-  and a Raspberry Pi speak CEC; ordinary PCs do not.
+  and a Raspberry Pi speak CEC. Ordinary PCs do not.
 - Notifications: when a watched phrase appears, the screen goes blank, a
   dashcam clip is saved or the Tailscale key is about to run out, the device
   sends a message to Telegram (with a screenshot), to a webhook as JSON, to
@@ -58,15 +58,15 @@ Key facts:
   WebDAV folder (Nextcloud, ownCloud, a Synology or QNAP share), by hand or as
   soon as they are saved. Files wait on the card while the server is down.
 - Pasting text types it out as keystrokes, so it follows the target's keyboard
-  layout: US English, Russian, Czech, Ukrainian and Lithuanian. A character the
+  layout, 21 of them, dead keys included. A character the
   layout cannot type is reported rather than guessed at.
 - Recording: a button writes the screen to the device's own microSD card as H.264
   in .ts files - the same stream the viewers get, so nothing is encoded twice -
   and another saves a JPEG. A dashcam keeps the last minutes of the screen (in
   PSRAM, or on the card on boards short of it) and saves them as an MP4 with a
   chapter per event when the screen stays one flat colour, a watched phrase
-  appears, the target's power LED goes off, or the operator asks; with
-  notifications on the clip goes to Telegram as a video. Keystrokes can be
+  appears, the target's power LED goes off, or the operator asks. With
+  notifications on, the clip goes to Telegram as a video. Keystrokes can be
   written into a .srt beside the video, masked as dots by default. A timelapse
   keeps one frame every few seconds and plays back at 25 fps. Recordings play in
   the console, streamed from the card, and what the screen said during a
@@ -75,7 +75,7 @@ Key facts:
 - Virtual media: boot the target from a disk image on a microSD card, a small
   image in the device's own flash, an image on a web server (HTTP Range requests,
   nothing copied to the card) or a file on the computer the console is open on.
-- Networking: Ethernet, or WiFi on boards with an ESP32-C6 (the Function EV Board) -
+- Networking: Ethernet, or WiFi on boards with an ESP32-C6 or C5 (the Function EV Board, the JetKVM Mini W) -
   station or the device's own access point. On boards with both, "Auto" keeps WiFi as
   the backup for the cable and switches both ways on its own. A rescue hotspot and
   a captive portal keep a device reachable, and set up from a phone, when its network
@@ -106,7 +106,7 @@ Key facts:
 
 - [Website](https://espkvm.io/)
 - [Flash from the browser](https://espkvm.io/flash/)
-- [Supported boards, rated for an IP-KVM out of five, with capture boards and cases](https://espkvm.io/boards/)
+- [Supported boards, rated for an IP-KVM out of 5, with capture boards and cases](https://espkvm.io/boards/)
 - [Every ESP32-P4 board, supported or not, and why some cannot work](https://espkvm.io/boards/all/)
 - [JetKVM Mini and Mini W: custom firmware, tested on a real Mini](https://espkvm.io/boards/jetkvm-mini/)
 - [Integrations: Home Assistant, MQTT, Tailscale, WireGuard, Telegram, Web Push, ntfy, webhook, WebDAV](https://espkvm.io/integrations/)

@@ -202,6 +202,12 @@ output: flash/index.html
       .port-hint {
         margin: 0;
       }
+      .before-connect {
+        margin: 0;
+        padding-left: 1.2em;
+        color: var(--muted);
+        font-size: 0.9em;
+      }
       .port-hint[hidden] {
         display: none;
       }
@@ -429,6 +435,12 @@ output: flash/index.html
         color: var(--accent);
         text-align: center;
       }
+      .update-keep {
+        width: 100%;
+      }
+      .update-keep[hidden] {
+        display: none;
+      }
       .backup-box .detect {
         margin-top: 10px;
       }
@@ -552,7 +564,7 @@ output: flash/index.html
           <p>
             <strong>This browser cannot flash a board.</strong> Use Chrome or Edge
             on a computer, with the board on a USB cable. Firefox, Safari and every
-            phone or tablet browser cannot reach USB serial devices.
+            browser on iOS cannot reach USB serial devices.
           </p>
           <button type="button" class="btn btn-sm" id="copy-link">Copy the link to open it there</button>
           <span class="detect-note" id="copy-out"></span>
@@ -623,6 +635,11 @@ output: flash/index.html
               <progress class="backup-bar" id="backup-bar" max="1" value="0" hidden></progress>
             </div>
           </details>
+          <ul class="before-connect">
+            <li>Plug the cable into the board's flashing port. Pick your board and its name shows up above.</li>
+            <li>Use a data cable. Some cables only charge, and then no port shows up.</li>
+            <li>Close Arduino IDE, idf.py monitor, PuTTY or any other program that may hold the port.</li>
+          </ul>
           <esp-web-install-button id="install">
             <button slot="activate" class="btn" id="install-btn" disabled>Choose your board</button>
             <span slot="unsupported" class="unsupported">
@@ -633,6 +650,17 @@ output: flash/index.html
               Serial access needs a secure page. Open this over https.
             </span>
           </esp-web-install-button>
+          <div class="detect update-keep" id="update-keep" hidden>
+            <button type="button" class="btn btn-sm btn-quiet" id="update-btn">Update, keep settings</button>
+            <span class="detect-note">
+              For a device that already runs ESP-KVM. It writes only the new version, to the
+              spare slot, the way the console's own update does. Settings, the rescue image and
+              the files on the device stay. If the new version does not start, the device goes
+              back to the old one.
+            </span>
+            <div class="detect-out" id="update-out" hidden></div>
+            <progress class="backup-bar" id="update-bar" max="1" value="0" hidden></progress>
+          </div>
           <p class="board-note" id="board-note"></p>
           <div class="board-note warn" id="flash-result" hidden></div>
         </div>
@@ -735,15 +763,15 @@ output: flash/index.html
           <strong>A full flash from this page erases everything,</strong>
           including any rescue image you put in the device&rsquo;s flash. That is
           fine for a first install. To update a board and keep the rescue image and
-          your settings, use the console as described above. If you use this page
-          instead, upload the rescue image again afterwards.
+          your settings, use the console as described above, or Update, keep settings
+          on this page.
         </div>
       </section>
 
       <section>
         <h2>Flash from a terminal</h2>
         <p>
-          Only Chrome and Edge on desktop have Web Serial. If you use another
+          Web Serial is in Chrome and Edge, not in Firefox or Safari. If you use another
           browser, or the page cannot reach the board, flash it from a terminal with
           esptool, Espressif&rsquo;s own flashing tool.
         </p>
@@ -889,6 +917,7 @@ output: flash/index.html
 
       const installBtn = document.getElementById("install-btn");
       const portHint = document.getElementById("port-hint");
+      const updateBox = document.getElementById("update-keep");
       const bar = document.getElementById("flash-bar");
       const barBtn = document.getElementById("flash-bar-btn");
       // A warning sits beside Install: go there, do not install past it.
@@ -940,6 +969,7 @@ output: flash/index.html
         note.classList.toggle("warn", !!board.untested || !!board.note);
         installBtn.disabled = false;
         installBtn.textContent = "Install ESP-KVM";
+        updateBox.hidden = !("serial" in navigator);
         portHint.textContent = flashPort() ? "Flashing port on this board: " + flashPort() + "." : "";
         portHint.hidden = !flashPort();
         drawBar();
@@ -1514,6 +1544,80 @@ output: flash/index.html
           portFor = "install";
           backupBtn.disabled = false;
           backupBar.hidden = true;
+        }
+      });
+
+      // Update in place: the device reads its chip revision, the page fetches the
+      // plain app the console's update check uses (firmware/ next to flash/) and
+      // checks it against the published SHA-256 before anything is written.
+      const updateBtn = document.getElementById("update-btn");
+      const updateOut = document.getElementById("update-out");
+      const updateBar = document.getElementById("update-bar");
+      const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const fetchApp = async (major) => {
+        const flashManifest =
+          (major >= 3 && board.manifestRev3) || board.manifest || board.manifestRev3;
+        const url = flashManifest.replace("/flash/", "/firmware/");
+        const res = await fetch(url, { cache: "no-cache" });
+        if (!res.ok) throw new Error("could not get the release list (" + res.status + ")");
+        const m = await res.json();
+        updateOut.textContent = "Downloading " + m.version + "...";
+        const bin = await fetch(new URL(m.file, url), { cache: "no-cache" });
+        if (!bin.ok) throw new Error("could not download " + m.file + " (" + bin.status + ")");
+        const data = await bin.arrayBuffer();
+        if (data.byteLength !== m.size || hex(await crypto.subtle.digest("SHA-256", data)) !== m.sha256) {
+          throw new Error("the download does not match the release's checksum");
+        }
+        return new Uint8Array(data);
+      };
+      updateBtn.addEventListener("click", async () => {
+        if (!board) return;
+        updateBtn.disabled = true;
+        updateOut.hidden = false;
+        updateOut.classList.remove("warn");
+        updateOut.textContent = "Pick the device's port in the browser's list...";
+        track("flash_update_start", { board: board.id });
+        let mod;
+        try {
+          portFor = "update";
+          const port = await navigator.serial.requestPort();
+          updateOut.textContent = "Connecting...";
+          mod = await import("/assets/js/flashbackup.js");
+          const r = await mod.updateApp(port, ({ major }) => fetchApp(major), {
+            log: (s) => (updateOut.textContent = String(s).trim()),
+            progress: (f) => {
+              updateBar.hidden = false;
+              updateBar.value = f;
+              updateOut.textContent = "Writing: " + Math.floor(f * 100) + "%";
+            },
+          });
+          track("flash_update_done", { board: board.id, version: r.to });
+          updateOut.textContent =
+            "Done: " + r.from + " to " + r.to + ". The device restarts into it now, with its settings. " +
+            "If " + r.to + " does not start, the device goes back to " + r.from + " by itself.";
+        } catch (e) {
+          if (e && e.code && mod && mod.UPDATE_REFUSED[e.code]) {
+            track("flash_update_refused", { board: board.id, reason: e.code });
+            updateOut.classList.add("warn");
+            updateOut.textContent = e.code === "unconfirmed"
+              ? "Not now: " + e.message + ". Nothing was written."
+              : "This device cannot be updated in place: " + e.message + ". Nothing was written. " +
+                "Use Install ESP-KVM above: it writes everything and resets the settings.";
+          } else {
+            await readFailed(updateOut, e, "The update failed", (reason) =>
+              track("flash_update_error", { board: board.id, reason, stage: (e && e.stage) || "" }));
+            if (e && (e.stage === "check" || e.stage === "app")) {
+              updateOut.appendChild(document.createTextNode(" The device still starts the version it had."));
+            } else if (e && e.stage === "boot") {
+              updateOut.appendChild(document.createTextNode(
+                " The device starts the version it had, or the new one if the last step got through. " +
+                "Either way its settings are there."));
+            }
+          }
+        } finally {
+          portFor = "install";
+          updateBtn.disabled = false;
+          updateBar.hidden = true;
         }
       });
 

@@ -9,7 +9,7 @@ summary: Radxa's adapter with a Rockchip RK628H and a 15-pin 2-lane camera conne
 bridge: RK628H
 spec.Bridge: Rockchip RK628H
 spec.Input: HDMI
-spec.15-pin ribbon: yes (1.0 mm, the Pi 4 kind), two lanes
+spec.15-pin ribbon: yes (1.0 mm, the Pi 4 kind), 2 lanes
 spec.22-pin ribbon: no; a 15-to-22-pin ribbon for a board with the narrow connector
 spec.24-pin ribbon (M5Stack): no
 spec.ESP32-P4: rev 3.x; rev 1.x with MJPEG only from 0.91.1 (the chip sends only YUV422)

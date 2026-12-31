@@ -36,7 +36,7 @@ For ESP-KVM it is the [ESP32-P4-WIFI6](/boards/p4-wifi6/) with a screen. The C6,
 - The camera connector is the 15-pin 1.0 mm one, in the Raspberry Pi order, so the C790's 15-pin ribbon or Waveshare's HDMI to CSI adapter plugs straight in.
 - There is no Ethernet, so the first boot opens the setup hotspot.
 
-The 3.5", 4.3" and 5" boards in the line have a 15-pin 0.5 mm camera connector, so a Pi ribbon does not fit. The [4B](/boards/waveshare-touch-lcd-4b/) has its own image.
+The 3.5", 4.3" and 5" boards in the line have a 15-pin 0.5 mm camera connector, so a Pi ribbon does not fit. The [4B](/boards/waveshare-touch-lcd-4b/), the round [XC](/boards/waveshare-touch-lcd-xc/) and the [7/8/10.1](/boards/waveshare-touch-lcd-x/) have their own images.
 
 Waveshare's shop and docs name a rev 3.x chip, but the product photo shows a rev 1.x one, so there is an image for each.
 

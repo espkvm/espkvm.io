@@ -175,7 +175,7 @@ output: compare/index.html
     {
       "@type": "Question",
       "name": "Is ESP-KVM a PiKVM alternative?",
-      "acceptedAnswer": { "@type": "Answer", "text": "For reaching a machine's BIOS, boot menu or a hung console from a browser, yes: video capture, keyboard and mouse, virtual media, ATX power and Wake-on-LAN are all there. PiKVM is a Linux computer with 1080p60 video and a large ecosystem; ESP-KVM is firmware on an ESP32-P4 microcontroller, with lower frame rates and nothing to administer." }
+      "acceptedAnswer": { "@type": "Answer", "text": "For reaching a machine's BIOS, boot menu or a hung console from a browser, yes: video capture, keyboard and mouse, virtual media, ATX power and Wake-on-LAN are all there. PiKVM is a Linux computer with 1080p60 video and a large ecosystem. ESP-KVM is firmware on an ESP32-P4 microcontroller, with lower frame rates and nothing to administer." }
     },
     {
       "@type": "Question",
@@ -185,7 +185,7 @@ output: compare/index.html
     {
       "@type": "Question",
       "name": "Does ESP-KVM run Linux?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. It is firmware on an ESP32-P4 microcontroller, built on ESP-IDF. There is no operating system to update or secure: no shell, no SSH, no package manager. It is ready about 15 seconds after power-on, a power cut cannot corrupt a system that is not there, and a bad update rolls back by itself." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is firmware on an ESP32-P4 microcontroller, built on ESP-IDF. There is no operating system to update or secure: no shell, no SSH, no package manager. It is ready about 15 seconds after power-on, it has no system disk for a power cut to corrupt, and a bad update rolls back by itself." }
     },
     {
       "@type": "Question",
@@ -273,7 +273,7 @@ output: compare/index.html
         </tr>
         <tr>
           <td>What you get</td>
-          <td class="us win">Firmware for <a href="/boards/">22 devices</a> from several makers, the JetKVM Mini among them (14 run on hardware so far), plus an HDMI capture board you connect</td>
+          <td class="us win">Firmware for <a href="/boards/">24 devices</a> from several makers, the JetKVM Mini among them (14 run on hardware so far), plus an HDMI capture board you connect</td>
           <td>Finished appliance</td>
           <td>Finished appliance</td>
           <td>Finished appliance, on sale since 26 October 2026</td>
@@ -490,7 +490,7 @@ output: compare/index.html
   <h2>ESP-KVM as a PiKVM alternative</h2>
   <p>
     PiKVM is the reference open-source IP-KVM. It is better at video, with 1080p and
-    up at 60 fps, and it has a large community and years of polish. ESP-KVM has no
+    up at 60 fps, and it has a large community and years of work behind it. ESP-KVM has no
     operating system to maintain, and its firmware includes the VPN clients and Home
     Assistant support. If you already run PiKVM and are happy, keep it. If you need
     a KVM on several machines that mostly sit at a BIOS or a console, the

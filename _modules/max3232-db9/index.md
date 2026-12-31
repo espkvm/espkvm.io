@@ -3,7 +3,7 @@ title: MAX3232 module - DB9
 tile_maker: MAX3232
 tile_model: RS-232 to TTL, DB9
 kind: serial
-status: untested
+status: tested
 order: 10
 role: Serial adapter (optional)
 chip: RS-232
@@ -35,4 +35,3 @@ Then open Settings → Power → Serial console, turn it on and pick the 2 pins 
 - **Labels differ between makers.** The one in the photo has GND, TXD, RXD, VCC in a row. Some makers print TXD on the pin that receives. If nothing comes through, swap the 2 data wires, which does no harm at 3.3 V.
 - **A network switch or a router** often has its console on an RJ45 port. You need a "Cisco" console cable to DB9 for that, and then this module.
 - **A 3.3 V console needs no module.** Wire a Raspberry Pi or a router's 4-pin header straight to the device's pins.
-- I have not run this module myself yet. The wiring is from its datasheet.

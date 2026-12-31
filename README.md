@@ -3,7 +3,7 @@
 The project page for [ESP-KVM](https://github.com/espkvm/espkvm) - an IP-KVM
 built from an ESP32-P4 and a TC358743 HDMI bridge.
 
-Two pages: what the project is, and a flasher that installs the firmware onto a
+2 pages: what the project is, and a flasher that installs the firmware onto a
 board over USB straight from the browser.
 
 ## How it is built
@@ -11,8 +11,7 @@ board over USB straight from the browser.
 No framework and no dependencies. Every page is assembled from the same pieces
 by `tools/build-site.py`, which needs nothing but Python 3, and what a reader
 receives is a plain static file that fetches nothing - no CDN, no fonts, no
-analytics. A project whose point is working on a network with no way out should
-not describe itself through a CDN. The one exception is a blog post with a video
+analytics. The one exception is a blog post with a video
 in it: that post embeds the player from youtube-nocookie.com, and nothing else
 on the site does.
 
@@ -30,7 +29,7 @@ _cases/<id>/           one folder per printed case
 Pages used to carry their own copies of the navigation, the footer and the
 styles, and they drifted: the flasher was missing links the front page had
 gained. Now nothing is copied between pages, so nothing can come apart. Rules
-that genuinely belong to one page live in that page's own `<style>` in
+that belong to one page live in that page's own `<style>` in
 `_pages/`.
 
 A file in `_pages/` is front matter and then the markup that goes between the
@@ -74,7 +73,7 @@ vendored rather than linked - see [vendor.md](docs/vendor.md) for what it is and
 to rebuild it.
 
 The firmware images the flasher writes are not stored here. They are published
-by the firmware repository's CI to `fw.espkvm.io/flash/` (GitHub Pages under our own name; the old `espkvm.github.io/espkvm/` addresses redirect there) and fetched
+by the firmware repository's CI to `fw.espkvm.io/flash/` (GitHub Pages under the project's own name. The old `espkvm.github.io/espkvm/` addresses redirect there) and fetched
 from there, so this site cannot go stale.
 
 ## Writing a post
@@ -91,7 +90,7 @@ image: /assets/something.webp
 ---
 ```
 
-The date may carry a time, and two posts on one day then sit in the order they
+The date may carry a time, and 2 posts on one day then sit in the order they
 were published rather than by file name. `image` is optional (it is the link
 preview picture, and the one shown at the top of the post), and `draft: true` keeps a post out of everything until you
 remove it. Build, and the post, the blog index, the RSS feed and the sitemap
@@ -142,7 +141,7 @@ on the board's page and `link.<Label>` entries its buttons, both in the order
 written.
 
 A case is a folder in `_cases/` with `title`, `author`, `summary`, `boards` (the
-ids it fits), `photo`, `photo_credit` and links; it shows up on the pages of the
+ids it fits), `photo`, `photo_credit` and links. It shows up on the pages of the
 boards it fits.
 
 The build writes `/boards/<id>/`, `/cases/<id>/` and the `/boards/` catalog,
@@ -160,4 +159,4 @@ python3 -m http.server 8000
 The build has to run at least once, since none of the HTML is committed.
 
 Serial access needs a secure page, so `Install` works over `localhost` or
-HTTPS and refuses anything else. That is the browser's rule, not ours.
+HTTPS and refuses anything else. The browser sets that rule.

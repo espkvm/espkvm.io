@@ -24,7 +24,7 @@ The password stays on the device and is never sent back to the console.
 
 ## Topics
 
-The device id is the last three bytes of its MAC address, such as `a1b2c3`. With the default base topic, everything sits under `espkvm/a1b2c3/`:
+The device id is the last 3 bytes of its MAC address, such as `a1b2c3`. With the default base topic, everything sits under `espkvm/a1b2c3/`:
 
 - `espkvm/a1b2c3/availability` is `online` or `offline`. It is retained, and a last will sets it to `offline` when the device drops off.
 - `espkvm/a1b2c3/state` is one JSON message with everything, retained. It goes out every 30 seconds by default, after each command, and soon after a screen alert.

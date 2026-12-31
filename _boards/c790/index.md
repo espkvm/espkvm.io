@@ -13,7 +13,7 @@ spec.22-pin ribbon: yes, on the back (0.5 mm, the Pi 5 kind); cable in the box
 spec.24-pin ribbon (M5Stack): no
 spec.HDMI-CEC: yes, tried with a Steam Deck, a Nintendo Switch and an Android TV box
 spec.HDMI out: no
-spec.HDMI audio: yes, I2S on its own 5-pin connector; three wires and a ground to the P4
+spec.HDMI audio: yes, I2S on its own 5-pin connector; 3 wires and a ground to the P4
 spec.Size: 45 x 30 mm
 spec.Measured: 1080p50 H.264 at 25 fps on the Function EV, 1080p MJPEG at 20 fps on the P4-ETH; my own figures on this site are all with this board
 link.Geekworm product page: https://geekworm.com/products/c790

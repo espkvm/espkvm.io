@@ -29,4 +29,4 @@ photo_style: product
 
 - **MJPEG only on a rev 1.x ESP32-P4, from 0.91.1.** The RK628 sends only YUV422, and before chip rev 3.0 the H.264 encoder needs RGB. The same path, tried with a TC358743 sent to YUV422, gives about 7 fps at 1080p.
 - **2 lanes, 1080p.** The chip sends at 1296 Mbit/s on 2 lanes, which carries 1080p60. It scales a faster source, such as 4K, down to 1080p.
-- **The same chip as the Radxa adapter and the WarpKVM boards**, so one driver covers all three.
+- **The same chip as the Radxa adapter and the WarpKVM boards**, so one driver covers all 3.

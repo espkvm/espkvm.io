@@ -42,7 +42,7 @@ function jedec(id) {
 export async function checkBoard(log = () => {}) {
   if (!("serial" in navigator)) throw new Error("this browser cannot talk to serial devices - use Chrome or Edge");
   const port = await navigator.serial.requestPort();
-  const { identify } = await import("/assets/js/chipinfo.js");
+  const { identify } = await import("/assets/js/chipinfo.js?v=0.8.1");
   const r = await identify(port, log);
   const usb = r.usb || {};
   const key = usb.usbVendorId != null ? `${hex4(usb.usbVendorId)}:${hex4(usb.usbProductId)}` : "";
